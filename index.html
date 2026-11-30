@@ -174,13 +174,15 @@
                 const ref = this.getStateDocRef();
                 if (!ref) return false;
                 try {
-                    await setDoc(ref, {
+                    const docData = {
                         companiesJson: JSON.stringify(Array.isArray(payload.companies) ? payload.companies : []),
                         affiliatesJson: JSON.stringify(Array.isArray(payload.affiliates) ? payload.affiliates : []),
-                        pixReceiverKey: String(payload.pixReceiverKey || '17997472315'),
-                        instagramHandle: String(payload.instagramHandle || '@conectalocalfernandopolis'),
                         updatedAt: Date.now()
-                    }, { merge: true });
+                    };
+                    if (payload.themeColors && payload.themeColors.primary && payload.themeColors.accent && payload.themeColors.bg) {
+                        docData.themeColorsJson = JSON.stringify(payload.themeColors);
+                    }
+                    await setDoc(ref, docData, { merge: true });
 
                     this.setHealthy();
                     return true;
@@ -581,17 +583,17 @@
 
     <!-- ==================== SELETOR RÁPIDO DE CORES (VISÍVEL SOMENTE PARA ADMIN) ==================== -->
     <div id="admin-color-widget" class="hidden fixed bottom-4 right-4 z-40">
-        <div class="w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
+        <div class="w-80 bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
                 <span class="text-xs font-extrabold text-slate-800 uppercase flex items-center gap-1.5">
-                    <i class="fa-solid fa-palette" style="color: var(--brand-primary);"></i> Cores Rápidas (Admin)
+                    <i class="fa-solid fa-palette" style="color: var(--brand-primary);"></i> Menu de Cores • Admin
                 </span>
                 <button type="button" onclick="resetThemeColors()" class="text-[11px] font-bold text-slate-500 hover:text-slate-900">Padrão</button>
             </div>
 
             <div class="grid grid-cols-2 gap-1.5">
                 <button type="button" onclick="applyThemeColors('#4f46e5', '#10b981', '#f8fafc')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Índigo
+                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Índigo Clássico
                 </button>
                 <button type="button" onclick="applyThemeColors('#059669', '#0ea5e9', '#f0fdf4')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Esmeralda
@@ -600,13 +602,19 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> Carmim
                 </button>
                 <button type="button" onclick="applyThemeColors('#d97706', '#2563eb', '#fffbeb')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span> Âmbar
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span> Âmbar Solar
                 </button>
                 <button type="button" onclick="applyThemeColors('#7c3aed', '#ec4899', '#faf5ff')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-purple-50 text-purple-700 border border-purple-200 flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span> Violeta
+                    <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span> Violeta Neon
+                </button>
+                <button type="button" onclick="applyThemeColors('#0284c7', '#14b8a6', '#f0f9ff')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> Oceano Azul
+                </button>
+                <button type="button" onclick="applyThemeColors('#ea580c', '#16a34a', '#fff7ed')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-orange-50 text-orange-700 border border-orange-200 flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-orange-600"></span> Tangerina
                 </button>
                 <button type="button" onclick="applyThemeColors('#0f172a', '#10b981', '#f1f5f9')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-300 flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span> Grafite
+                    <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span> Grafite Pro
                 </button>
             </div>
 
@@ -627,7 +635,7 @@
 
             <div class="pt-1 border-t border-slate-100 flex items-center justify-between text-[11px]">
                 <span id="cloud-status-label" class="font-semibold text-slate-500">Nuvem: conectando...</span>
-                <button type="button" onclick="logoutAdmin()" class="font-bold text-rose-600 hover:underline">Sair</button>
+                <button type="button" onclick="logoutAdmin()" class="font-bold text-rose-600 hover:underline">Sair do Admin</button>
             </div>
         </div>
     </div>
@@ -645,7 +653,7 @@
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl">
             <h3 class="text-lg font-extrabold text-slate-900 mb-1">Acesso do Administrador</h3>
             <p class="text-xs text-slate-500 mb-4">Digite a senha de admin para liberar a personalização rápida de cores.</p>
-            <input type="text" id="admin-pass-input" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();submitAdminLogin();}" placeholder="Digite: @adgmgc159" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm mb-2 focus:outline-none focus:border-indigo-500">
+            <input type="text" id="admin-pass-input" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();submitAdminLogin();}" placeholder="Digite a senha de admin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm mb-2 focus:outline-none focus:border-indigo-500">
             <p id="admin-pass-error" class="hidden text-xs font-bold text-rose-600 mb-3">Senha incorreta.</p>
             <div class="flex gap-2">
                 <button type="button" onclick="closeAdminModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
@@ -734,6 +742,7 @@
         let isCadastroUnlocked = false;
         let selectedPlanName = 'Destaque Pro';
         let selectedPlanFeatured = true;
+        let currentThemeColors = { primary: '#4f46e5', accent: '#10b981', bg: '#f8fafc' };
         let isAdminLoggedIn = false;
         let logoTapCount = 0;
         let logoTapTimer = null;
@@ -785,6 +794,17 @@
         window.applyCloudSnapshot = async function (data) {
             if (!data) return;
             try {
+                if (data.themeColorsJson) {
+                    const parsedColors = JSON.parse(data.themeColorsJson);
+                    if (parsedColors && parsedColors.primary && parsedColors.accent && parsedColors.bg) {
+                        currentThemeColors = {
+                            primary: String(parsedColors.primary),
+                            accent: String(parsedColors.accent),
+                            bg: String(parsedColors.bg)
+                        };
+                        applyThemeColors(currentThemeColors.primary, currentThemeColors.accent, currentThemeColors.bg, false, false);
+                    }
+                }
                 if (data.companiesJson) {
                     const parsedComp = JSON.parse(data.companiesJson);
                     if (Array.isArray(parsedComp) && parsedComp.length > 0) {
@@ -809,7 +829,8 @@
             if (window.__cloudStore && typeof window.__cloudStore.saveState === 'function') {
                 await window.__cloudStore.saveState({
                     companies,
-                    affiliates
+                    affiliates,
+                    themeColors: currentThemeColors
                 });
             }
         };
@@ -839,9 +860,13 @@
         }
 
         function navigateTo(viewName) {
+            const target = viewName === 'admin' ? 'vitrine' : viewName;
             ['vitrine', 'empresa', 'planos', 'cadastro'].forEach(v => {
-                document.getElementById(`view-${v}`)?.classList.toggle('hidden', v !== viewName);
+                document.getElementById(`view-${v}`)?.classList.toggle('hidden', v !== target);
             });
+            if (viewName === 'admin') {
+                openAdminModal();
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1092,7 +1117,7 @@
             updateSchemaJSONLD();
 
             if (window.__cloudStore && typeof window.__cloudStore.saveState === 'function') {
-                await window.__cloudStore.saveState({ companies, affiliates });
+                await window.__cloudStore.saveState({ companies, affiliates, themeColors: currentThemeColors });
             }
 
             e.target.reset();
@@ -1130,7 +1155,7 @@
             if (val === ADMIN_PASS_KEY || val === ADMIN_PASS_KEY.replace(/^@/, '')) {
                 closeAdminModal();
                 setAdminSession(true);
-                showToast('Modo Admin ativo! Altere as cores rapidamente no painel.');
+                showToast('Modo Admin ativo! Menu de cores liberado.');
             } else if (err) {
                 err.textContent = 'Senha incorreta.';
                 err.classList.remove('hidden');
@@ -1142,11 +1167,12 @@
             showToast('Sessão Admin encerrada.');
         }
 
-        function applyThemeColors(primary, accent, bg, save = true) {
+        function applyThemeColors(primary, accent, bg, save = true, syncCloud = true) {
             if (!isAdminLoggedIn && save) {
-                showToast('Entre no Acesso Admin para alterar as cores.');
+                showToast('Acesso restrito ao administrador.');
                 return;
             }
+            currentThemeColors = { primary, accent, bg };
             document.documentElement.style.setProperty('--brand-primary', primary);
             document.documentElement.style.setProperty('--brand-accent', accent);
             document.documentElement.style.setProperty('--brand-bg', bg);
@@ -1163,9 +1189,16 @@
 
             if (save) {
                 try {
-                    localStorage.setItem(COLOR_STORAGE_KEY, JSON.stringify({ primary, accent, bg }));
+                    localStorage.setItem(COLOR_STORAGE_KEY, JSON.stringify(currentThemeColors));
                 } catch (e) {}
-                showToast('Cores atualizadas!');
+                if (syncCloud && window.__cloudStore && typeof window.__cloudStore.saveState === 'function') {
+                    window.__cloudStore.saveState({
+                        companies,
+                        affiliates,
+                        themeColors: currentThemeColors
+                    });
+                }
+                showToast('Cores do tema atualizadas!');
             }
             renderVitrine();
             renderAffiliates();
@@ -1176,12 +1209,12 @@
             const primary = document.getElementById('picker-primary')?.value || '#4f46e5';
             const accent = document.getElementById('picker-accent')?.value || '#10b981';
             const bg = document.getElementById('picker-bg')?.value || '#f8fafc';
-            applyThemeColors(primary, accent, bg, true);
+            applyThemeColors(primary, accent, bg, true, true);
         }
 
         function resetThemeColors() {
             if (!isAdminLoggedIn) return;
-            applyThemeColors('#4f46e5', '#10b981', '#f8fafc', true);
+            applyThemeColors('#4f46e5', '#10b981', '#f8fafc', true, true);
         }
 
         function loadSavedColors() {
@@ -1190,7 +1223,7 @@
                 if (!raw) return;
                 const parsed = JSON.parse(raw);
                 if (parsed && parsed.primary && parsed.accent && parsed.bg) {
-                    applyThemeColors(parsed.primary, parsed.accent, parsed.bg, false);
+                    applyThemeColors(parsed.primary, parsed.accent, parsed.bg, false, false);
                 }
             } catch (e) {}
         }
