@@ -636,9 +636,7 @@
     <footer class="bg-white border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500 mt-12">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <span>ConectaLocal Guia Comercial • Fernandópolis e Região</span>
-            <button type="button" onclick="openAdminModal()" id="admin-footer-btn" class="font-semibold text-slate-500 hover:text-slate-900 transition-colors">
-                Acesso Admin
-            </button>
+            <span>guiaconectalocal.com.br</span>
         </div>
     </footer>
 
@@ -1085,10 +1083,6 @@
         function setAdminSession(active) {
             isAdminLoggedIn = Boolean(active);
             document.getElementById('admin-color-widget')?.classList.toggle('hidden', !isAdminLoggedIn);
-            const footerBtn = document.getElementById('admin-footer-btn');
-            if (footerBtn) {
-                footerBtn.textContent = isAdminLoggedIn ? 'Sair do Admin' : 'Acesso Admin';
-            }
         }
 
         function openAdminModal() {
@@ -1196,4 +1190,4 @@
         });
     </script>
 </body>
-</html>
+</html><meta name="lomadee" content="2324685" /><meta name="google-adsense-account" content="ca-pub-2254392300715189">
