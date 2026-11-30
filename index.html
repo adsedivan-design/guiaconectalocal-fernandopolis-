@@ -5,49 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="seo-page-title">ConectaLocal — Guia Comercial, Empresas e Serviços em Fernandópolis e Região</title>
 
-    <!-- Verificação Lomadee & Google AdSense -->
-    <meta name="lomadee" content="2324685">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2254392300715189" crossorigin="anonymous"></script>
-
-    <!-- SEO Meta Tags Principais & Locais -->
     <meta id="seo-meta-description" name="description" content="Encontre as melhores empresas, comércios, restaurantes, assistência técnica, saúde e prestadores de serviços em Fernandópolis e região.">
-    <meta name="keywords" content="guia comercial, empresas em Fernandópolis, serviços locais, telefone WhatsApp empresas, delivery Fernandópolis, comércio local, divulgar empresa, marketplace regional">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="author" content="ConectaLocal Guia Comercial">
-    <meta name="geo.region" content="BR-SP">
-    <meta name="geo.placename" content="Fernandópolis">
-    <link id="seo-canonical-url" rel="canonical" href="https://guiaconectalocal.com.br/">
-
-    <!-- Favicon Oficial ConectaLocal -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 25l4-9h24l4 9c0 3.5-2.7 6.3-6 6.3-2.5 0-4.6-1.5-5.5-3.7-.9 2.2-3 3.7-5.5 3.7s-4.6-1.5-5.5-3.7c-.9 2.2-3 3.7-5.5 3.7-3.3 0-6-2.8-6-6.3zm4 9h24v14H20V34z' fill='%23ffffff'/%3E%3C/svg%3E">
     <meta name="theme-color" id="meta-theme-color" content="#4f46e5">
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="pt_BR">
-    <meta property="og:site_name" content="ConectaLocal Guia Comercial">
-    <meta id="seo-og-title" property="og:title" content="ConectaLocal — Guia Comercial &amp; Serviços em Fernandópolis">
-    <meta id="seo-og-description" property="og:description" content="Descubra empresas verificadas, veja localização no mapa e chame direto no WhatsApp sem intermediários.">
-    <meta id="seo-og-image" property="og:image" content="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80">
-    <meta id="seo-og-url" property="og:url" content="https://guiaconectalocal.com.br/">
-
-    <!-- Dados Estruturados Dinâmicos (Schema.org JSON-LD) -->
-    <script id="seo-schema-jsonld" type="application/ld+json">
-        {"@context":"https://schema.org","@type":"ItemList","name":"Empresas Cadastradas no ConectaLocal","url":"https://guiaconectalocal.com.br/"}
-    </script>
-
-    <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- CONFIGURAÇÃO DO PROJETO FIREBASE -->
     <script>
         window.__app_id = 'conectalocal-guia-comercial';
         window.__firebase_config = JSON.stringify({
@@ -60,7 +27,6 @@
         });
     </script>
 
-    <!-- Firebase SDK (Persistência na Nuvem em Tempo Real) -->
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -68,30 +34,11 @@
 
         const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'conectalocal-guia-comercial';
 
-        function formatFirebaseError(err, fallbackMsg = 'Erro de conexão com a nuvem') {
-            if (!err) return fallbackMsg;
-            const code = err.code || '';
-            switch (code) {
-                case 'permission-denied':
-                    return 'Permissão negada no Firestore. Verifique as regras do banco de dados.';
-                case 'unavailable':
-                case 'failed-precondition':
-                    return 'Firestore indisponível ou offline no momento.';
-                case 'not-found':
-                    return 'Banco de dados Firestore não encontrado.';
-                case 'invalid-argument':
-                    return 'Configuração do Firebase inválida.';
-                default:
-                    return code ? `${fallbackMsg} (${code})` : (err.message || fallbackMsg);
-            }
-        }
-
         class CloudStoreManager {
             constructor(appId) {
                 this.appId = appId;
                 this.db = null;
                 this.auth = null;
-                this.enabled = false;
                 this.ready = false;
                 this.lastError = '';
                 this.unsubscribeSnapshot = null;
@@ -110,28 +57,21 @@
             }
 
             setHealthy() {
-                this.enabled = true;
                 this.ready = true;
                 this.lastError = '';
                 this.notifyUI();
             }
 
             setError(err, fallbackMsg) {
-                this.lastError = formatFirebaseError(err, fallbackMsg);
-                console.warn('[CloudStore]', this.lastError, err);
+                this.lastError = err?.code ? `${fallbackMsg} (${err.code})` : (err?.message || fallbackMsg);
                 this.notifyUI();
             }
 
             ensureFirebaseInstances() {
                 if (this.db) return true;
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                    throw new Error('Configuração __firebase_config ausente.');
-                }
-
                 const config = JSON.parse(__firebase_config);
                 const existingApps = getApps();
                 const app = existingApps.length > 0 ? existingApps[0] : initializeApp(config);
-
                 this.auth = getAuth(app);
                 try {
                     this.db = initializeFirestore(app, {
@@ -152,9 +92,7 @@
                     } else if (!this.auth.currentUser) {
                         await signInAnonymously(this.auth);
                     }
-                } catch (authErr) {
-                    console.info('[CloudStore] Auth anônimo não bloqueante:', authErr?.code || authErr);
-                }
+                } catch (authErr) {}
             }
 
             async fetchFreshFromServer() {
@@ -177,17 +115,18 @@
                     const docData = {
                         companiesJson: JSON.stringify(Array.isArray(payload.companies) ? payload.companies : []),
                         affiliatesJson: JSON.stringify(Array.isArray(payload.affiliates) ? payload.affiliates : []),
+                        pixReceiverKey: String(payload.pixReceiverKey || '17997472315'),
+                        instagramHandle: String(payload.instagramHandle || '@conectalocalfernandopolis'),
                         updatedAt: Date.now()
                     };
                     if (payload.themeColors && payload.themeColors.primary && payload.themeColors.accent && payload.themeColors.bg) {
                         docData.themeColorsJson = JSON.stringify(payload.themeColors);
                     }
                     await setDoc(ref, docData, { merge: true });
-
                     this.setHealthy();
                     return true;
                 } catch (err) {
-                    this.setError(err, 'Erro ao gravar dados na nuvem');
+                    this.setError(err, 'Erro ao gravar na nuvem');
                     return false;
                 }
             }
@@ -195,25 +134,23 @@
             attachRealtimeListener() {
                 const ref = this.getStateDocRef();
                 if (!ref) return;
-
                 if (this.unsubscribeSnapshot) {
                     this.unsubscribeSnapshot();
                     this.unsubscribeSnapshot = null;
                 }
-
                 this.unsubscribeSnapshot = onSnapshot(
                     ref,
                     { includeMetadataChanges: false },
                     async (snap) => {
                         this.setHealthy();
                         if (snap.exists() && typeof window.applyCloudSnapshot === 'function') {
-                            await window.applyCloudSnapshot(snap.data(), false);
+                            await window.applyCloudSnapshot(snap.data());
                         } else if (!snap.exists() && typeof window.pushInitialStateToCloud === 'function') {
                             await window.pushInitialStateToCloud();
                         }
                     },
                     (err) => {
-                        this.setError(err, 'Falha na sincronização em tempo real');
+                        this.setError(err, 'Falha na sincronização');
                     }
                 );
             }
@@ -221,23 +158,19 @@
             async init() {
                 if (this.isInitializing) return;
                 this.isInitializing = true;
-
                 try {
                     this.ensureFirebaseInstances();
                     await this.authenticateSafely();
-
                     const initialData = await this.fetchFreshFromServer();
                     this.setHealthy();
-
                     if (initialData && typeof window.applyCloudSnapshot === 'function') {
-                        await window.applyCloudSnapshot(initialData, true);
+                        await window.applyCloudSnapshot(initialData);
                     } else if (!initialData && typeof window.pushInitialStateToCloud === 'function') {
                         await window.pushInitialStateToCloud();
                     }
-
                     this.attachRealtimeListener();
                 } catch (err) {
-                    this.setError(err, 'Sem resposta do servidor Firestore');
+                    this.setError(err, 'Modo local ativo');
                 } finally {
                     this.isInitializing = false;
                 }
@@ -246,11 +179,7 @@
 
         const cloudStore = new CloudStoreManager(APP_ID);
         window.__cloudStore = cloudStore;
-        window.__retryCloudSync = () => cloudStore.init();
-
-        window.addEventListener('DOMContentLoaded', () => {
-            cloudStore.init();
-        });
+        window.addEventListener('DOMContentLoaded', () => cloudStore.init());
     </script>
 
     <style>
@@ -289,10 +218,9 @@
 <body class="min-h-screen flex flex-col">
 
     <!-- ==================== NAVEGAÇÃO SUPERIOR ==================== -->
-    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
-                <!-- Logo (Duplo clique ou 3 cliques abrem o acesso Admin) -->
                 <button type="button" onclick="handleLogoClick()" ondblclick="openAdminModal()" class="flex items-center gap-2.5 text-left focus:outline-none group" title="Duplo clique ou 3 cliques para acesso Admin">
                     <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform" style="background-color: var(--brand-primary);">
                         <i class="fa-solid fa-store text-lg"></i>
@@ -303,21 +231,19 @@
                     </div>
                 </button>
 
-                <!-- Links Desktop -->
                 <div class="hidden md:flex items-center gap-2">
-                    <button type="button" onclick="navigateTo('vitrine')" id="nav-vitrine" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors text-slate-600 hover:bg-slate-100">
+                    <button type="button" onclick="navigateTo('vitrine')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
                         <i class="fa-solid fa-compass mr-1.5"></i> Explorar Empresas
                     </button>
-                    <button type="button" onclick="navigateTo('planos')" id="nav-planos" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
-                        <i class="fa-solid fa-bullhorn mr-1.5" style="color: var(--brand-primary);"></i> Anunciar Empresa
+                    <button type="button" onclick="navigateTo('planos')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
+                        <i class="fa-solid fa-bullhorn mr-1.5" style="color: var(--brand-primary);"></i> Planos &amp; Anunciar
                     </button>
-                    <button type="button" onclick="navigateTo('cadastro')" id="nav-cadastro" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors relative">
+                    <button type="button" onclick="navigateTo('cadastro')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors relative">
                         <i class="fa-solid fa-file-signature mr-1.5"></i> Cadastrar Anúncio
                         <span id="badge-unlocked" class="hidden ml-1.5 px-2 py-0.5 text-[10px] font-bold text-white rounded-full" style="background-color: var(--brand-accent);">LIBERADO</span>
                     </button>
                 </div>
 
-                <!-- CTA Rápido -->
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="navigateTo('planos')" class="text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition-opacity hover:opacity-95 flex items-center gap-1.5" style="background-color: var(--brand-primary);">
                         <i class="fa-solid fa-plus"></i>
@@ -326,15 +252,14 @@
                 </div>
             </div>
 
-            <!-- Menu Secundário Mobile -->
             <div class="flex md:hidden items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar">
-                <button type="button" onclick="navigateTo('vitrine')" id="mob-vitrine" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">
+                <button type="button" onclick="navigateTo('vitrine')" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">
                     Explorar
                 </button>
-                <button type="button" onclick="navigateTo('planos')" id="mob-planos" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100">
+                <button type="button" onclick="navigateTo('planos')" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100">
                     Planos &amp; Anunciar
                 </button>
-                <button type="button" onclick="navigateTo('cadastro')" id="mob-cadastro" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100">
+                <button type="button" onclick="navigateTo('cadastro')" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100">
                     Cadastrar Página
                 </button>
             </div>
@@ -346,8 +271,6 @@
 
         <!-- 1. VIEW: VITRINE PÚBLICA -->
         <section id="view-vitrine" class="fade-in">
-
-            <!-- Slide Contínuo com Logotipos das Empresas -->
             <div class="bg-white border-b border-slate-200 py-3.5 overflow-hidden relative">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-2 flex items-center justify-between">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
@@ -363,7 +286,6 @@
                 </div>
             </div>
 
-            <!-- Hero Banner -->
             <header class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white py-12 sm:py-16 px-4 relative overflow-hidden">
                 <div class="max-w-4xl mx-auto text-center relative z-10">
                     <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-indigo-200 text-xs font-semibold mb-4">
@@ -376,7 +298,6 @@
                         Guia comercial completo: fale diretamente no WhatsApp sem intermediários, veja o endereço no mapa ou cadastre sua empresa hoje mesmo.
                     </p>
 
-                    <!-- Barra de Busca Integrada -->
                     <div class="bg-white p-2 rounded-2xl shadow-xl max-w-2xl mx-auto flex flex-col sm:flex-row gap-2">
                         <div class="flex-1 flex items-center px-3 gap-2.5 text-slate-700">
                             <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
@@ -389,15 +310,13 @@
                 </div>
             </header>
 
-            <!-- Banner Publicitário Superior -->
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-                <div id="adsense-slot-top" class="bg-white border border-dashed border-slate-300 rounded-2xl p-4 text-center">
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-1">Publicidade • Google AdSense</span>
-                    <p class="text-xs text-slate-500">Espaço reservado para anúncios regionais do Google AdSense.</p>
+                <div class="bg-white border border-dashed border-slate-300 rounded-2xl p-4 text-center">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-1">Publicidade • Guia Comercial Regional</span>
+                    <p class="text-xs text-slate-500">Divulgue sua marca ou oferta local com destaque na vitrine principal.</p>
                 </div>
             </div>
 
-            <!-- Filtros e Grid de Empresas -->
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
                     <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
@@ -408,8 +327,7 @@
 
                 <div id="companies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-                <!-- Estado Vazio -->
-                <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200 shadow-2xs mt-6">
+                <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200 shadow-sm mt-6">
                     <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl">
                         <i class="fa-solid fa-store-slash"></i>
                     </div>
@@ -442,7 +360,7 @@
                             <button type="button" onclick="setAffiliateFilter('Shopee')" id="aff-filter-Shopee" class="aff-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-500/20 text-orange-300 border border-orange-500/30 hover:bg-orange-500/30 transition-all">
                                 Shopee
                             </button>
-                            <button type="button" onclick="setAffiliateFilter('Mercado Livre')" id="aff-filter-Mercado Livre" class="aff-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-yellow-400/20 text-yellow-300 border border-yellow-400/30 hover:bg-yellow-400/30 transition-all">
+                            <button type="button" onclick="setAffiliateFilter('Mercado Livre')" id="aff-filter-Mercado-Livre" class="aff-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-yellow-400/20 text-yellow-300 border border-yellow-400/30 hover:bg-yellow-400/30 transition-all">
                                 Mercado Livre
                             </button>
                             <button type="button" onclick="setAffiliateFilter('Lomadee')" id="aff-filter-Lomadee" class="aff-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30 hover:bg-sky-500/30 transition-all">
@@ -459,14 +377,17 @@
         <!-- 2. VIEW: PÁGINA EXCLUSIVA DA EMPRESA -->
         <section id="view-empresa" class="hidden fade-in py-8 sm:py-12 px-4 max-w-5xl mx-auto">
             <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-                <button type="button" onclick="navigateTo('vitrine')" class="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-indigo-600 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-2xs transition-colors">
+                <button type="button" onclick="navigateTo('vitrine')" class="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-indigo-600 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm transition-colors">
                     <i class="fa-solid fa-arrow-left"></i> Voltar para o Guia Completo
                 </button>
                 <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="openCompanyVideoModal(currentViewingCompanyId)" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded-xl shadow-sm transition-colors">
+                        <i class="fa-solid fa-film"></i> Criar Vídeo da Empresa
+                    </button>
                     <button type="button" onclick="copyCompanyShareUrl()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-4 py-2 rounded-xl transition-colors">
                         <i class="fa-solid fa-link"></i> Copiar Link
                     </button>
-                    <button type="button" onclick="shareCompanyOnWhatsApp()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white px-4 py-2 rounded-xl shadow-xs transition-opacity hover:opacity-95" style="background-color: var(--brand-accent);">
+                    <button type="button" onclick="shareCompanyOnWhatsApp()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white px-4 py-2 rounded-xl shadow-sm transition-opacity hover:opacity-95" style="background-color: var(--brand-accent);">
                         <i class="fa-brands fa-whatsapp text-base"></i> Compartilhar
                     </button>
                 </div>
@@ -476,18 +397,33 @@
 
         <!-- 3. VIEW: PLANOS -->
         <section id="view-planos" class="hidden fade-in py-12 px-4 max-w-6xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-12">
+            <div class="text-center max-w-2xl mx-auto mb-10">
                 <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider">Para Empresas e Autônomos</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-3">Divulgue sua página e receba clientes todos os dias</h2>
-                <p class="text-slate-600 text-sm sm:text-base">Escolha um plano abaixo para liberar o cadastro da sua empresa no guia.</p>
+                <p class="text-slate-600 text-sm sm:text-base">Escolha um plano abaixo e libere imediatamente o cadastro da sua empresa no guia.</p>
+            </div>
+
+            <div class="max-w-xl mx-auto bg-white rounded-2xl border border-slate-200 p-4 mb-8 shadow-sm">
+                <span class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2 text-center">Forma de Liberação / Pagamento</span>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="selectPaymentMethod('pix')" id="pay-btn-pix" class="pay-method-btn py-2 px-3 rounded-xl text-xs font-extrabold bg-emerald-600 text-white">
+                        PIX Instantâneo
+                    </button>
+                    <button type="button" onclick="selectPaymentMethod('card')" id="pay-btn-card" class="pay-method-btn py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700">
+                        Cartão
+                    </button>
+                    <button type="button" onclick="selectPaymentMethod('whatsapp')" id="pay-btn-whatsapp" class="pay-method-btn py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700">
+                        WhatsApp
+                    </button>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-                <div class="bg-white rounded-3xl border border-slate-200 p-7 flex flex-col justify-between shadow-2xs">
+                <div class="bg-white rounded-3xl border border-slate-200 p-7 flex flex-col justify-between shadow-sm">
                     <div>
                         <span class="text-sm font-bold text-slate-500 uppercase">Plano Mensal</span>
                         <div class="my-4"><span class="text-4xl font-extrabold text-slate-900">R$ 29,90</span><span class="text-slate-500 text-sm">/mês</span></div>
-                        <p class="text-sm text-slate-600 mb-6">Card na vitrine principal, foto, página exclusiva com mapa e WhatsApp direto.</p>
+                        <p class="text-sm text-slate-600 mb-6">Card na vitrine principal, foto, página exclusiva com mapa e WhatsApp direto sem comissão.</p>
                     </div>
                     <button type="button" onclick="unlockCadastro('Plano Mensal', false)" class="w-full py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors">
                         Liberar Cadastro Mensal
@@ -501,18 +437,18 @@
                     <div>
                         <span class="text-sm font-bold uppercase" style="color: var(--brand-primary);">Destaque Pro</span>
                         <div class="my-4"><span class="text-4xl font-extrabold text-slate-900">R$ 59,90</span><span class="text-slate-500 text-sm">/mês</span></div>
-                        <p class="text-sm text-slate-600 mb-6">Topo da vitrine, selo de destaque, carrossel de logos e link direto.</p>
+                        <p class="text-sm text-slate-600 mb-6">Topo da vitrine, selo de destaque, carrossel de logos, link compartilhável e criação de vídeo.</p>
                     </div>
                     <button type="button" onclick="unlockCadastro('Destaque Pro', true)" class="w-full py-3.5 px-5 rounded-xl text-white font-semibold text-sm shadow-md transition-opacity hover:opacity-95" style="background-color: var(--brand-primary);">
                         Liberar Destaque Pro
                     </button>
                 </div>
 
-                <div class="bg-white rounded-3xl border border-slate-200 p-7 flex flex-col justify-between shadow-2xs">
+                <div class="bg-white rounded-3xl border border-slate-200 p-7 flex flex-col justify-between shadow-sm">
                     <div>
                         <span class="text-sm font-bold uppercase" style="color: var(--brand-accent);">Trimestral VIP</span>
                         <div class="my-4"><span class="text-4xl font-extrabold text-slate-900">R$ 149,90</span><span class="text-slate-500 text-sm">/trimestre</span></div>
-                        <p class="text-sm text-slate-600 mb-6">90 dias de exposição contínua com prioridade e suporte via WhatsApp.</p>
+                        <p class="text-sm text-slate-600 mb-6">90 dias de exposição contínua, selo de destaque, vídeo promocional e suporte direto.</p>
                     </div>
                     <button type="button" onclick="unlockCadastro('Trimestral VIP', true)" class="w-full py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors">
                         Liberar Trimestral VIP
@@ -581,61 +517,155 @@
         </section>
     </main>
 
-    <!-- ==================== SELETOR RÁPIDO DE CORES (VISÍVEL SOMENTE PARA ADMIN) ==================== -->
-    <div id="admin-color-widget" class="hidden fixed bottom-4 right-4 z-40">
+    <!-- ==================== PAINEL DE CORES & GERENCIAMENTO (VISÍVEL SOMENTE PARA ADMIN) ==================== -->
+    <div id="admin-color-widget" class="hidden fixed bottom-4 right-4 z-40 max-h-[88vh] overflow-y-auto">
         <div class="w-80 bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2">
                 <span class="text-xs font-extrabold text-slate-800 uppercase flex items-center gap-1.5">
-                    <i class="fa-solid fa-palette" style="color: var(--brand-primary);"></i> Menu de Cores • Admin
+                    <i class="fa-solid fa-crown text-amber-500"></i> Editor Criador Admin
                 </span>
-                <button type="button" onclick="resetThemeColors()" class="text-[11px] font-bold text-slate-500 hover:text-slate-900">Padrão</button>
+                <button type="button" onclick="resetThemeColors()" class="text-[11px] font-bold text-slate-500 hover:text-slate-900">Padrão Cores</button>
             </div>
 
-            <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="applyThemeColors('#4f46e5', '#10b981', '#f8fafc')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Índigo Clássico
-                </button>
-                <button type="button" onclick="applyThemeColors('#059669', '#0ea5e9', '#f0fdf4')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Esmeralda
-                </button>
-                <button type="button" onclick="applyThemeColors('#e11d48', '#f59e0b', '#fff1f2')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> Carmim
-                </button>
-                <button type="button" onclick="applyThemeColors('#d97706', '#2563eb', '#fffbeb')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span> Âmbar Solar
-                </button>
-                <button type="button" onclick="applyThemeColors('#7c3aed', '#ec4899', '#faf5ff')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-purple-50 text-purple-700 border border-purple-200 flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span> Violeta Neon
-                </button>
-                <button type="button" onclick="applyThemeColors('#0284c7', '#14b8a6', '#f0f9ff')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> Oceano Azul
-                </button>
-                <button type="button" onclick="applyThemeColors('#ea580c', '#16a34a', '#fff7ed')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-orange-50 text-orange-700 border border-orange-200 flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-orange-600"></span> Tangerina
-                </button>
-                <button type="button" onclick="applyThemeColors('#0f172a', '#10b981', '#f1f5f9')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-300 flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span> Grafite Pro
-                </button>
+            <!-- Menu de Cores Exclusivo Admin -->
+            <div class="space-y-2">
+                <span class="block text-[11px] font-extrabold text-slate-700">Menu de Cores do Guia</span>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button type="button" onclick="applyThemeColors('#4f46e5', '#10b981', '#f8fafc')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Índigo Clássico
+                    </button>
+                    <button type="button" onclick="applyThemeColors('#059669', '#0ea5e9', '#f0fdf4')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Esmeralda
+                    </button>
+                    <button type="button" onclick="applyThemeColors('#e11d48', '#f59e0b', '#fff1f2')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> Carmim
+                    </button>
+                    <button type="button" onclick="applyThemeColors('#d97706', '#2563eb', '#fffbeb')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span> Âmbar Solar
+                    </button>
+                    <button type="button" onclick="applyThemeColors('#7c3aed', '#ec4899', '#faf5ff')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-purple-50 text-purple-700 border border-purple-200 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span> Violeta Neon
+                    </button>
+                    <button type="button" onclick="applyThemeColors('#0284c7', '#14b8a6', '#f0f9ff')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> Oceano Azul
+                    </button>
+                    <button type="button" onclick="applyThemeColors('#ea580c', '#16a34a', '#fff7ed')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-orange-50 text-orange-700 border border-orange-200 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-orange-600"></span> Tangerina
+                    </button>
+                    <button type="button" onclick="applyThemeColors('#0f172a', '#10b981', '#f1f5f9')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-300 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span> Grafite Pro
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                    <label class="text-[10px] font-bold text-slate-600 flex flex-col gap-1">
+                        Principal
+                        <input type="color" id="picker-primary" value="#4f46e5" oninput="syncCustomColors()" class="w-full h-8 rounded-lg cursor-pointer border border-slate-200">
+                    </label>
+                    <label class="text-[10px] font-bold text-slate-600 flex flex-col gap-1">
+                        Destaque
+                        <input type="color" id="picker-accent" value="#10b981" oninput="syncCustomColors()" class="w-full h-8 rounded-lg cursor-pointer border border-slate-200">
+                    </label>
+                    <label class="text-[10px] font-bold text-slate-600 flex flex-col gap-1">
+                        Fundo
+                        <input type="color" id="picker-bg" value="#f8fafc" oninput="syncCustomColors()" class="w-full h-8 rounded-lg cursor-pointer border border-slate-200">
+                    </label>
+                </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-2 pt-1">
-                <label class="text-[10px] font-bold text-slate-600 flex flex-col gap-1">
-                    Principal
-                    <input type="color" id="picker-primary" value="#4f46e5" oninput="syncCustomColors()" class="w-full h-8 rounded-lg cursor-pointer border border-slate-200">
-                </label>
-                <label class="text-[10px] font-bold text-slate-600 flex flex-col gap-1">
-                    Destaque
-                    <input type="color" id="picker-accent" value="#10b981" oninput="syncCustomColors()" class="w-full h-8 rounded-lg cursor-pointer border border-slate-200">
-                </label>
-                <label class="text-[10px] font-bold text-slate-600 flex flex-col gap-1">
-                    Fundo
-                    <input type="color" id="picker-bg" value="#f8fafc" oninput="syncCustomColors()" class="w-full h-8 rounded-lg cursor-pointer border border-slate-200">
-                </label>
+            <!-- Editor Criador de Empresas -->
+            <div class="pt-2 border-t border-slate-100 space-y-2">
+                <div class="flex items-center justify-between text-[11px] font-extrabold text-slate-700">
+                    <span>Empresas (<span id="admin-companies-count">0</span>)</span>
+                    <button type="button" onclick="resetAdminCompanyForm()" class="text-[10px] font-bold text-indigo-600 hover:underline">+ Nova</button>
+                </div>
+
+                <form id="admin-company-form" onsubmit="handleAdminCompanySave(event)" class="space-y-1.5 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                    <input type="hidden" id="adm-comp-id">
+                    <input type="text" id="adm-comp-name" required placeholder="Nome da empresa *" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] focus:outline-none focus:border-indigo-500">
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <input type="text" id="adm-comp-category" required placeholder="Categoria *" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] focus:outline-none focus:border-indigo-500">
+                        <input type="text" id="adm-comp-whatsapp" required placeholder="WhatsApp *" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <input type="text" id="adm-comp-address" required placeholder="Endereço *" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] focus:outline-none focus:border-indigo-500">
+                    <input type="url" id="adm-comp-image" placeholder="URL da imagem (opcional)" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] focus:outline-none focus:border-indigo-500">
+                    <textarea id="adm-comp-desc" rows="2" required placeholder="Descrição *" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] focus:outline-none focus:border-indigo-500"></textarea>
+                    <div class="flex items-center justify-between pt-0.5">
+                        <label class="inline-flex items-center gap-1 text-[10px] font-bold text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="adm-comp-featured" class="rounded border-slate-300 text-indigo-600">
+                            Destaque
+                        </label>
+                        <button type="submit" id="adm-comp-submit-btn" class="px-2.5 py-1 rounded-lg text-white text-[10px] font-extrabold" style="background-color: var(--brand-primary);">
+                            Salvar Empresa
+                        </button>
+                    </div>
+                </form>
+
+                <div id="admin-companies-list" class="max-h-36 overflow-y-auto space-y-1 pr-0.5"></div>
+            </div>
+
+            <!-- Editor Criador de Ofertas Parceiras -->
+            <div class="pt-2 border-t border-slate-100 space-y-2">
+                <div class="flex items-center justify-between text-[11px] font-extrabold text-slate-700">
+                    <span>Ofertas Parceiras (<span id="admin-affiliates-count">0</span>)</span>
+                </div>
+                <form id="admin-affiliate-form" onsubmit="handleAdminAffiliateSave(event)" class="space-y-1.5 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <select id="adm-aff-net" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold focus:outline-none focus:border-indigo-500">
+                            <option value="Shopee">Shopee</option>
+                            <option value="Mercado Livre">Mercado Livre</option>
+                            <option value="Lomadee">Lomadee</option>
+                        </select>
+                        <input type="text" id="adm-aff-price" required placeholder="Preço (Ex: R$ 79,90) *" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <input type="text" id="adm-aff-title" required placeholder="Título da oferta *" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] focus:outline-none focus:border-indigo-500">
+                    <input type="url" id="adm-aff-url" required placeholder="Link da oferta (https://...) *" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] focus:outline-none focus:border-indigo-500">
+                    <input type="url" id="adm-aff-image" placeholder="URL da foto (opcional)" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] focus:outline-none focus:border-indigo-500">
+                    <button type="submit" class="w-full py-1.5 rounded-lg text-white text-[10px] font-extrabold" style="background-color: var(--brand-accent);">
+                        + Adicionar Oferta
+                    </button>
+                </form>
+                <div id="admin-affiliates-list" class="max-h-24 overflow-y-auto space-y-1 pr-0.5"></div>
             </div>
 
             <div class="pt-1 border-t border-slate-100 flex items-center justify-between text-[11px]">
                 <span id="cloud-status-label" class="font-semibold text-slate-500">Nuvem: conectando...</span>
                 <button type="button" onclick="logoutAdmin()" class="font-bold text-rose-600 hover:underline">Sair do Admin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL GERADOR DE VÍDEO DA EMPRESA ==================== -->
+    <div id="company-video-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-slate-900 text-white border border-indigo-500/30 rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Estúdio de Vídeo da Empresa</span>
+                    <h3 id="video-modal-company-name" class="text-lg font-extrabold text-white">Gerador de Vídeo</h3>
+                </div>
+                <button type="button" onclick="closeCompanyVideoModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex gap-2">
+                    <button type="button" id="cvm-btn-reels" onclick="setCompanyVideoFormat('reels')" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">
+                        Reels / Status (9:16)
+                    </button>
+                    <button type="button" id="cvm-btn-wide" onclick="setCompanyVideoFormat('wide')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">
+                        Horizontal (16:9)
+                    </button>
+                </div>
+                <button type="button" id="cvm-btn-record" onclick="recordCompanyPromoVideo()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold flex items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i> <span>Gravar e Baixar Vídeo</span>
+                </button>
+            </div>
+
+            <div class="flex justify-center bg-slate-950 rounded-2xl p-4 border border-slate-800">
+                <div id="cvm-canvas-box" class="w-[220px] sm:w-[250px] aspect-[9/16] rounded-xl overflow-hidden border border-indigo-400/30 bg-slate-900">
+                    <canvas id="company-video-canvas" width="540" height="960" class="w-full h-full block"></canvas>
+                </div>
             </div>
         </div>
     </div>
@@ -652,8 +682,8 @@
     <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl">
             <h3 class="text-lg font-extrabold text-slate-900 mb-1">Acesso do Administrador</h3>
-            <p class="text-xs text-slate-500 mb-4">Digite a senha de admin para liberar a personalização rápida de cores.</p>
-            <input type="text" id="admin-pass-input" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();submitAdminLogin();}" placeholder="Digite a senha de admin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm mb-2 focus:outline-none focus:border-indigo-500">
+            <p class="text-xs text-slate-500 mb-4">Digite a senha de admin para liberar o menu de cores e o editor criador.</p>
+            <input type="password" id="admin-pass-input" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();submitAdminLogin();}" placeholder="Digite a senha de admin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm mb-2 focus:outline-none focus:border-indigo-500">
             <p id="admin-pass-error" class="hidden text-xs font-bold text-rose-600 mb-3">Senha incorreta.</p>
             <div class="flex gap-2">
                 <button type="button" onclick="closeAdminModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
@@ -733,20 +763,36 @@
 
         const ADMIN_PASS_KEY = '@adgmgc159';
         const COLOR_STORAGE_KEY = 'conectalocal_colors_v1';
+        const STATE_STORAGE_KEY = 'conectalocal_state_v1';
 
         let companies = [...DEFAULT_COMPANIES];
         let affiliates = [...DEFAULT_AFFILIATES];
+        let pixReceiverKey = '17997472315';
+        let instagramHandle = '@conectalocalfernandopolis';
         let selectedCategory = 'Todas';
         let selectedAffiliateNet = 'Todas';
         let currentViewingCompanyId = null;
         let isCadastroUnlocked = false;
         let selectedPlanName = 'Destaque Pro';
         let selectedPlanFeatured = true;
+        let selectedPaymentMethodName = 'PIX Instantâneo';
         let currentThemeColors = { primary: '#4f46e5', accent: '#10b981', bg: '#f8fafc' };
         let isAdminLoggedIn = false;
         let logoTapCount = 0;
         let logoTapTimer = null;
         let toastTimer = null;
+
+        let activeVideoCompany = null;
+        let companyVideoFormat = 'reels';
+        let companyVideoAnimId = null;
+        let companyVideoStartTime = 0;
+        let isRecordingCompanyVideo = false;
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
 
         function showToast(message) {
             const banner = document.getElementById('toast-banner');
@@ -758,6 +804,51 @@
             toastTimer = setTimeout(() => {
                 banner.classList.add('hidden');
             }, 3500);
+        }
+
+        function persistLocalState() {
+            try {
+                localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify({
+                    companies,
+                    affiliates,
+                    pixReceiverKey,
+                    instagramHandle
+                }));
+            } catch (e) {}
+        }
+
+        function loadLocalState() {
+            try {
+                const raw = localStorage.getItem(STATE_STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed.companies) && parsed.companies.length > 0) {
+                    companies = parsed.companies;
+                }
+                if (Array.isArray(parsed.affiliates) && parsed.affiliates.length > 0) {
+                    affiliates = parsed.affiliates;
+                }
+                if (parsed.pixReceiverKey) pixReceiverKey = String(parsed.pixReceiverKey);
+                if (parsed.instagramHandle) instagramHandle = String(parsed.instagramHandle);
+            } catch (e) {}
+        }
+
+        async function syncAllStateToCloud() {
+            persistLocalState();
+            renderVitrine();
+            renderAffiliates();
+            renderAdminCompaniesList();
+            renderAdminAffiliatesList();
+
+            if (window.__cloudStore && typeof window.__cloudStore.saveState === 'function') {
+                await window.__cloudStore.saveState({
+                    companies,
+                    affiliates,
+                    pixReceiverKey,
+                    instagramHandle,
+                    themeColors: currentThemeColors
+                });
+            }
         }
 
         function handleLogoClick() {
@@ -780,7 +871,7 @@
             const label = document.getElementById('cloud-status-label');
             if (!label || !window.__cloudStore) return;
             if (window.__cloudStore.lastError) {
-                label.textContent = 'Nuvem: aviso';
+                label.textContent = 'Nuvem: modo local';
                 label.className = 'font-semibold text-amber-600';
             } else if (window.__cloudStore.ready) {
                 label.textContent = 'Nuvem: sincronizada';
@@ -817,12 +908,15 @@
                         affiliates = parsedAff;
                     }
                 }
+                if (data.pixReceiverKey) pixReceiverKey = String(data.pixReceiverKey);
+                if (data.instagramHandle) instagramHandle = String(data.instagramHandle);
+
+                persistLocalState();
                 renderVitrine();
                 renderAffiliates();
-                updateSchemaJSONLD();
-            } catch (err) {
-                console.warn('Erro ao aplicar snapshot da nuvem:', err);
-            }
+                renderAdminCompaniesList();
+                renderAdminAffiliatesList();
+            } catch (err) {}
         };
 
         window.pushInitialStateToCloud = async function () {
@@ -830,34 +924,12 @@
                 await window.__cloudStore.saveState({
                     companies,
                     affiliates,
+                    pixReceiverKey,
+                    instagramHandle,
                     themeColors: currentThemeColors
                 });
             }
         };
-
-        function updateSchemaJSONLD() {
-            const el = document.getElementById('seo-schema-jsonld');
-            if (!el) return;
-            const schema = {
-                '@context': 'https://schema.org',
-                '@type': 'ItemList',
-                name: 'Empresas Cadastradas no ConectaLocal',
-                url: 'https://guiaconectalocal.com.br/',
-                numberOfItems: companies.length,
-                itemListElement: companies.map((c, idx) => ({
-                    '@type': 'ListItem',
-                    position: idx + 1,
-                    item: {
-                        '@type': 'LocalBusiness',
-                        name: c.nome,
-                        description: c.descricao,
-                        telephone: `+${c.whatsapp.replace(/\D/g, '')}`,
-                        address: c.endereco
-                    }
-                }))
-            };
-            el.textContent = JSON.stringify(schema);
-        }
 
         function navigateTo(viewName) {
             const target = viewName === 'admin' ? 'vitrine' : viewName;
@@ -887,14 +959,14 @@
             if (!marquee) return;
             const items = [...companies, ...companies];
             marquee.innerHTML = items.map(c => `
-                <button type="button" onclick="openCompanyProfile('${c.id}')" class="shrink-0 flex items-center gap-3 bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-2xl px-3.5 py-2 transition-all group">
-                    <img src="${c.imagem}" alt="Logo ${c.nome}" onerror="this.src='https://placehold.co/100x100/e2e8f0/475569?text=Logo'" class="w-9 h-9 rounded-xl object-cover border border-slate-200">
+                <button type="button" onclick="openCompanyProfile('${escapeHtml(c.id)}')" class="shrink-0 flex items-center gap-3 bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-2xl px-3.5 py-2 transition-all group">
+                    <img src="${escapeHtml(c.imagem)}" alt="Logo ${escapeHtml(c.nome)}" onerror="this.src='https://placehold.co/100x100/e2e8f0/475569?text=Logo'" class="w-9 h-9 rounded-xl object-cover border border-slate-200">
                     <div class="text-left">
                         <div class="flex items-center gap-1.5">
-                            <span class="text-xs font-bold text-slate-800 group-hover:text-indigo-700">${c.nome}</span>
+                            <span class="text-xs font-bold text-slate-800 group-hover:text-indigo-700">${escapeHtml(c.nome)}</span>
                             ${c.destaque ? '<i class="fa-solid fa-star text-[10px] text-amber-500"></i>' : ''}
                         </div>
-                        <span class="block text-[10px] text-slate-500">${c.categoria}</span>
+                        <span class="block text-[10px] text-slate-500">${escapeHtml(c.categoria)}</span>
                     </div>
                 </button>
             `).join('');
@@ -908,9 +980,9 @@
                 const active = selectedCategory === cat;
                 const style = active ? 'background-color: var(--brand-primary); color: #ffffff;' : '';
                 const cls = active
-                    ? 'shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-xs'
+                    ? 'shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm'
                     : 'shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-50';
-                return `<button type="button" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" class="${cls}" style="${style}">${cat}</button>`;
+                return `<button type="button" onclick="selectCategory('${escapeHtml(cat).replace(/'/g, "\\'")}')" class="${cls}" style="${style}">${escapeHtml(cat)}</button>`;
             }).join('');
         }
 
@@ -927,10 +999,10 @@
             const filtered = companies.filter(c => {
                 const matchCat = selectedCategory === 'Todas' || c.categoria === selectedCategory;
                 const matchTerm = !term ||
-                    c.nome.toLowerCase().includes(term) ||
-                    c.categoria.toLowerCase().includes(term) ||
-                    c.descricao.toLowerCase().includes(term) ||
-                    c.endereco.toLowerCase().includes(term);
+                    String(c.nome || '').toLowerCase().includes(term) ||
+                    String(c.categoria || '').toLowerCase().includes(term) ||
+                    String(c.descricao || '').toLowerCase().includes(term) ||
+                    String(c.endereco || '').toLowerCase().includes(term);
                 return matchCat && matchTerm;
             });
 
@@ -945,29 +1017,29 @@
             empty.classList.add('hidden');
             grid.innerHTML = filtered.map(c => {
                 const waText = encodeURIComponent(`Olá! Vi o anúncio da *${c.nome}* no ConectaLocal e gostaria de mais informações.`);
-                const cleanPhone = c.whatsapp.replace(/\D/g, '');
+                const cleanPhone = String(c.whatsapp || '').replace(/\D/g, '');
                 return `
-                    <article class="bg-white rounded-3xl border ${c.destaque ? 'border-amber-300 ring-2 ring-amber-400/20' : 'border-slate-200'} overflow-hidden shadow-2xs hover:shadow-lg transition-all flex flex-col justify-between group">
+                    <article class="bg-white rounded-3xl border ${c.destaque ? 'border-amber-300 ring-2 ring-amber-400/20' : 'border-slate-200'} overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col justify-between group">
                         <div>
-                            <div class="relative h-48 bg-slate-100 overflow-hidden cursor-pointer" onclick="openCompanyProfile('${c.id}')">
-                                <img src="${c.imagem}" alt="${c.nome}" onerror="this.src='https://placehold.co/800x450/e2e8f0/475569?text=Empresa'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                ${c.destaque ? '<span class="absolute top-3 left-3 bg-amber-400 text-amber-950 text-[11px] font-extrabold px-3 py-1 rounded-full shadow-xs"><i class="fa-solid fa-star mr-1"></i> DESTAQUE</span>' : ''}
-                                <span class="absolute bottom-3 left-3 bg-slate-900/80 text-white text-xs font-semibold px-3 py-1 rounded-lg">${c.categoria}</span>
+                            <div class="relative h-48 bg-slate-100 overflow-hidden cursor-pointer" onclick="openCompanyProfile('${escapeHtml(c.id)}')">
+                                <img src="${escapeHtml(c.imagem)}" alt="${escapeHtml(c.nome)}" onerror="this.src='https://placehold.co/800x450/e2e8f0/475569?text=Empresa'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                ${c.destaque ? '<span class="absolute top-3 left-3 bg-amber-400 text-amber-950 text-[11px] font-extrabold px-3 py-1 rounded-full shadow-sm"><i class="fa-solid fa-star mr-1"></i> DESTAQUE</span>' : ''}
+                                <span class="absolute bottom-3 left-3 bg-slate-900/80 text-white text-xs font-semibold px-3 py-1 rounded-lg">${escapeHtml(c.categoria)}</span>
                             </div>
                             <div class="p-5">
-                                <h3 onclick="openCompanyProfile('${c.id}')" class="font-extrabold text-lg text-slate-900 hover:text-indigo-600 cursor-pointer transition-colors mb-1.5">${c.nome}</h3>
+                                <h3 onclick="openCompanyProfile('${escapeHtml(c.id)}')" class="font-extrabold text-lg text-slate-900 hover:text-indigo-600 cursor-pointer transition-colors mb-1.5">${escapeHtml(c.nome)}</h3>
                                 <p class="text-xs text-slate-500 mb-3 flex items-start gap-1.5">
                                     <i class="fa-solid fa-location-dot mt-0.5 shrink-0" style="color: var(--brand-primary);"></i>
-                                    <span>${c.endereco}</span>
+                                    <span>${escapeHtml(c.endereco)}</span>
                                 </p>
-                                <p class="text-sm text-slate-600 line-clamp-3">${c.descricao}</p>
+                                <p class="text-sm text-slate-600 line-clamp-3">${escapeHtml(c.descricao)}</p>
                             </div>
                         </div>
                         <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center gap-2">
-                            <a href="https://wa.me/${cleanPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 text-white text-xs font-bold rounded-xl text-center shadow-2xs transition-opacity hover:opacity-95 flex items-center justify-center gap-1.5" style="background-color: var(--brand-accent);">
+                            <a href="https://wa.me/${cleanPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 text-white text-xs font-bold rounded-xl text-center shadow-sm transition-opacity hover:opacity-95 flex items-center justify-center gap-1.5" style="background-color: var(--brand-accent);">
                                 <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
                             </a>
-                            <button type="button" onclick="openCompanyProfile('${c.id}')" class="py-2.5 px-3.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-xl transition-colors">
+                            <button type="button" onclick="openCompanyProfile('${escapeHtml(c.id)}')" class="py-2.5 px-3.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-xl transition-colors">
                                 Ver Página
                             </button>
                         </div>
@@ -982,20 +1054,20 @@
             currentViewingCompanyId = id;
 
             const container = document.getElementById('company-profile-container');
-            const cleanPhone = comp.whatsapp.replace(/\D/g, '');
+            const cleanPhone = String(comp.whatsapp || '').replace(/\D/g, '');
             const waText = encodeURIComponent(`Olá! Vi a página da *${comp.nome}* no ConectaLocal e gostaria de atendimento.`);
             const mapQuery = encodeURIComponent(comp.endereco);
 
             container.innerHTML = `
                 <div class="h-64 sm:h-80 bg-slate-100 relative">
-                    <img src="${comp.imagem}" alt="${comp.nome}" onerror="this.src='https://placehold.co/1000x500/e2e8f0/475569?text=Empresa'" class="w-full h-full object-cover">
-                    <span class="absolute bottom-4 left-4 bg-slate-900/85 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl">${comp.categoria}</span>
+                    <img src="${escapeHtml(comp.imagem)}" alt="${escapeHtml(comp.nome)}" onerror="this.src='https://placehold.co/1000x500/e2e8f0/475569?text=Empresa'" class="w-full h-full object-cover">
+                    <span class="absolute bottom-4 left-4 bg-slate-900/85 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl">${escapeHtml(comp.categoria)}</span>
                 </div>
                 <div class="p-6 sm:p-8 space-y-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${comp.nome}</h2>
-                            <p class="text-sm text-slate-500 mt-1"><i class="fa-solid fa-location-dot mr-1.5 text-indigo-500"></i>${comp.endereco}</p>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${escapeHtml(comp.nome)}</h2>
+                            <p class="text-sm text-slate-500 mt-1"><i class="fa-solid fa-location-dot mr-1.5 text-indigo-500"></i>${escapeHtml(comp.endereco)}</p>
                         </div>
                         <div class="flex flex-wrap gap-2.5">
                             <a href="https://wa.me/${cleanPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" class="py-3 px-5 text-white text-sm font-bold rounded-xl flex items-center gap-2 shadow-sm" style="background-color: var(--brand-accent);">
@@ -1008,7 +1080,7 @@
                     </div>
                     <div class="border-t border-slate-100 pt-5">
                         <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Sobre a Empresa</h3>
-                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line">${comp.descricao}</p>
+                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(comp.descricao)}</p>
                     </div>
                 </div>
             `;
@@ -1033,8 +1105,9 @@
 
         function setAffiliateFilter(net) {
             selectedAffiliateNet = net;
+            const slug = String(net || '').replace(/\s+/g, '-');
             document.querySelectorAll('.aff-filter-btn').forEach(btn => {
-                const isSelected = btn.id === `aff-filter-${net}`;
+                const isSelected = btn.id === `aff-filter-${slug}`;
                 btn.classList.toggle('ring-2', isSelected);
                 btn.classList.toggle('ring-white', isSelected);
             });
@@ -1057,21 +1130,33 @@
                 <div class="bg-white/10 border border-white/15 rounded-2xl overflow-hidden flex flex-col justify-between">
                     <div>
                         <div class="h-36 bg-slate-900">
-                            <img src="${item.imagem}" alt="${item.titulo}" onerror="this.src='https://placehold.co/600x400/1e293b/e2e8f0?text=Oferta'" class="w-full h-full object-cover">
+                            <img src="${escapeHtml(item.imagem)}" alt="${escapeHtml(item.titulo)}" onerror="this.src='https://placehold.co/600x400/1e293b/e2e8f0?text=Oferta'" class="w-full h-full object-cover">
                         </div>
                         <div class="p-4">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">${item.rede}</span>
-                            <h3 class="font-bold text-sm text-white mt-1">${item.titulo}</h3>
-                            <p class="text-lg font-extrabold mt-2" style="color: var(--brand-accent);">${item.preco}</p>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">${escapeHtml(item.rede)}</span>
+                            <h3 class="font-bold text-sm text-white mt-1">${escapeHtml(item.titulo)}</h3>
+                            <p class="text-lg font-extrabold mt-2" style="color: var(--brand-accent);">${escapeHtml(item.preco)}</p>
                         </div>
                     </div>
                     <div class="px-4 pb-4">
-                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="block w-full py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-extrabold text-center transition-colors">
+                        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="block w-full py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-extrabold text-center transition-colors">
                             Ver Oferta →
                         </a>
                     </div>
                 </div>
             `).join('');
+        }
+
+        function selectPaymentMethod(method) {
+            const map = { pix: 'PIX Instantâneo', card: 'Cartão', whatsapp: 'WhatsApp' };
+            selectedPaymentMethodName = map[method] || 'PIX Instantâneo';
+            document.querySelectorAll('.pay-method-btn').forEach(btn => {
+                btn.className = 'pay-method-btn py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700';
+            });
+            const activeBtn = document.getElementById(`pay-btn-${method}`);
+            if (activeBtn) {
+                activeBtn.className = 'pay-method-btn py-2 px-3 rounded-xl text-xs font-extrabold bg-emerald-600 text-white';
+            }
         }
 
         function unlockCadastro(planName, featured) {
@@ -1083,9 +1168,9 @@
             document.getElementById('company-form')?.classList.remove('hidden');
             document.getElementById('badge-unlocked')?.classList.remove('hidden');
             const label = document.getElementById('selected-plan-label');
-            if (label) label.textContent = `Plano selecionado: ${planName}`;
+            if (label) label.textContent = `Plano: ${planName} (${selectedPaymentMethodName})`;
 
-            showToast(`Cadastro liberado (${planName})! Preencha os dados da empresa.`);
+            showToast(`Cadastro liberado (${planName})!`);
             navigateTo('cadastro');
         }
 
@@ -1101,7 +1186,7 @@
 
             if (!nome || !categoria || !whatsapp || !endereco || !descricao) return;
 
-            const newComp = {
+            companies = [{
                 id: 'comp-' + Date.now(),
                 nome,
                 categoria,
@@ -1110,25 +1195,308 @@
                 descricao,
                 imagem,
                 destaque: selectedPlanFeatured
-            };
+            }, ...companies];
 
-            companies = [newComp, ...companies];
-            renderVitrine();
-            updateSchemaJSONLD();
-
-            if (window.__cloudStore && typeof window.__cloudStore.saveState === 'function') {
-                await window.__cloudStore.saveState({ companies, affiliates, themeColors: currentThemeColors });
-            }
-
+            await syncAllStateToCloud();
             e.target.reset();
             showToast('Empresa publicada no guia com sucesso!');
             navigateTo('vitrine');
         }
 
-        /* ==================== CONTROLE RÁPIDO DE CORES (ADMIN) ==================== */
+        /* ==================== GERADOR DE VÍDEO POR EMPRESA ==================== */
+        function openCompanyVideoModal(companyId) {
+            const comp = companies.find(c => c.id === companyId);
+            if (!comp) return;
+            activeVideoCompany = comp;
+            const titleEl = document.getElementById('video-modal-company-name');
+            if (titleEl) titleEl.textContent = `Vídeo Promocional • ${comp.nome}`;
+            document.getElementById('company-video-modal')?.classList.remove('hidden');
+            companyVideoStartTime = performance.now();
+            startCompanyVideoPreviewLoop();
+        }
+
+        function closeCompanyVideoModal() {
+            if (isRecordingCompanyVideo) return;
+            document.getElementById('company-video-modal')?.classList.add('hidden');
+            if (companyVideoAnimId) {
+                cancelAnimationFrame(companyVideoAnimId);
+                companyVideoAnimId = null;
+            }
+        }
+
+        function setCompanyVideoFormat(fmt) {
+            if (isRecordingCompanyVideo) return;
+            companyVideoFormat = fmt;
+            const canvas = document.getElementById('company-video-canvas');
+            const box = document.getElementById('cvm-canvas-box');
+            const btnReels = document.getElementById('cvm-btn-reels');
+            const btnWide = document.getElementById('cvm-btn-wide');
+
+            if (fmt === 'reels') {
+                canvas.width = 540;
+                canvas.height = 960;
+                box.className = 'w-[220px] sm:w-[250px] aspect-[9/16] rounded-xl overflow-hidden border border-indigo-400/30 bg-slate-900';
+                btnReels.className = 'px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold';
+                btnWide.className = 'px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold';
+            } else {
+                canvas.width = 960;
+                canvas.height = 540;
+                box.className = 'w-full aspect-video rounded-xl overflow-hidden border border-indigo-400/30 bg-slate-900';
+                btnWide.className = 'px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold';
+                btnReels.className = 'px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold';
+            }
+            drawCompanyVideoFrame(0);
+        }
+
+        function drawCompanyVideoFrame(tSec) {
+            const canvas = document.getElementById('company-video-canvas');
+            if (!canvas || !activeVideoCompany) return;
+            const ctx = canvas.getContext('2d');
+            const W = canvas.width;
+            const H = canvas.height;
+            const isVert = H > W;
+
+            const grad = ctx.createLinearGradient(0, 0, W, H);
+            grad.addColorStop(0, '#090d16');
+            grad.addColorStop(0.5, currentThemeColors.primary || '#4f46e5');
+            grad.addColorStop(1, '#0f172a');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, H);
+
+            const pulse = Math.sin(tSec * 3) * 8;
+            ctx.fillStyle = 'rgba(255,255,255,0.12)';
+            ctx.beginPath();
+            ctx.arc(W / 2, isVert ? 230 : 140, (isVert ? 90 : 70) + pulse, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#34d399';
+            ctx.font = `800 ${isVert ? 14 : 13}px Inter, sans-serif`;
+            ctx.fillText('CONECTALOCAL • DESTAQUE LOCAL', W / 2, isVert ? 105 : 62);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `900 ${isVert ? 30 : 34}px Inter, sans-serif`;
+            const name = String(activeVideoCompany.nome || 'Empresa').slice(0, 34);
+            ctx.fillText(name, W / 2, isVert ? 375 : 238);
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = `700 ${isVert ? 16 : 16}px Inter, sans-serif`;
+            ctx.fillText(String(activeVideoCompany.categoria || ''), W / 2, isVert ? 415 : 274);
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = `500 ${isVert ? 14 : 14}px Inter, sans-serif`;
+            const desc = String(activeVideoCompany.descricao || '').slice(0, 95);
+            ctx.fillText(desc, W / 2, isVert ? 470 : 322);
+
+            ctx.fillStyle = '#34d399';
+            ctx.font = `800 ${isVert ? 15 : 15}px Inter, sans-serif`;
+            ctx.fillText('📍 ' + String(activeVideoCompany.endereco || '').slice(0, 48), W / 2, isVert ? 540 : 374);
+
+            ctx.fillStyle = '#10b981';
+            ctx.beginPath();
+            ctx.roundRect ? ctx.roundRect(W / 2 - 165, isVert ? 620 : 412, 330, 52, 16) : ctx.rect(W / 2 - 165, isVert ? 620 : 412, 330, 52);
+            ctx.fill();
+
+            ctx.fillStyle = '#022c22';
+            ctx.font = `900 15px Inter, sans-serif`;
+            ctx.fillText('CHAME NO WHATSAPP AGORA', W / 2, isVert ? 652 : 444);
+        }
+
+        function startCompanyVideoPreviewLoop() {
+            if (companyVideoAnimId) cancelAnimationFrame(companyVideoAnimId);
+            const step = (now) => {
+                if (isRecordingCompanyVideo) return;
+                const tSec = (now - companyVideoStartTime) / 1000;
+                drawCompanyVideoFrame(tSec);
+                companyVideoAnimId = requestAnimationFrame(step);
+            };
+            companyVideoAnimId = requestAnimationFrame(step);
+        }
+
+        function recordCompanyPromoVideo() {
+            const canvas = document.getElementById('company-video-canvas');
+            if (!canvas || !activeVideoCompany || isRecordingCompanyVideo) return;
+            if (typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
+                showToast('Gravação não suportada neste navegador.');
+                return;
+            }
+
+            isRecordingCompanyVideo = true;
+            const btn = document.getElementById('cvm-btn-record');
+            if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Gravando (8s)...</span>';
+
+            const stream = canvas.captureStream(30);
+            const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+            const recorder = new MediaRecorder(stream, { mimeType: mime });
+            const chunks = [];
+
+            recorder.ondataavailable = (e) => {
+                if (e.data && e.data.size > 0) chunks.push(e.data);
+            };
+
+            recorder.onstop = () => {
+                isRecordingCompanyVideo = false;
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-download"></i> <span>Gravar e Baixar Vídeo</span>';
+                if (chunks.length > 0) {
+                    const blob = new Blob(chunks, { type: mime });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    const slug = String(activeVideoCompany.nome || 'empresa').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                    a.href = url;
+                    a.download = `video-${slug}-${companyVideoFormat}.webm`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(url), 3000);
+                    showToast('Vídeo da empresa baixado!');
+                }
+                startCompanyVideoPreviewLoop();
+            };
+
+            const start = performance.now();
+            const durMs = 8000;
+            recorder.start(200);
+
+            const recLoop = (now) => {
+                const elapsed = now - start;
+                drawCompanyVideoFrame(elapsed / 1000);
+                if (elapsed < durMs) {
+                    requestAnimationFrame(recLoop);
+                } else if (recorder.state !== 'inactive') {
+                    recorder.stop();
+                }
+            };
+            requestAnimationFrame(recLoop);
+        }
+
+        /* ==================== CONTROLE ADMIN & CORES ==================== */
+        function resetAdminCompanyForm() {
+            const form = document.getElementById('admin-company-form');
+            if (form) form.reset();
+            const idEl = document.getElementById('adm-comp-id');
+            if (idEl) idEl.value = '';
+            const btn = document.getElementById('adm-comp-submit-btn');
+            if (btn) btn.textContent = 'Salvar Empresa';
+        }
+
+        function editAdminCompany(id) {
+            if (!isAdminLoggedIn) return;
+            const comp = companies.find(c => c.id === id);
+            if (!comp) return;
+            document.getElementById('adm-comp-id').value = comp.id;
+            document.getElementById('adm-comp-name').value = comp.nome || '';
+            document.getElementById('adm-comp-category').value = comp.categoria || '';
+            document.getElementById('adm-comp-whatsapp').value = comp.whatsapp || '';
+            document.getElementById('adm-comp-address').value = comp.endereco || '';
+            document.getElementById('adm-comp-image').value = comp.imagem || '';
+            document.getElementById('adm-comp-desc').value = comp.descricao || '';
+            document.getElementById('adm-comp-featured').checked = Boolean(comp.destaque);
+            document.getElementById('adm-comp-submit-btn').textContent = 'Atualizar Empresa';
+        }
+
+        async function handleAdminCompanySave(e) {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+
+            const editId = (document.getElementById('adm-comp-id')?.value || '').trim();
+            const nome = (document.getElementById('adm-comp-name')?.value || '').trim();
+            const categoria = (document.getElementById('adm-comp-category')?.value || '').trim();
+            const whatsapp = (document.getElementById('adm-comp-whatsapp')?.value || '').trim();
+            const endereco = (document.getElementById('adm-comp-address')?.value || '').trim();
+            const imagem = (document.getElementById('adm-comp-image')?.value || '').trim() ||
+                'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80';
+            const descricao = (document.getElementById('adm-comp-desc')?.value || '').trim();
+            const destaque = Boolean(document.getElementById('adm-comp-featured')?.checked);
+
+            if (!nome || !categoria || !whatsapp || !endereco || !descricao) return;
+
+            if (editId) {
+                companies = companies.map(c => c.id === editId ? { ...c, nome, categoria, whatsapp, endereco, imagem, descricao, destaque } : c);
+                showToast('Empresa atualizada!');
+            } else {
+                companies = [{ id: 'comp-' + Date.now(), nome, categoria, whatsapp, endereco, imagem, descricao, destaque }, ...companies];
+                showToast('Empresa adicionada!');
+            }
+
+            resetAdminCompanyForm();
+            await syncAllStateToCloud();
+        }
+
+        function renderAdminCompaniesList() {
+            const listEl = document.getElementById('admin-companies-list');
+            const countEl = document.getElementById('admin-companies-count');
+            if (countEl) countEl.textContent = companies.length;
+            if (!listEl) return;
+
+            listEl.innerHTML = companies.map(c => `
+                <div class="flex items-center justify-between gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[10px]">
+                    <span class="font-bold text-slate-800 truncate">${escapeHtml(c.nome)}</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="openCompanyVideoModal('${escapeHtml(c.id)}')" class="text-emerald-600 hover:underline font-bold">Vídeo</button>
+                        <button type="button" onclick="editAdminCompany('${escapeHtml(c.id)}')" class="text-indigo-600 hover:underline font-bold">Editar</button>
+                        <button type="button" onclick="deleteCompanyById('${escapeHtml(c.id)}')" class="text-rose-600 hover:underline font-bold">Excluir</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function deleteCompanyById(id) {
+            if (!isAdminLoggedIn) return;
+            companies = companies.filter(c => c.id !== id);
+            if (document.getElementById('adm-comp-id')?.value === id) {
+                resetAdminCompanyForm();
+            }
+            await syncAllStateToCloud();
+            showToast('Empresa removida.');
+        }
+
+        async function handleAdminAffiliateSave(e) {
+            e.preventDefault();
+            if (!isAdminLoggedIn) return;
+
+            const rede = (document.getElementById('adm-aff-net')?.value || 'Shopee').trim();
+            const preco = (document.getElementById('adm-aff-price')?.value || '').trim();
+            const titulo = (document.getElementById('adm-aff-title')?.value || '').trim();
+            const url = (document.getElementById('adm-aff-url')?.value || '').trim();
+            const imagem = (document.getElementById('adm-aff-image')?.value || '').trim() ||
+                'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80';
+
+            if (!preco || !titulo || !url) return;
+
+            affiliates = [{ id: 'aff-' + Date.now(), rede, titulo, preco, url, imagem }, ...affiliates];
+            e.target.reset();
+            await syncAllStateToCloud();
+            showToast('Oferta parceira adicionada!');
+        }
+
+        async function deleteAffiliateById(id) {
+            if (!isAdminLoggedIn) return;
+            affiliates = affiliates.filter(a => a.id !== id);
+            await syncAllStateToCloud();
+            showToast('Oferta removida.');
+        }
+
+        function renderAdminAffiliatesList() {
+            const listEl = document.getElementById('admin-affiliates-list');
+            const countEl = document.getElementById('admin-affiliates-count');
+            if (countEl) countEl.textContent = affiliates.length;
+            if (!listEl) return;
+
+            listEl.innerHTML = affiliates.map(a => `
+                <div class="flex items-center justify-between gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[10px]">
+                    <span class="font-bold text-slate-800 truncate">[${escapeHtml(a.rede)}] ${escapeHtml(a.titulo)}</span>
+                    <button type="button" onclick="deleteAffiliateById('${escapeHtml(a.id)}')" class="text-rose-600 hover:underline font-bold shrink-0">Excluir</button>
+                </div>
+            `).join('');
+        }
+
         function setAdminSession(active) {
             isAdminLoggedIn = Boolean(active);
             document.getElementById('admin-color-widget')?.classList.toggle('hidden', !isAdminLoggedIn);
+            if (isAdminLoggedIn) {
+                renderAdminCompaniesList();
+                renderAdminAffiliatesList();
+            }
         }
 
         function openAdminModal() {
@@ -1155,7 +1523,7 @@
             if (val === ADMIN_PASS_KEY || val === ADMIN_PASS_KEY.replace(/^@/, '')) {
                 closeAdminModal();
                 setAdminSession(true);
-                showToast('Modo Admin ativo! Menu de cores liberado.');
+                showToast('Modo Admin ativo!');
             } else if (err) {
                 err.textContent = 'Senha incorreta.';
                 err.classList.remove('hidden');
@@ -1195,10 +1563,12 @@
                     window.__cloudStore.saveState({
                         companies,
                         affiliates,
+                        pixReceiverKey,
+                        instagramHandle,
                         themeColors: currentThemeColors
                     });
                 }
-                showToast('Cores do tema atualizadas!');
+                showToast('Cores atualizadas!');
             }
             renderVitrine();
             renderAffiliates();
@@ -1237,11 +1607,12 @@
         window.addEventListener('hashchange', checkAdminHash);
 
         window.addEventListener('DOMContentLoaded', () => {
+            loadLocalState();
             loadSavedColors();
             checkAdminHash();
+            updateCloudStatusUI();
             renderVitrine();
             renderAffiliates();
-            updateSchemaJSONLD();
         });
     </script>
 </body>
