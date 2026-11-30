@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="seo-page-title">ConectaLocal — Guia Comercial, Empresas e Serviços em Fernandópolis e Região</title>
 
+    <!-- Verificação Lomadee & Google AdSense -->
+    <meta name="lomadee" content="2324685" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2254392300715189" crossorigin="anonymous"></script>
+
     <!-- SEO Meta Tags Principais & Locais -->
     <meta id="seo-meta-description" name="description" content="Encontre as melhores empresas, comércios, restaurantes, assistência técnica, saúde e prestadores de serviços em Fernandópolis e região. Fale direto no WhatsApp ou cadastre sua empresa!">
     <meta name="keywords" content="guia comercial, empresas em Fernandópolis, serviços locais, telefone WhatsApp empresas, delivery Fernandópolis, comércio local, divulgar empresa, marketplace regional">
@@ -70,11 +74,11 @@
         });
     </script>
 
-    <!-- Firebase SDK (Persistência na Nuvem em Tempo Real) -->
+    <!-- Firebase SDK (Persistência na Nuvem em Tempo Real PC <-> Celular) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDocFromServer, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         window.__cloudStore = {
             enabled: false,
@@ -86,8 +90,8 @@
                 try {
                     const ref = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'guia_state', 'principal');
                     await setDoc(ref, {
-                        companiesJson: JSON.stringify(payload.companies || []),
-                        affiliatesJson: JSON.stringify(payload.affiliates || []),
+                        companiesJson: JSON.stringify(Array.isArray(payload.companies) ? payload.companies : []),
+                        affiliatesJson: JSON.stringify(Array.isArray(payload.affiliates) ? payload.affiliates : []),
                         pixReceiverKey: String(payload.pixReceiverKey || '17997472315'),
                         instagramHandle: String(payload.instagramHandle || '@conectalocalfernandopolis'),
                         updatedAt: Date.now()
@@ -96,6 +100,16 @@
                 } catch (err) {
                     console.warn('Falha ao sincronizar na nuvem:', err);
                     return false;
+                }
+            },
+            fetchFreshFromServer: async function() {
+                if (!this.enabled || !this.ready || !this.db) return null;
+                try {
+                    const ref = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'guia_state', 'principal');
+                    const snap = await getDocFromServer(ref);
+                    return snap.exists() ? snap.data() : null;
+                } catch (e) {
+                    return null;
                 }
             }
         };
@@ -121,9 +135,21 @@
                 window.__cloudStore.ready = true;
 
                 const stateRef = doc(db, 'artifacts', window.__cloudStore.appId, 'public', 'data', 'guia_state', 'principal');
-                onSnapshot(stateRef, (snap) => {
+
+                // Busca imediatamente do servidor (ignora cache velho do celular)
+                try {
+                    const serverSnap = await getDocFromServer(stateRef);
+                    if (serverSnap.exists() && typeof window.applyCloudSnapshot === 'function') {
+                        await window.applyCloudSnapshot(serverSnap.data(), true);
+                    }
+                } catch (serverErr) {
+                    console.warn('Leitura inicial servidor:', serverErr);
+                }
+
+                // Escuta em tempo real todas as inclusões e exclusões entre PC e Celular
+                onSnapshot(stateRef, { includeMetadataChanges: false }, (snap) => {
                     if (snap.exists() && typeof window.applyCloudSnapshot === 'function') {
-                        window.applyCloudSnapshot(snap.data());
+                        window.applyCloudSnapshot(snap.data(), false);
                     } else if (!snap.exists() && typeof window.pushInitialStateToCloud === 'function') {
                         window.pushInitialStateToCloud();
                     }
@@ -303,7 +329,7 @@
                         <i class="fa-solid fa-store-slash"></i>
                     </div>
                     <h3 class="text-lg font-bold text-slate-900 mb-1">Nenhuma empresa encontrada</h3>
-                    <p class="text-sm text-slate-500 max-w-md mx-auto mb-5">Tente buscar por outro termo ou limpe os filtros selecionados.</p>
+                    <p class="text-sm text-slate-500 max-w-md mx-auto mb-5">Tente buscar por outro termo ou cadastre sua empresa agora mesmo.</p>
                     <button type="button" onclick="resetFilters()" class="px-5 py-2.5 bg-indigo-50 text-indigo-700 font-semibold rounded-xl text-sm hover:bg-indigo-100 transition-colors">
                         Limpar Filtros
                     </button>
@@ -638,9 +664,15 @@
                     <div>
                         <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase">Modo Criador & Administrador</span>
                         <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Gestão Completa do Guia Comercial</h2>
-                        <p class="text-sm text-slate-500">Cadastre novas empresas, edite anúncios existentes, altere o Instagram oficial, exporte o HTML ou gere vídeos.</p>
+                        <p class="text-sm text-slate-500">Cadastre novas empresas, edite ou exclua anúncios existentes — tudo sincroniza em tempo real entre PC e Celular.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5">
+                        <button type="button" onclick="recoverPreviousCompanies()" class="px-4 py-2.5 text-xs font-bold text-amber-950 bg-amber-400 hover:bg-amber-300 rounded-xl shadow-xs transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-clock-rotate-left"></i> Resgatar Empresas Anteriores
+                        </button>
+                        <button type="button" onclick="forceCloudSyncNow()" class="px-4 py-2.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate"></i> Sincronizar Nuvem Agora
+                        </button>
                         <button type="button" onclick="exportUpdatedHtmlFile()" class="px-4 py-2.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-xs transition-colors flex items-center gap-1.5">
                             <i class="fa-solid fa-file-export"></i> Baixar HTML Atualizado
                         </button>
@@ -673,12 +705,12 @@
                             <i class="fa-solid fa-cloud-check"></i>
                         </div>
                         <div>
-                            <h4 id="admin-storage-title" class="text-xs sm:text-sm font-extrabold text-emerald-950">Empresas sincronizadas no navegador</h4>
-                            <p id="admin-storage-desc" class="text-xs text-emerald-800">Para publicar permanentemente no seu domínio ou evitar perda ao limpar o navegador, clique em "Baixar HTML Atualizado".</p>
+                            <h4 id="admin-storage-title" class="text-xs sm:text-sm font-extrabold text-emerald-950">Empresas sincronizadas na nuvem</h4>
+                            <p id="admin-storage-desc" class="text-xs text-emerald-800">Alterações feitas no PC aparecem automaticamente no celular.</p>
                         </div>
                     </div>
-                    <button type="button" onclick="exportUpdatedHtmlFile()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shrink-0 transition-colors">
-                        Salvar no Arquivo HTML
+                    <button type="button" onclick="forceCloudSyncNow()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shrink-0 transition-colors">
+                        Forçar Sincronização
                     </button>
                 </div>
 
@@ -799,7 +831,7 @@
                     <div class="px-6 py-4 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <h3 class="font-bold text-slate-900 text-sm">Todas as Empresas Cadastradas</h3>
-                            <p class="text-[11px] text-slate-500">Edite dados, aprove cadastros, destaque no topo ou cadastre novas empresas diretamente.</p>
+                            <p class="text-[11px] text-slate-500">Edite dados, aprove cadastros, destaque no topo ou exclua empresas definitivamente.</p>
                         </div>
                         <div class="flex items-center gap-2">
                             <input type="text" id="admin-search-companies" onkeyup="renderAdminView()" placeholder="Filtrar empresa no painel..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
@@ -1065,7 +1097,7 @@
             <div class="mb-5">
                 <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase">Controle do Criador</span>
                 <h3 id="admin-modal-company-title" class="text-2xl font-extrabold text-slate-900 mt-1">Cadastrar Nova Empresa</h3>
-                <p class="text-xs text-slate-500">Preencha ou edite os dados completos da empresa. Alterações são salvas e exibidas imediatamente no guia.</p>
+                <p class="text-xs text-slate-500">Preencha ou edite os dados completos da empresa. Alterações são salvas e exibidas imediatamente no PC e no celular.</p>
             </div>
 
             <form id="admin-company-form" onsubmit="handleAdminSaveCompany(event)" class="space-y-4">
@@ -1350,8 +1382,8 @@
         <button type="button" onclick="openAdminCompanyModal()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl transition-colors">
             + Nova Empresa
         </button>
-        <button type="button" onclick="exportUpdatedHtmlFile()" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold rounded-xl transition-colors flex items-center gap-1">
-            <i class="fa-solid fa-floppy-disk"></i> Salvar / Baixar HTML
+        <button type="button" onclick="forceCloudSyncNow()" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold rounded-xl transition-colors flex items-center gap-1">
+            <i class="fa-solid fa-rotate"></i> Sincronizar Celular
         </button>
     </div>
 
@@ -1363,7 +1395,7 @@
             </button>
             <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase">Gravação Permanente</span>
             <h3 class="text-xl font-extrabold text-slate-900 mt-1 mb-1">Lista Atualizada das Empresas</h3>
-            <p class="text-xs text-slate-500 mb-4">Você pode baixar o arquivo <strong>index.html</strong> completo pronto ou copiar o bloco abaixo para substituir <code>const DEFAULT_COMPANIES = [...]</code> no editor.</p>
+            <p class="text-xs text-slate-500 mb-4">Você pode baixar o arquivo <strong>index.html</strong> completo pronto ou copiar o bloco abaixo para atualizar no GitHub.</p>
             <textarea id="quick-code-export-textarea" rows="10" readonly class="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-950 text-emerald-300 font-mono text-xs focus:outline-none mb-4"></textarea>
             <div class="flex flex-wrap items-center justify-end gap-2.5">
                 <button type="button" onclick="shareHtmlFileOnMobile()" class="px-4 py-2.5 bg-violet-600 hover:bg-violet-700 text-white font-bold rounded-xl text-xs">
@@ -1401,9 +1433,9 @@
         const SITE_BASE_URL = 'https://guiaconectalocal.com.br';
         const DB_NAME = 'ConectaLocalDB_v1';
         const DB_STORE = 'kv_store';
-        const STORAGE_KEY_COMPANIES = 'conectalocal_companies_v2';
+        const STORAGE_KEY_COMPANIES = 'conectalocal_companies_v3';
         const STORAGE_KEY_PAYMENT = 'conectalocal_payment_session_v2';
-        const STORAGE_KEY_AFFILIATES = 'conectalocal_affiliates_v2';
+        const STORAGE_KEY_AFFILIATES = 'conectalocal_affiliates_v3';
         const STORAGE_KEY_ADSENSE = 'conectalocal_adsense_v2';
         const STORAGE_KEY_ADMIN_PASS = 'conectalocal_admin_password_v2';
         const STORAGE_KEY_ADMIN_HASH = 'conectalocal_admin_password_hash_v2';
@@ -1426,6 +1458,19 @@
         let selectedAffiliateFilter = 'Todas';
         let currentViewingCompanyId = null;
 
+        // Variáveis do Gerador de Vídeo Promocional da Empresa
+        let promoVideoMode = 'company';
+        let promoVideoCompany = null;
+        let promoVideoLoadedImg = null;
+        let promoRecordedBlob = null;
+        let promoRecordedBlobUrl = null;
+        let promoRecordedFilename = 'video-empresa.mp4';
+        let promoVideoAnimId = null;
+        let promoMediaRecorder = null;
+        let companyVideoAudioStyle = 'pop';
+        let companyCustomAudioUrl = null;
+        let isCompanyPreviewingAudio = false;
+
         let paymentSession = {
             unlocked: false,
             plan: '',
@@ -1442,64 +1487,19 @@
 
         const DEFAULT_COMPANIES = [
             {
-                id: 'comp-1',
-                name: 'Pizzaria & Forneria Bella Napoli',
-                category: 'Alimentação',
-                whatsapp: '5517997472315',
-                address: 'Av. Expedicionários Brasileiros, 1450 - Centro, Fernandópolis - SP',
-                description: 'Pizzas artesanais assadas no forno a lenha com massa de fermentação natural 48h. Delivery rápido todos os dias a partir das 18h.',
-                image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80',
-                link: 'https://www.instagram.com/conectalocalfernandopolis/',
-                plan: 'Destaque Pro',
-                price: 59.90,
-                featured: true,
-                status: 'approved',
-                createdAt: '2026-11-20'
-            },
-            {
-                id: 'comp-2',
-                name: 'TechFix Assistência Especializada',
+                id: 'comp-edycell-br',
+                name: 'Edycell Br',
                 category: 'Assistência Técnica',
                 whatsapp: '5517997472315',
-                address: 'Rua Brasil, 890 - Centro, Fernandópolis - SP',
-                description: 'Troca de tela, bateria, reparo em placas de iPhone, Samsung, Xiaomi e notebooks. Orçamento gratuito na hora com garantia de 6 meses.',
-                image: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80',
+                address: 'Fernandópolis - SP',
+                description: 'Assistência técnica especializada em smartphones, troca de telas, baterias, manutenção em geral, capinhas, películas e acessórios para celulares com atendimento rápido e garantia.',
+                image: 'https://images.unsplash.com/photo-1597740985671-2a8a3b80502e?auto=format&fit=crop&w=800&q=80',
                 link: 'https://www.instagram.com/conectalocalfernandopolis/',
                 plan: 'Destaque Pro',
                 price: 59.90,
                 featured: true,
                 status: 'approved',
-                createdAt: '2026-11-21'
-            },
-            {
-                id: 'comp-3',
-                name: 'Clínica OdontoPrime & Estética',
-                category: 'Saúde & Estética',
-                whatsapp: '5517997472315',
-                address: 'Av. Líbero de Almeida Silvares, 2100 - Coester, Fernandópolis - SP',
-                description: 'Implantes, lentes de contato dental, clareamento a laser e harmonização facial. Atendimento humanizado e horários flexíveis.',
-                image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80',
-                link: '',
-                plan: 'Plano Mensal',
-                price: 29.90,
-                featured: false,
-                status: 'approved',
-                createdAt: '2026-11-22'
-            },
-            {
-                id: 'comp-4',
-                name: 'Auto Center São Cristóvão',
-                category: 'Automotivo',
-                whatsapp: '5517997472315',
-                address: 'Av. Amadeu Bizelli, 640 - Jardim Paulista, Fernandópolis - SP',
-                description: 'Alinhamento 3D, balanceamento, troca de óleo, suspensão, freios e injeção eletrônica completa para veículos nacionais e importados.',
-                image: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=80',
-                link: '',
-                plan: 'Plano Mensal',
-                price: 29.90,
-                featured: false,
-                status: 'approved',
-                createdAt: '2026-11-23'
+                createdAt: '2026-01-01'
             }
         ];
 
@@ -1851,6 +1851,7 @@
             instagramHandle = normalizeInstagramHandle(instagramHandle);
             await dbSetItem(STORAGE_KEY_IG_HANDLE, instagramHandle);
             hasUnsavedHtmlChanges = true;
+            await syncAllStateToCloud();
             updateAdminStorageBanner();
             applyInstagramHandleUI();
             showToast(`Instagram atualizado para ${instagramHandle}!`);
@@ -1951,33 +1952,30 @@
             }
         }
 
-        // ==================== CARREGAMENTO & PERSISTÊNCIA ====================
+        // ==================== CARREGAMENTO & PERSISTÊNCIA (SINCRONIZAÇÃO PC <-> CELULAR) ====================
         let lastCloudTimestamp = 0;
 
-        window.applyCloudSnapshot = async function(cloudData) {
+        window.applyCloudSnapshot = async function(cloudData, isInitialServerFetch = false) {
             if (!cloudData) return;
             const remoteTs = Number(cloudData.updatedAt || 0);
-            if (remoteTs && remoteTs <= lastCloudTimestamp) return;
+            if (!isInitialServerFetch && remoteTs && remoteTs <= lastCloudTimestamp) return;
             lastCloudTimestamp = remoteTs || Date.now();
 
-            let changed = false;
-            if (cloudData.companiesJson) {
+            if (typeof cloudData.companiesJson === 'string') {
                 try {
                     const parsed = JSON.parse(cloudData.companiesJson);
                     if (Array.isArray(parsed)) {
                         companies = parsed;
                         await dbSetItem(STORAGE_KEY_COMPANIES, companies);
-                        changed = true;
                     }
                 } catch (e) {}
             }
-            if (cloudData.affiliatesJson) {
+            if (typeof cloudData.affiliatesJson === 'string') {
                 try {
                     const parsedAff = JSON.parse(cloudData.affiliatesJson);
                     if (Array.isArray(parsedAff)) {
                         affiliateOffers = parsedAff;
                         await dbSetItem(STORAGE_KEY_AFFILIATES, affiliateOffers);
-                        changed = true;
                     }
                 } catch (e) {}
             }
@@ -1991,14 +1989,12 @@
                 applyInstagramHandleUI();
             }
 
-            if (changed) {
-                hasUnsavedHtmlChanges = false;
-                updateAdminStorageBanner();
-                renderLogoMarquee();
-                renderVitrine();
-                renderAffiliateOffers();
-                if (isAdminLoggedIn) renderAdminView();
-            }
+            hasUnsavedHtmlChanges = false;
+            updateAdminStorageBanner();
+            renderLogoMarquee();
+            renderVitrine();
+            renderAffiliateOffers();
+            if (isAdminLoggedIn) renderAdminView();
         };
 
         window.pushInitialStateToCloud = async function() {
@@ -2031,14 +2027,34 @@
             return false;
         }
 
+        async function forceCloudSyncNow() {
+            if (window.__cloudStore && window.__cloudStore.enabled) {
+                const ok = await syncAllStateToCloud();
+                if (ok) {
+                    showToast('Sincronizado com a nuvem! O celular já recebeu a lista atualizada.');
+                } else {
+                    showToast('Não foi possível conectar à nuvem agora. Verifique sua internet.', 'error');
+                }
+            } else {
+                showToast('Nuvem ainda conectando, tente novamente em 2 segundos.', 'error');
+            }
+        }
+
         async function loadAllData() {
             try {
                 const storedCompanies = await dbGetItem(STORAGE_KEY_COMPANIES);
-                if (Array.isArray(storedCompanies)) {
+                const legacyCompanies = await dbGetItem('conectalocal_companies_v2');
+
+                if (Array.isArray(storedCompanies) && storedCompanies.length > 0) {
+                    companies = storedCompanies;
+                } else if (Array.isArray(legacyCompanies) && legacyCompanies.length > 0) {
+                    // Resgata automaticamente as empresas que estavam cadastradas antes
+                    companies = legacyCompanies;
+                    await dbSetItem(STORAGE_KEY_COMPANIES, companies);
+                } else if (Array.isArray(storedCompanies)) {
                     companies = storedCompanies;
                 } else {
                     companies = [...DEFAULT_COMPANIES];
-                    await dbSetItem(STORAGE_KEY_COMPANIES, companies);
                 }
             } catch (e) {
                 companies = [...DEFAULT_COMPANIES];
@@ -2050,7 +2066,6 @@
                     affiliateOffers = storedAffiliates;
                 } else {
                     affiliateOffers = [...DEFAULT_AFFILIATES];
-                    await dbSetItem(STORAGE_KEY_AFFILIATES, affiliateOffers);
                 }
             } catch (e) {
                 affiliateOffers = [...DEFAULT_AFFILIATES];
@@ -2109,25 +2124,17 @@
                 icon.className = 'w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0';
                 icon.innerHTML = '<i class="fa-solid fa-cloud-check"></i>';
                 title.className = 'text-xs sm:text-sm font-extrabold text-emerald-950';
-                title.textContent = `Sincronizado na Nuvem em Tempo Real (${companies.length} empresas salvas)`;
+                title.textContent = `Sincronizado na Nuvem em Tempo Real (${companies.length} empresas ativas)`;
                 desc.className = 'text-xs text-emerald-800';
-                desc.textContent = 'Suas empresas ficam salvas automaticamente mesmo se você atualizar a página ou abrir em outro aparelho.';
-            } else if (hasUnsavedHtmlChanges) {
+                desc.textContent = 'Tudo o que você cadastrar ou excluir aqui atualiza automaticamente no PC e no Celular.';
+            } else {
                 banner.className = 'bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
                 icon.className = 'w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0';
                 icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
                 title.className = 'text-xs sm:text-sm font-extrabold text-amber-950';
                 title.textContent = `Alterações salvas localmente (${companies.length} empresas)`;
                 desc.className = 'text-xs text-amber-800';
-                desc.textContent = 'Clique em "Salvar no Arquivo HTML" para baixar ou copiar o código atualizado com suas novas empresas.';
-            } else {
-                banner.className = 'bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-                icon.className = 'w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0';
-                icon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
-                title.className = 'text-xs sm:text-sm font-extrabold text-emerald-950';
-                title.textContent = `Todas as ${companies.length} empresas estão prontas`;
-                desc.className = 'text-xs text-emerald-800';
-                desc.textContent = 'Use "Baixar HTML Atualizado" para exportar o arquivo final do site.';
+                desc.textContent = 'Clique em "Forçar Sincronização" para enviar para a nuvem e atualizar no celular.';
             }
         }
 
@@ -2139,7 +2146,7 @@
             renderLogoMarquee();
             renderVitrine();
             if (!ok && !cloudSaved) {
-                showToast('Aviso: use o botão "Salvar / Baixar HTML" para gravar seus dados.', 'error');
+                showToast('Aviso: clique em "Sincronizar Nuvem Agora" para enviar ao celular.', 'error');
             }
             return true;
         }
@@ -2296,13 +2303,6 @@
             if (!textarea) return;
             copyTextFallback(textarea.value);
             showToast('Código HTML completo copiado! Agora cole no GitHub.');
-        }
-
-        function copyQuickCompaniesCode() {
-            const textarea = document.getElementById('quick-code-export-textarea');
-            if (!textarea) return;
-            copyTextFallback(textarea.value);
-            showToast('Código atualizado copiado! Cole no editor à direita para atualizar o arquivo.');
         }
 
         // ==================== SEO DINÂMICO ====================
@@ -3178,6 +3178,7 @@
             pixReceiverKey = newKey;
             await dbSetItem(STORAGE_KEY_PIX_KEY, pixReceiverKey);
             hasUnsavedHtmlChanges = true;
+            await syncAllStateToCloud();
             updateAdminStorageBanner();
             showToast('Chave PIX recebedora atualizada com sucesso!');
         }
@@ -3223,7 +3224,7 @@
             const listEl = document.getElementById('admin-companies-list');
             if (listEl) {
                 if (filteredCompanies.length === 0) {
-                    listEl.innerHTML = '<p class="p-6 text-center text-xs text-slate-500">Nenhuma empresa encontrada.</p>';
+                    listEl.innerHTML = '<p class="p-6 text-center text-xs text-slate-500">Nenhuma empresa cadastrada no momento.</p>';
                 } else {
                     listEl.innerHTML = filteredCompanies.map(comp => `
                         <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
@@ -3322,7 +3323,7 @@
             }
             await saveCompanies();
             renderAdminView();
-            showToast('Empresa excluída! Clique em "Salvar no Arquivo HTML" para atualizar no servidor.');
+            showToast('Empresa excluída! Sincronizado no PC e no Celular.');
         }
 
         // ==================== MODAL ADMIN: CADASTRAR / EDITAR EMPRESA ====================
@@ -3453,7 +3454,7 @@
                 await saveCompanies();
                 closeAdminCompanyModal();
                 renderAdminView();
-                showToast(editId ? 'Dados da empresa salvos com sucesso!' : 'Nova empresa cadastrada e publicada com sucesso!');
+                showToast(editId ? 'Dados da empresa salvos e sincronizados!' : 'Nova empresa cadastrada e publicada no PC e Celular!');
             } catch (err) {
                 console.error('Erro ao salvar empresa no admin:', err);
                 showToast('Não foi possível salvar a empresa: ' + (err?.message || 'erro inesperado.'), 'error');
@@ -3570,26 +3571,10 @@
             await saveCompanies();
             await saveAffiliates();
             renderAdminView();
-            showToast('Dados de demonstração restaurados!');
+            showToast('Lista limpa e sincronizada!');
         }
-
-        // ==================== GERADOR DE VÍDEO PROMOCIONAL (CANVAS + MEDIARECORDER) ====================
-        let promoVideoMode = 'company';
-        let promoVideoCompany = null;
-        let promoVideoLoadedImg = null;
-        let promoVideoAnimId = null;
-        let promoMediaRecorder = null;
-        let promoRecordedBlobUrl = null;
-        let promoRecordedBlob = null;
-        let promoRecordedFilename = 'video-empresa.mp4';
-        let companyVideoAudioStyle = 'pop';
-        let companyCustomAudioUrl = null;
-        let isCompanyPreviewingAudio = false;
-
         function selectCompanyVideoAudio(style) {
             companyVideoAudioStyle = style;
-            studioAudioStyle = style;
-
             ['pop', 'lofi', 'acoustic'].forEach(st => {
                 const el = document.getElementById(`comp-audio-opt-${st}`);
                 if (!el) return;
@@ -3610,10 +3595,14 @@
                 if (style === 'pop') badge.textContent = 'Pop Comercial Alegre';
                 else if (style === 'lofi') badge.textContent = 'Lo-Fi Chill Elegante';
                 else if (style === 'acoustic') badge.textContent = 'Violão Acústico Brasil';
-                else badge.textContent = 'Áudio Personalizado';
+                else badge.textContent = 'Áudio Personalizado Ativo';
             }
 
             if (isCompanyPreviewingAudio) {
+                studioAudioStyle = style;
+                if (style === 'custom' && companyCustomAudioUrl) {
+                    studioCustomAudioUrl = companyCustomAudioUrl;
+                }
                 stopAdminStudioAudioEngine();
                 startAdminStudioAudioEngine(true);
             }
@@ -4284,130 +4273,70 @@
             osc.stop(startTime + duration + 0.04);
         }
 
-        function studioPlayDrum(ctx, dest, kind, startTime) {
-            if (kind === 'kick') {
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(115, startTime);
-                osc.frequency.exponentialRampToValueAtTime(44, startTime + 0.18);
-                gain.gain.setValueAtTime(0.30, startTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.22);
-                osc.connect(gain);
-                gain.connect(dest);
-                osc.start(startTime);
-                osc.stop(startTime + 0.24);
-            } else {
-                const bufferSize = Math.floor(ctx.sampleRate * (kind === 'snare' ? 0.11 : 0.04));
-                const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-                const data = noiseBuffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-                const noise = ctx.createBufferSource();
-                noise.buffer = noiseBuffer;
-                const filter = ctx.createBiquadFilter();
-                filter.type = kind === 'snare' ? 'bandpass' : 'highpass';
-                filter.frequency.setValueAtTime(kind === 'snare' ? 1400 : 6500, startTime);
-                const gain = ctx.createGain();
-                gain.gain.setValueAtTime(kind === 'snare' ? 0.09 : 0.035, startTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, startTime + (kind === 'snare' ? 0.11 : 0.04));
-                noise.connect(filter);
-                filter.connect(gain);
-                gain.connect(dest);
-                noise.start(startTime);
-            }
-        }
-
-        function startAdminStudioAudioEngine(playToSpeakers = true) {
+        function startAdminStudioAudioEngine(monitorOnSpeakers = false) {
             stopAdminStudioAudioEngine();
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            if (!AudioContextClass) return null;
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
 
-            studioAudioCtx = new AudioContextClass();
-            if (studioAudioCtx.state === 'suspended') studioAudioCtx.resume();
+            studioAudioCtx = new AudioCtx();
+            if (studioAudioCtx.state === 'suspended') {
+                studioAudioCtx.resume().catch(() => {});
+            }
 
             studioAudioDest = studioAudioCtx.createMediaStreamDestination();
             const masterGain = studioAudioCtx.createGain();
-            masterGain.gain.value = 0.55;
+            masterGain.gain.setValueAtTime(0.85, studioAudioCtx.currentTime);
             masterGain.connect(studioAudioDest);
-            if (playToSpeakers) masterGain.connect(studioAudioCtx.destination);
+
+            if (monitorOnSpeakers) {
+                masterGain.connect(studioAudioCtx.destination);
+            }
 
             if (studioAudioStyle === 'custom' && studioCustomAudioUrl) {
                 studioCustomAudioEl = new Audio(studioCustomAudioUrl);
-                studioCustomAudioEl.crossOrigin = 'anonymous';
                 studioCustomAudioEl.loop = true;
-                const mediaSource = studioAudioCtx.createMediaElementSource(studioCustomAudioEl);
-                mediaSource.connect(masterGain);
+                studioCustomAudioEl.crossOrigin = 'anonymous';
+                const source = studioAudioCtx.createMediaElementSource(studioCustomAudioEl);
+                source.connect(masterGain);
                 studioCustomAudioEl.play().catch(() => {});
                 return studioAudioDest.stream;
             }
 
-            const progressions = {
-                pop: {
-                    stepMs: 250,
-                    chords: [
-                        [261.63, 329.63, 392.00, 493.88],
-                        [196.00, 246.94, 293.66, 392.00],
-                        [220.00, 261.63, 329.63, 392.00],
-                        [174.61, 220.00, 261.63, 349.23]
-                    ],
-                    bass: [130.81, 98.00, 110.00, 87.31],
-                    arpeggio: [523.25, 659.25, 783.99, 659.25, 587.33, 493.88, 587.33, 659.25]
-                },
-                lofi: {
-                    stepMs: 360,
-                    chords: [
-                        [293.66, 349.23, 440.00, 523.25],
-                        [196.00, 246.94, 349.23, 440.00],
-                        [261.63, 329.63, 392.00, 493.88],
-                        [220.00, 261.63, 329.63, 392.00]
-                    ],
-                    bass: [146.83, 98.00, 130.81, 110.00],
-                    arpeggio: [523.25, 0, 493.88, 440.00, 392.00, 0, 329.63, 392.00]
-                },
-                acoustic: {
-                    stepMs: 280,
-                    chords: [
-                        [196.00, 246.94, 293.66, 392.00],
-                        [293.66, 369.99, 440.00, 587.33],
-                        [164.81, 246.94, 329.63, 392.00],
-                        [261.63, 329.63, 392.00, 523.25]
-                    ],
-                    bass: [98.00, 146.83, 82.41, 130.81],
-                    arpeggio: [392.00, 493.88, 587.33, 493.88, 440.00, 369.99, 440.00, 493.88]
-                }
-            };
-
-            const cfg = progressions[studioAudioStyle] || progressions.pop;
             let step = 0;
+            const chordsPop = [[261.63, 329.63, 392.00], [196.00, 246.94, 293.66], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63]];
+            const melodyPop = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 392.00];
 
-            function triggerStep() {
-                if (!studioAudioCtx || studioAudioCtx.state === 'closed') return;
+            const chordsLofi = [[220.00, 261.63, 329.63, 392.00], [174.61, 220.00, 261.63, 329.63], [261.63, 329.63, 392.00, 493.88], [196.00, 246.94, 293.66, 349.23]];
+            const melodyLofi = [440.00, 523.25, 659.25, 587.33, 523.25, 493.88, 392.00, 440.00];
+
+            const chordsAcoustic = [[196.00, 246.94, 293.66, 392.00], [146.83, 220.00, 293.66, 369.99], [164.81, 246.94, 329.63, 392.00], [130.81, 196.00, 261.63, 329.63]];
+            const melodyAcoustic = [392.00, 493.88, 587.33, 493.88, 440.00, 587.33, 659.25, 587.33];
+
+            const intervalMs = studioAudioStyle === 'lofi' ? 450 : 320;
+
+            function scheduleBeat() {
+                if (!studioAudioCtx) return;
                 const now = studioAudioCtx.currentTime;
-                const barIndex = Math.floor(step / 8) % cfg.chords.length;
-                const stepInBar = step % 8;
+                const chordIdx = Math.floor(step / 4) % 4;
+                const noteIdx = step % 8;
 
-                if (stepInBar === 0) {
-                    studioPlayChord(studioAudioCtx, masterGain, cfg.chords[barIndex], now, (cfg.stepMs / 1000) * 7.8, 0.065);
-                    studioPlayNote(studioAudioCtx, masterGain, cfg.bass[barIndex], now, (cfg.stepMs / 1000) * 3.5, 'sine', 0.24);
+                if (studioAudioStyle === 'pop') {
+                    if (step % 4 === 0) studioPlayChord(studioAudioCtx, masterGain, chordsPop[chordIdx], now, 1.35, 0.06);
+                    studioPlayNote(studioAudioCtx, masterGain, melodyPop[noteIdx], now, 0.30, 'sine', 0.13);
+                    if (step % 2 === 0) studioPlayNote(studioAudioCtx, masterGain, chordsPop[chordIdx][0] / 2, now, 0.28, 'triangle', 0.12);
+                } else if (studioAudioStyle === 'lofi') {
+                    if (step % 4 === 0) studioPlayChord(studioAudioCtx, masterGain, chordsLofi[chordIdx], now, 1.9, 0.055);
+                    if (step % 2 === 0) studioPlayNote(studioAudioCtx, masterGain, melodyLofi[noteIdx], now, 0.55, 'sine', 0.10);
+                } else {
+                    const arp = chordsAcoustic[chordIdx];
+                    studioPlayNote(studioAudioCtx, masterGain, arp[step % arp.length], now, 0.38, 'triangle', 0.13);
+                    if (step % 2 === 0) studioPlayNote(studioAudioCtx, masterGain, melodyAcoustic[noteIdx], now, 0.34, 'sine', 0.09);
                 }
-                if (stepInBar === 4) {
-                    studioPlayNote(studioAudioCtx, masterGain, cfg.bass[barIndex], now, (cfg.stepMs / 1000) * 3.5, 'sine', 0.20);
-                }
-
-                const noteFreq = cfg.arpeggio[stepInBar];
-                if (noteFreq > 0) {
-                    studioPlayNote(studioAudioCtx, masterGain, noteFreq, now, (cfg.stepMs / 1000) * 1.6, studioAudioStyle === 'lofi' ? 'sine' : 'triangle', 0.11);
-                }
-
-                if (stepInBar === 0 || stepInBar === 4) studioPlayDrum(studioAudioCtx, masterGain, 'kick', now);
-                if (stepInBar === 2 || stepInBar === 6) studioPlayDrum(studioAudioCtx, masterGain, 'snare', now);
-                if (studioAudioStyle !== 'acoustic') studioPlayDrum(studioAudioCtx, masterGain, 'hat', now);
-
                 step++;
             }
 
-            triggerStep();
-            studioSynthTimer = setInterval(triggerStep, cfg.stepMs);
+            scheduleBeat();
+            studioSynthTimer = setInterval(scheduleBeat, intervalMs);
             return studioAudioDest.stream;
         }
 
@@ -4419,14 +4348,16 @@
             if (studioCustomAudioEl) {
                 try {
                     studioCustomAudioEl.pause();
-                    studioCustomAudioEl.currentTime = 0;
+                    studioCustomAudioEl.src = '';
                 } catch (e) {}
                 studioCustomAudioEl = null;
             }
-            if (studioAudioCtx && studioAudioCtx.state !== 'closed') {
-                studioAudioCtx.close().catch(() => {});
+            if (studioAudioCtx) {
+                try {
+                    studioAudioCtx.close();
+                } catch (e) {}
+                studioAudioCtx = null;
             }
-            studioAudioCtx = null;
             studioAudioDest = null;
         }
 
@@ -4439,7 +4370,7 @@
             } else {
                 isStudioPreviewingAudio = true;
                 startAdminStudioAudioEngine(true);
-                if (btn) btn.innerHTML = '<i class="fa-solid fa-stop mr-1"></i> Parar Som';
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-stop mr-1"></i> Parar Prévia';
             }
         }
 
@@ -4451,261 +4382,188 @@
             const H = canvas.height;
             const ig = normalizeInstagramHandle(instagramHandle);
 
-            const scene = progress < 0.34 ? 1 : (progress < 0.68 ? 2 : 3);
+            const scene = progress < 0.33 ? 1 : (progress < 0.67 ? 2 : 3);
             const sceneProgress = scene === 1
-                ? (progress / 0.34)
-                : (scene === 2 ? ((progress - 0.34) / 0.34) : ((progress - 0.68) / 0.32));
+                ? (progress / 0.33)
+                : (scene === 2 ? ((progress - 0.33) / 0.34) : ((progress - 0.67) / 0.33));
+            const slide = Math.max(0, (1 - Math.min(1, sceneProgress * 4)) * 28);
 
-            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            const bg = ctx.createLinearGradient(0, 0, W, H);
             if (scene === 1) {
-                bgGrad.addColorStop(0, '#090d16');
-                bgGrad.addColorStop(0.5, '#1e1b4b');
-                bgGrad.addColorStop(1, '#311042');
+                bg.addColorStop(0, '#090d16');
+                bg.addColorStop(0.5, '#1e1b4b');
+                bg.addColorStop(1, '#311042');
             } else if (scene === 2) {
-                bgGrad.addColorStop(0, '#0f172a');
-                bgGrad.addColorStop(0.5, '#1e293b');
-                bgGrad.addColorStop(1, '#064e3b');
+                bg.addColorStop(0, '#0f172a');
+                bg.addColorStop(0.5, '#1e293b');
+                bg.addColorStop(1, '#1e1b4b');
             } else {
-                bgGrad.addColorStop(0, '#090d16');
-                bgGrad.addColorStop(0.5, '#2e1065');
-                bgGrad.addColorStop(1, '#1e1b4b');
+                bg.addColorStop(0, '#064e3b');
+                bg.addColorStop(0.5, '#0f172a');
+                bg.addColorStop(1, '#311042');
             }
-            ctx.fillStyle = bgGrad;
+            ctx.fillStyle = bg;
             ctx.fillRect(0, 0, W, H);
 
-            const wave = Math.sin(progress * Math.PI * 6) * 26;
-            ctx.fillStyle = 'rgba(99, 102, 241, 0.24)';
+            const pulse = Math.sin(progress * Math.PI * 6) * 24;
+            ctx.fillStyle = 'rgba(99, 102, 241, 0.22)';
             ctx.beginPath();
-            ctx.arc(W * 0.85, H * 0.14, 155 + wave, 0, Math.PI * 2);
+            ctx.arc(W * 0.85, H * 0.14, 150 + pulse, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.fillStyle = 'rgba(16, 185, 129, 0.20)';
+            ctx.fillStyle = 'rgba(236, 72, 153, 0.16)';
             ctx.beginPath();
-            ctx.arc(W * 0.14, H * 0.85, 170 - wave, 0, Math.PI * 2);
+            ctx.arc(W * 0.15, H * 0.86, 170 - pulse, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
-            drawRoundedRect(ctx, 36, 42, W - 72, 54, 27);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.10)';
+            drawRoundedRect(ctx, 42, 42, W - 84, 52, 26);
             ctx.fill();
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = '800 19px Inter, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(`📍 CONECTALOCAL • ${ig.toUpperCase()}`, W / 2, 76);
+            ctx.font = '800 19px Inter, sans-serif';
+            ctx.fillText('CONECTALOCAL • FERNANDÓPOLIS', W / 2, 74);
 
-            const slideY = Math.max(0, (1 - Math.min(1, sceneProgress * 4)) * 30);
+            if (scene === 1) {
+                const iconBoxSize = 112;
+                const ix = (W - iconBoxSize) / 2;
+                const iy = 148 + slide;
+                const iconGrad = ctx.createLinearGradient(ix, iy, ix + iconBoxSize, iy + iconBoxSize);
+                iconGrad.addColorStop(0, '#4f46e5');
+                iconGrad.addColorStop(1, '#9333ea');
+                ctx.fillStyle = iconGrad;
+                drawRoundedRect(ctx, ix, iy, iconBoxSize, iconBoxSize, 30);
+                ctx.fill();
 
-            if (studioTheme === 'business') {
-                if (scene === 1) {
-                    ctx.fillStyle = '#facc15';
-                    drawRoundedRect(ctx, 86, 128 + slideY, W - 172, 42, 21);
-                    ctx.fill();
-                    ctx.fillStyle = '#422006';
-                    ctx.font = '800 17px Inter, sans-serif';
-                    ctx.fillText('ATENÇÃO LOJISTAS E AUTÔNOMOS', W / 2, 155 + slideY);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '900 44px Inter, sans-serif';
+                ctx.fillText('CL', W / 2, iy + 72);
 
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = '900 40px Inter, sans-serif';
-                    ctx.fillText('QUER MAIS CLIENTES', W / 2, 232 + slideY);
-                    ctx.fillStyle = '#34d399';
-                    ctx.fillText('NO SEU WHATSAPP', W / 2, 282 + slideY);
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillText('TODOS OS DIAS?', W / 2, 332 + slideY);
-
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
-                    drawRoundedRect(ctx, 36, 385 + slideY, W - 72, 310, 26);
-                    ctx.fill();
-
-                    ctx.fillStyle = '#e2e8f0';
-                    ctx.font = '600 21px Inter, sans-serif';
-                    ctx.fillText('Seus clientes já estão procurando', W / 2, 452 + slideY);
-                    ctx.fillText('seus produtos e serviços na internet!', W / 2, 488 + slideY);
-
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '900 38px Inter, sans-serif';
+                if (studioTheme === 'general') {
+                    ctx.fillText('O Guia Comercial', W / 2, 332 + slide);
+                    ctx.fillText('mais completo', W / 2, 378 + slide);
                     ctx.fillStyle = '#a5b4fc';
-                    ctx.font = '800 23px Inter, sans-serif';
-                    ctx.fillText('Não fique de fora do guia oficial', W / 2, 565 + slideY);
-                    ctx.fillText('de Fernandópolis e região!', W / 2, 600 + slideY);
-                } else if (scene === 2) {
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = '900 34px Inter, sans-serif';
-                    ctx.fillText('O QUE VOCÊ GANHA:', W / 2, 172 + slideY);
+                    ctx.fillText('da nossa cidade!', W / 2, 424 + slide);
+                } else {
+                    ctx.fillText('Mais clientes no', W / 2, 332 + slide);
+                    ctx.fillText('seu WhatsApp', W / 2, 378 + slide);
+                    ctx.fillStyle = '#facc15';
+                    ctx.fillText('todos os dias!', W / 2, 424 + slide);
+                }
 
-                    const perks = [
-                        { t: '1. Página Exclusiva da Empresa', s: 'Com foto, serviços e link compartilhável' },
-                        { t: '2. Botão Direto para WhatsApp', s: 'O cliente fala direto com você, zero taxas' },
-                        { t: '3. Localização no Google Maps', s: 'Rota GPS com 1 clique até sua porta' },
-                        { t: '4. Vídeo Pronto para Redes', s: 'Gere Reels e Status em segundos no painel' }
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+                drawRoundedRect(ctx, 44, 476 + slide, W - 88, 175, 24);
+                ctx.fill();
+
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = '600 20px Inter, sans-serif';
+                if (studioTheme === 'general') {
+                    ctx.fillText('✔ Empresas e serviços verificados', W / 2, 526 + slide);
+                    ctx.fillText('✔ Contato direto sem taxas', W / 2, 568 + slide);
+                    ctx.fillText('✔ Localização exata no Google Maps', W / 2, 610 + slide);
+                } else {
+                    ctx.fillText('✔ Página exclusiva da sua empresa', W / 2, 526 + slide);
+                    ctx.fillText('✔ Zero comissão sobre vendas', W / 2, 568 + slide);
+                    ctx.fillText('✔ Vídeo pronto para Instagram & Reels', W / 2, 610 + slide);
+                }
+            } else if (scene === 2) {
+                ctx.fillStyle = '#34d399';
+                ctx.font = '800 17px Inter, sans-serif';
+                ctx.fillText(studioTheme === 'general' ? 'TUDO EM UM SÓ LUGAR' : 'PARA EMPRESAS E AUTÔNOMOS', W / 2, 152 + slide);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '900 34px Inter, sans-serif';
+                ctx.fillText(studioTheme === 'general' ? 'Encontre em segundos:' : 'Por que anunciar aqui?', W / 2, 198 + slide);
+
+                const items = studioTheme === 'general'
+                    ? [
+                        { title: '🍕 Alimentação & Delivery', sub: 'Pizzarias, lanches e restaurantes locais' },
+                        { title: '📱 Assistência & Celulares', sub: 'Consertos rápidos e acessórios' },
+                        { title: '🦷 Saúde & Estética', sub: 'Clínicas, dentistas e profissionais' },
+                        { title: '🚗 Auto & Serviços Gerais', sub: 'Oficinas, reformas e manutenção' }
+                    ]
+                    : [
+                        { title: '🌐 Vitrine Online 24 Horas', sub: 'Sua marca visível em Fernandópolis e região' },
+                        { title: '📍 Mapa & Rota GPS Integrados', sub: 'O cliente chega fácil até o seu endereço' },
+                        { title: '💬 Botão Direto para WhatsApp', sub: 'Atendimento imediato sem intermediários' },
+                        { title: '💰 Planos a partir de R$ 29,90', sub: 'Pagamento via PIX com liberação na hora' }
                     ];
 
-                    perks.forEach((p, idx) => {
-                        const y = 215 + idx * 122;
-                        ctx.fillStyle = 'rgba(99, 102, 241, 0.22)';
-                        drawRoundedRect(ctx, 36, y, W - 72, 102, 22);
-                        ctx.fill();
-
-                        ctx.textAlign = 'left';
-                        ctx.fillStyle = '#facc15';
-                        ctx.font = '800 21px Inter, sans-serif';
-                        ctx.fillText(p.t, 58, y + 42);
-
-                        ctx.fillStyle = '#f1f5f9';
-                        ctx.font = '500 17px Inter, sans-serif';
-                        ctx.fillText(p.s, 58, y + 74);
-                        ctx.textAlign = 'center';
-                    });
-                } else {
-                    ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
-                    drawRoundedRect(ctx, 36, 145 + slideY, W - 72, 560, 30);
+                items.forEach((it, idx) => {
+                    const y = 242 + idx * 108 + slide;
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
+                    drawRoundedRect(ctx, 42, y, W - 84, 92, 20);
                     ctx.fill();
 
-                    ctx.fillStyle = '#34d399';
-                    ctx.font = '800 22px Inter, sans-serif';
-                    ctx.fillText('INVESTIMENTO ACESSÍVEL', W / 2, 212 + slideY);
-
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = '700 24px Inter, sans-serif';
-                    ctx.fillText('Planos a partir de', W / 2, 275 + slideY);
-
-                    ctx.fillStyle = '#facc15';
-                    ctx.font = '900 62px Inter, sans-serif';
-                    ctx.fillText('R$ 29,90', W / 2, 355 + slideY);
-
-                    ctx.fillStyle = '#e2e8f0';
-                    ctx.font = '700 22px Inter, sans-serif';
-                    ctx.fillText('por mês • Sem fidelidade!', W / 2, 398 + slideY);
-
-                    ctx.fillStyle = '#4f46e5';
-                    drawRoundedRect(ctx, 56, 445 + slideY, W - 112, 130, 22);
-                    ctx.fill();
-
+                    ctx.textAlign = 'left';
                     ctx.fillStyle = '#ffffff';
                     ctx.font = '800 20px Inter, sans-serif';
-                    ctx.fillText('✔ Pagamento rápido via PIX', W / 2, 492 + slideY);
-                    ctx.fillText('✔ Cadastro liberado na hora!', W / 2, 532 + slideY);
-
-                    ctx.fillStyle = '#f472b6';
-                    ctx.font = '800 21px Inter, sans-serif';
-                    ctx.fillText(`Siga: ${ig}`, W / 2, 645 + slideY);
-                }
-            } else {
-                if (scene === 1) {
-                    ctx.fillStyle = '#818cf8';
-                    drawRoundedRect(ctx, 76, 128 + slideY, W - 152, 42, 21);
-                    ctx.fill();
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = '800 17px Inter, sans-serif';
-                    ctx.fillText('FERNANDÓPOLIS & REGIÃO', W / 2, 155 + slideY);
-
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = '900 40px Inter, sans-serif';
-                    ctx.fillText('TUDO O QUE VOCÊ', W / 2, 232 + slideY);
-                    ctx.fillStyle = '#a5b4fc';
-                    ctx.fillText('PROCURA NA CIDADE', W / 2, 282 + slideY);
-                    ctx.fillStyle = '#34d399';
-                    ctx.fillText('EM UM SÓ LUGAR!', W / 2, 332 + slideY);
-
-                    const cats = [
-                        '🍕 Pizzarias, Lanches & Delivery',
-                        '📱 Assistência Técnica & Celulares',
-                        '🦷 Clínicas, Saúde & Estética',
-                        '🚗 Auto Centers & Oficinas',
-                        '🏠 Construção, Reformas & Serviços'
-                    ];
-                    cats.forEach((item, idx) => {
-                        const y = 382 + idx * 66;
-                        ctx.fillStyle = 'rgba(255, 255, 255, 0.11)';
-                        drawRoundedRect(ctx, 42, y, W - 84, 52, 16);
-                        ctx.fill();
-                        ctx.fillStyle = '#f8fafc';
-                        ctx.font = '700 20px Inter, sans-serif';
-                        ctx.fillText(item, W / 2, y + 33);
-                    });
-                } else if (scene === 2) {
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = '900 34px Inter, sans-serif';
-                    ctx.fillText('POR QUE USAR O GUIA?', W / 2, 175 + slideY);
-
-                    const steps = [
-                        { n: '01', t: 'Contato Direto no WhatsApp', d: 'Sem taxas, sem filas e sem intermediários' },
-                        { n: '02', t: 'Mapa Integrado na Página', d: 'Veja o endereço exato e trace a rota GPS' },
-                        { n: '03', t: 'Empresas Verificadas', d: 'Comércio local confiável e ofertas exclusivas' }
-                    ];
-
-                    steps.forEach((st, idx) => {
-                        const y = 230 + idx * 155;
-                        ctx.fillStyle = 'rgba(255, 255, 255, 0.10)';
-                        drawRoundedRect(ctx, 36, y, W - 72, 130, 24);
-                        ctx.fill();
-
-                        ctx.fillStyle = '#10b981';
-                        drawRoundedRect(ctx, 56, y + 35, 58, 58, 16);
-                        ctx.fill();
-                        ctx.fillStyle = '#ffffff';
-                        ctx.font = '900 22px Inter, sans-serif';
-                        ctx.fillText(st.n, 85, y + 72);
-
-                        ctx.textAlign = 'left';
-                        ctx.fillStyle = '#ffffff';
-                        ctx.font = '800 22px Inter, sans-serif';
-                        ctx.fillText(st.t, 132, y + 58);
-
-                        ctx.fillStyle = '#cbd5e1';
-                        ctx.font = '500 17px Inter, sans-serif';
-                        ctx.fillText(st.d, 132, y + 90);
-                        ctx.textAlign = 'center';
-                    });
-                } else {
-                    ctx.fillStyle = 'rgba(99, 102, 241, 0.22)';
-                    drawRoundedRect(ctx, 36, 155 + slideY, W - 72, 540, 30);
-                    ctx.fill();
-
-                    ctx.fillStyle = '#facc15';
-                    ctx.font = '800 21px Inter, sans-serif';
-                    ctx.fillText('💼 TEM UMA EMPRESA OU SERVIÇO?', W / 2, 222 + slideY);
-
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = '900 34px Inter, sans-serif';
-                    ctx.fillText('DIVULGUE SUA MARCA', W / 2, 282 + slideY);
-                    ctx.fillText('NO CONECTALOCAL!', W / 2, 326 + slideY);
+                    ctx.fillText(it.title, 66, y + 38);
 
                     ctx.fillStyle = '#cbd5e1';
-                    ctx.font = '600 20px Inter, sans-serif';
-                    ctx.fillText('Página exclusiva + Mapa + WhatsApp', W / 2, 392 + slideY);
-                    ctx.fillText('Planos a partir de R$ 29,90/mês', W / 2, 428 + slideY);
+                    ctx.font = '500 16px Inter, sans-serif';
+                    ctx.fillText(it.sub, 66, y + 68);
+                    ctx.textAlign = 'center';
+                });
+            } else {
+                ctx.fillStyle = '#facc15';
+                ctx.font = '800 18px Inter, sans-serif';
+                ctx.fillText('ACESSE AGORA MESMO', W / 2, 175 + slide);
 
-                    ctx.fillStyle = '#10b981';
-                    drawRoundedRect(ctx, 66, 478 + slideY, W - 132, 70, 20);
-                    ctx.fill();
-                    ctx.fillStyle = '#022c22';
-                    ctx.font = '900 22px Inter, sans-serif';
-                    ctx.fillText('CADASTRE-SE EM 2 MINUTOS!', W / 2, 521 + slideY);
-
-                    ctx.fillStyle = '#f472b6';
-                    ctx.font = '800 22px Inter, sans-serif';
-                    ctx.fillText(`Instagram: ${ig}`, W / 2, 622 + slideY);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '900 36px Inter, sans-serif';
+                if (studioTheme === 'general') {
+                    ctx.fillText('Conectando você aos', W / 2, 232 + slide);
+                    ctx.fillText('melhores negócios', W / 2, 278 + slide);
+                    ctx.fillStyle = '#34d399';
+                    ctx.fillText('da nossa região!', W / 2, 324 + slide);
+                } else {
+                    ctx.fillText('Cadastre sua empresa', W / 2, 232 + slide);
+                    ctx.fillText('hoje mesmo e saia', W / 2, 278 + slide);
+                    ctx.fillStyle = '#34d399';
+                    ctx.fillText('na frente da concorrência!', W / 2, 324 + slide);
                 }
+
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.10)';
+                drawRoundedRect(ctx, 42, 385 + slide, W - 84, 165, 26);
+                ctx.fill();
+
+                ctx.fillStyle = '#f472b6';
+                ctx.font = '800 18px Inter, sans-serif';
+                ctx.fillText('SIGA NOSSO INSTAGRAM OFICIAL:', W / 2, 438 + slide);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '900 24px Inter, sans-serif';
+                ctx.fillText(ig, W / 2, 482 + slide);
+
+                ctx.fillStyle = '#cbd5e1';
+                ctx.font = '600 16px Inter, sans-serif';
+                ctx.fillText('Novidades, promoções e empresas parceiras', W / 2, 518 + slide);
             }
 
-            const pulseScale = 1 + Math.sin(progress * Math.PI * 10) * 0.022;
+            const pulseBtn = 1 + Math.sin(progress * Math.PI * 10) * 0.018;
             ctx.save();
-            ctx.translate(W / 2, 855);
-            ctx.scale(pulseScale, pulseScale);
+            ctx.translate(W / 2, 835);
+            ctx.scale(pulseBtn, pulseBtn);
 
-            const ctaGrad = ctx.createLinearGradient(-(W - 72) / 2, 0, (W - 72) / 2, 0);
-            ctaGrad.addColorStop(0, '#4f46e5');
-            ctaGrad.addColorStop(1, '#10b981');
-            ctx.fillStyle = ctaGrad;
-            drawRoundedRect(ctx, -(W - 72) / 2, -46, W - 72, 92, 26);
+            const btnGrad = ctx.createLinearGradient(-(W - 84) / 2, 0, (W - 84) / 2, 0);
+            btnGrad.addColorStop(0, '#4f46e5');
+            btnGrad.addColorStop(0.5, '#7c3aed');
+            btnGrad.addColorStop(1, '#db2777');
+            ctx.fillStyle = btnGrad;
+            drawRoundedRect(ctx, -(W - 84) / 2, -44, W - 84, 88, 26);
             ctx.fill();
 
             ctx.fillStyle = '#ffffff';
-            ctx.textAlign = 'center';
             ctx.font = '900 23px Inter, sans-serif';
-            ctx.fillText('ACESSE: guiaconectalocal.com.br', 0, -6);
+            ctx.fillText('guiaconectalocal.com.br', 0, -4);
 
-            ctx.fillStyle = '#ecfdf5';
-            ctx.font = '700 17px Inter, sans-serif';
-            ctx.fillText(`${ig} • O Guia Oficial da Cidade`, 0, 24);
+            ctx.fillStyle = '#fce7f3';
+            ctx.font = '700 15px Inter, sans-serif';
+            ctx.fillText(`Instagram: ${ig}`, 0, 24);
             ctx.restore();
         }
 
@@ -4714,10 +4572,11 @@
             if (!canvas) return;
 
             if (typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
-                showToast('Seu navegador não suporta gravação direta de vídeo.', 'error');
+                showToast('Seu navegador não suporta gravação de vídeo direta.', 'error');
                 return;
             }
 
+            isStudioRecording = true;
             if (isStudioPreviewingAudio) {
                 isStudioPreviewingAudio = false;
                 const testBtn = document.getElementById('studio-btn-test-audio');
@@ -4740,7 +4599,6 @@
             const dlBox = document.getElementById('studio-download-box');
             const dlLink = document.getElementById('studio-download-link');
 
-            isStudioRecording = true;
             genBtn.disabled = true;
             genBtn.classList.add('opacity-60', 'cursor-not-allowed');
             recBadge.classList.remove('hidden');
@@ -4749,77 +4607,77 @@
 
             const canvasStream = canvas.captureStream(30);
             const audioStream = startAdminStudioAudioEngine(true);
-            const combinedTracks = [...canvasStream.getVideoTracks()];
+            const tracks = [...canvasStream.getVideoTracks()];
             if (audioStream) {
-                audioStream.getAudioTracks().forEach(track => combinedTracks.push(track));
+                audioStream.getAudioTracks().forEach(t => tracks.push(t));
             }
-            const combinedStream = new MediaStream(combinedTracks);
+            const mixedStream = new MediaStream(tracks);
 
-            const mimeCandidates = [
+            const mimeOptions = [
                 'video/mp4;codecs=avc1,mp4a.40.2',
                 'video/mp4',
                 'video/webm;codecs=vp9,opus',
                 'video/webm;codecs=vp8,opus',
                 'video/webm'
             ];
-            const chosenMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
-            const recordedChunks = [];
+            const selectedMime = mimeOptions.find(m => MediaRecorder.isTypeSupported(m)) || '';
+            const chunks = [];
 
             try {
-                studioMediaRecorder = chosenMime
-                    ? new MediaRecorder(combinedStream, { mimeType: chosenMime, videoBitsPerSecond: 4000000 })
-                    : new MediaRecorder(combinedStream);
+                studioMediaRecorder = selectedMime
+                    ? new MediaRecorder(mixedStream, { mimeType: selectedMime, videoBitsPerSecond: 3800000 })
+                    : new MediaRecorder(mixedStream);
             } catch (e) {
-                studioMediaRecorder = new MediaRecorder(combinedStream);
+                studioMediaRecorder = new MediaRecorder(mixedStream);
             }
 
             studioMediaRecorder.ondataavailable = (ev) => {
-                if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+                if (ev.data && ev.data.size > 0) chunks.push(ev.data);
             };
 
             studioMediaRecorder.onstop = () => {
                 isStudioRecording = false;
                 stopAdminStudioAudioEngine();
-                genBtn.disabled = false;
-                genBtn.classList.remove('opacity-60', 'cursor-not-allowed');
                 recBadge.classList.add('hidden');
                 prevBadge.classList.remove('hidden');
+                genBtn.disabled = false;
+                genBtn.classList.remove('opacity-60', 'cursor-not-allowed');
 
-                if (recordedChunks.length > 0) {
-                    const finalType = chosenMime || studioMediaRecorder.mimeType || 'video/webm';
-                    const blob = new Blob(recordedChunks, { type: finalType });
+                if (chunks.length > 0) {
+                    const finalMime = selectedMime || studioMediaRecorder.mimeType || 'video/webm';
+                    const blob = new Blob(chunks, { type: finalMime });
                     studioRecordedBlob = blob;
                     studioRecordedUrl = URL.createObjectURL(blob);
-                    const ext = finalType.includes('mp4') ? 'mp4' : 'webm';
-                    studioRecordedFilename = `guiaconectalocal-${studioTheme}-com-audio.${ext}`;
+                    const ext = finalMime.includes('mp4') ? 'mp4' : 'webm';
+                    studioRecordedFilename = `guiaconectalocal-${studioTheme}-${studioAudioStyle}.${ext}`;
 
                     dlLink.href = studioRecordedUrl;
                     dlLink.download = studioRecordedFilename;
                     dlBox.classList.remove('hidden');
-                    statusEl.textContent = 'Vídeo oficial de 20s com áudio pronto! Baixe ou envie agora.';
-                    showToast('Vídeo oficial com trilha sonora gerado com sucesso!');
+                    statusEl.textContent = 'Vídeo oficial de 20s com trilha sonora pronto para postar!';
+                    showToast('Vídeo oficial com áudio gerado com sucesso!');
                 } else {
-                    statusEl.textContent = 'Falha ao capturar vídeo. Tente novamente.';
-                    showToast('Não foi possível gerar o arquivo de vídeo.', 'error');
+                    statusEl.textContent = 'Não foi possível concluir a gravação. Tente novamente.';
+                    showToast('Falha ao gravar o vídeo.', 'error');
                 }
             };
 
-            const totalDurationMs = 20000;
+            const durationMs = 20000;
             const startTime = performance.now();
             studioMediaRecorder.start(200);
 
-            function recordLoop(now) {
+            function recordStep(now) {
                 const elapsed = now - startTime;
-                const progress = Math.min(1, elapsed / totalDurationMs);
+                const progress = Math.min(1, elapsed / durationMs);
                 renderAdminStudioFrame(progress);
 
                 const pct = Math.round(progress * 100);
                 barEl.style.width = `${pct}%`;
                 timerEl.textContent = Math.min(20, Math.floor(elapsed / 1000));
-                statusEl.textContent = `Gravando vídeo oficial com áudio (20s)... ${pct}%`;
+                statusEl.textContent = `Gravando vídeo oficial com trilha sonora... ${pct}%`;
 
                 if (progress < 1) {
-                    studioRecordAnimId = requestAnimationFrame(recordLoop);
+                    studioRecordAnimId = requestAnimationFrame(recordStep);
                 } else {
                     studioRecordAnimId = null;
                     if (studioMediaRecorder && studioMediaRecorder.state !== 'inactive') {
@@ -4828,21 +4686,21 @@
                 }
             }
 
-            studioRecordAnimId = requestAnimationFrame(recordLoop);
+            studioRecordAnimId = requestAnimationFrame(recordStep);
         }
 
         async function shareAdminStudioVideoNative() {
             if (!studioRecordedBlob) {
-                showToast('Grave o vídeo oficial primeiro antes de enviar.', 'error');
+                showToast('Gere o vídeo oficial primeiro.', 'error');
                 return;
             }
-            const caption = document.getElementById('studio-caption-text')?.value || getStudioCaptions(instagramHandle)[studioTheme];
+            const caption = document.getElementById('studio-caption-text')?.value || '';
             const file = new File([studioRecordedBlob], studioRecordedFilename, { type: studioRecordedBlob.type || 'video/mp4' });
 
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
                 try {
                     await navigator.share({
-                        title: 'ConectaLocal — Guia Comercial',
+                        title: 'ConectaLocal Guia Comercial',
                         text: caption,
                         files: [file]
                     });
@@ -4856,17 +4714,24 @@
             const dlLink = document.getElementById('studio-download-link');
             if (dlLink && studioRecordedUrl) dlLink.click();
             copyTextFallback(caption);
-            showToast('Vídeo baixado e legenda copiada! Poste no Instagram, TikTok ou WhatsApp.');
+            showToast('Vídeo baixado e legenda copiada!');
         }
 
         function copyAdminStudioCaption() {
             const capEl = document.getElementById('studio-caption-text');
             if (!capEl) return;
             copyTextFallback(capEl.value);
-            showToast('Legenda oficial copiada para a área de transferência!');
+            showToast('Legenda oficial copiada com sucesso!');
         }
 
         // ==================== INICIALIZAÇÃO DO SISTEMA ====================
+        window.addEventListener('beforeunload', (e) => {
+            if (isAdminLoggedIn && hasUnsavedHtmlChanges) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
         window.addEventListener('hashchange', () => {
             handleUrlHashRouting();
         });
@@ -4874,17 +4739,20 @@
         window.onload = async function () {
             await loadAllData();
             updateUnlockedBadge();
+            updateAdminLoginHint();
             renderLogoMarquee();
             renderVitrine();
             renderAffiliateOffers();
             renderAdSenseSlots();
 
-            if (!handleUrlHashRouting()) {
+            const routed = handleUrlHashRouting();
+            if (!routed) {
                 updateDefaultCatalogSEO();
             }
         };
     </script>
 </body>
+</html>
 </html>
 <meta name="lomadee" content="2324685" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2254392300715189"
