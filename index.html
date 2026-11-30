@@ -76,19 +76,123 @@
 
     <!-- Firebase SDK (Persistência na Nuvem em Tempo Real PC <-> Celular) -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDocFromServer, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { initializeFirestore, getFirestore, doc, getDoc, getDocFromServer, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        window.__cloudStore = {
-            enabled: false,
-            ready: false,
-            db: null,
-            appId: typeof __app_id !== 'undefined' ? __app_id : 'conectalocal-guia-comercial',
-            saveState: async function(payload) {
-                if (!this.enabled || !this.ready || !this.db) return false;
+        const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'conectalocal-guia-comercial';
+
+        /**
+         * Translates technical Firebase error codes into actionable Portuguese diagnostics.
+         */
+        function formatFirebaseError(err, fallbackMsg = 'Erro de conexão com a nuvem') {
+            if (!err) return fallbackMsg;
+            const code = err.code || '';
+            switch (code) {
+                case 'permission-denied':
+                    return 'Permissão negada no Firebase! Abra o Console Firebase > Firestore Database > Regras e troque para: allow read, write: if true;';
+                case 'unavailable':
+                case 'failed-precondition':
+                    return 'Servidor Firestore indisponível ou offline. Verifique sua conexão com a internet.';
+                case 'not-found':
+                    return 'Banco de dados Firestore não encontrado. Crie o Firestore Database no Console do Firebase.';
+                case 'invalid-argument':
+                    return 'Configuração do Firebase inválida. Verifique as chaves do projeto.';
+                default:
+                    return code ? `${fallbackMsg} (${code})` : (err.message || fallbackMsg);
+            }
+        }
+
+        class CloudStoreManager {
+            constructor(appId) {
+                this.appId = appId;
+                this.db = null;
+                this.auth = null;
+                this.enabled = false;
+                this.ready = false;
+                this.lastError = '';
+                this.unsubscribeSnapshot = null;
+                this.isInitializing = false;
+            }
+
+            getStateDocRef() {
+                if (!this.db) return null;
+                return doc(this.db, 'artifacts', this.appId, 'public', 'data', 'guia_state', 'principal');
+            }
+
+            notifyUI() {
+                if (typeof window.updateAdminStorageBanner === 'function') {
+                    window.updateAdminStorageBanner();
+                }
+            }
+
+            setHealthy() {
+                this.enabled = true;
+                this.ready = true;
+                this.lastError = '';
+                this.notifyUI();
+            }
+
+            setError(err, fallbackMsg) {
+                this.lastError = formatFirebaseError(err, fallbackMsg);
+                console.warn('[CloudStore]', this.lastError, err);
+                this.notifyUI();
+            }
+
+            ensureFirebaseInstances() {
+                if (this.db) return true;
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    throw new Error('Configuração __firebase_config ausente.');
+                }
+
+                const config = JSON.parse(__firebase_config);
+                const existingApps = getApps();
+                const app = existingApps.length > 0 ? existingApps[0] : initializeApp(config);
+
+                this.auth = getAuth(app);
                 try {
-                    const ref = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'guia_state', 'principal');
+                    this.db = initializeFirestore(app, {
+                        experimentalAutoDetectLongPolling: true,
+                        useFetchStreams: false
+                    });
+                } catch (e) {
+                    // Fallback if Firestore was already initialized on this app instance
+                    this.db = getFirestore(app);
+                }
+                return Boolean(this.db);
+            }
+
+            async authenticateSafely() {
+                if (!this.auth) return;
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(this.auth, __initial_auth_token);
+                    } else if (!this.auth.currentUser) {
+                        await signInAnonymously(this.auth);
+                    }
+                } catch (authErr) {
+                    // Non-blocking: public Firestore rules work without anonymous auth
+                    console.info('[CloudStore] Prosseguindo sem Auth anônimo:', authErr?.code || authErr);
+                }
+            }
+
+            async fetchFreshFromServer() {
+                const ref = this.getStateDocRef();
+                if (!ref) return null;
+                try {
+                    const snap = await getDocFromServer(ref);
+                    return snap.exists() ? snap.data() : null;
+                } catch (serverErr) {
+                    if (serverErr?.code === 'permission-denied') throw serverErr;
+                    const cachedSnap = await getDoc(ref);
+                    return cachedSnap.exists() ? cachedSnap.data() : null;
+                }
+            }
+
+            async saveState(payload) {
+                const ref = this.getStateDocRef();
+                if (!ref) return false;
+                try {
                     await setDoc(ref, {
                         companiesJson: JSON.stringify(Array.isArray(payload.companies) ? payload.companies : []),
                         affiliatesJson: JSON.stringify(Array.isArray(payload.affiliates) ? payload.affiliates : []),
@@ -96,72 +200,72 @@
                         instagramHandle: String(payload.instagramHandle || '@conectalocalfernandopolis'),
                         updatedAt: Date.now()
                     }, { merge: true });
+
+                    this.setHealthy();
                     return true;
                 } catch (err) {
-                    console.warn('Falha ao sincronizar na nuvem:', err);
+                    this.setError(err, 'Erro ao gravar dados na nuvem');
                     return false;
                 }
-            },
-            fetchFreshFromServer: async function() {
-                if (!this.enabled || !this.ready || !this.db) return null;
-                try {
-                    const ref = doc(this.db, 'artifacts', this.appId, 'public', 'data', 'guia_state', 'principal');
-                    const snap = await getDocFromServer(ref);
-                    return snap.exists() ? snap.data() : null;
-                } catch (e) {
-                    return null;
-                }
             }
-        };
 
-        async function initCloudSync() {
-            try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                const auth = getAuth(app);
-                const db = getFirestore(app);
+            attachRealtimeListener() {
+                const ref = this.getStateDocRef();
+                if (!ref) return;
 
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
+                if (this.unsubscribeSnapshot) {
+                    this.unsubscribeSnapshot();
+                    this.unsubscribeSnapshot = null;
                 }
 
-                if (!auth.currentUser) return;
+                this.unsubscribeSnapshot = onSnapshot(
+                    ref,
+                    { includeMetadataChanges: false },
+                    async (snap) => {
+                        this.setHealthy();
+                        if (snap.exists() && typeof window.applyCloudSnapshot === 'function') {
+                            await window.applyCloudSnapshot(snap.data(), false);
+                        } else if (!snap.exists() && typeof window.pushInitialStateToCloud === 'function') {
+                            await window.pushInitialStateToCloud();
+                        }
+                    },
+                    (err) => {
+                        this.setError(err, 'Falha na sincronização em tempo real');
+                    }
+                );
+            }
 
-                window.__cloudStore.db = db;
-                window.__cloudStore.enabled = true;
-                window.__cloudStore.ready = true;
+            async init() {
+                if (this.isInitializing) return;
+                this.isInitializing = true;
 
-                const stateRef = doc(db, 'artifacts', window.__cloudStore.appId, 'public', 'data', 'guia_state', 'principal');
-
-                // Busca imediatamente do servidor (ignora cache velho do celular)
                 try {
-                    const serverSnap = await getDocFromServer(stateRef);
-                    if (serverSnap.exists() && typeof window.applyCloudSnapshot === 'function') {
-                        await window.applyCloudSnapshot(serverSnap.data(), true);
-                    }
-                } catch (serverErr) {
-                    console.warn('Leitura inicial servidor:', serverErr);
-                }
+                    this.ensureFirebaseInstances();
+                    await this.authenticateSafely();
 
-                // Escuta em tempo real todas as inclusões e exclusões entre PC e Celular
-                onSnapshot(stateRef, { includeMetadataChanges: false }, (snap) => {
-                    if (snap.exists() && typeof window.applyCloudSnapshot === 'function') {
-                        window.applyCloudSnapshot(snap.data(), false);
-                    } else if (!snap.exists() && typeof window.pushInitialStateToCloud === 'function') {
-                        window.pushInitialStateToCloud();
+                    const initialData = await this.fetchFreshFromServer();
+                    this.setHealthy();
+
+                    if (initialData && typeof window.applyCloudSnapshot === 'function') {
+                        await window.applyCloudSnapshot(initialData, true);
+                    } else if (!initialData && typeof window.pushInitialStateToCloud === 'function') {
+                        await window.pushInitialStateToCloud();
                     }
-                }, (err) => {
-                    console.warn('Erro no listener da nuvem:', err);
-                });
-            } catch (e) {
-                console.warn('Modo local ativo:', e);
+
+                    this.attachRealtimeListener();
+                } catch (err) {
+                    this.setError(err, 'Sem resposta do servidor Firestore');
+                } finally {
+                    this.isInitializing = false;
+                }
             }
         }
 
-        initCloudSync();
+        const cloudStore = new CloudStoreManager(APP_ID);
+        window.__cloudStore = cloudStore;
+        window.__retryCloudSync = () => cloudStore.init();
+
+        cloudStore.init();
     </script>
 
     <style>
@@ -2028,15 +2132,45 @@
         }
 
         async function forceCloudSyncNow() {
-            if (window.__cloudStore && window.__cloudStore.enabled) {
-                const ok = await syncAllStateToCloud();
-                if (ok) {
-                    showToast('Sincronizado com a nuvem! O celular já recebeu a lista atualizada.');
-                } else {
-                    showToast('Não foi possível conectar à nuvem agora. Verifique sua internet.', 'error');
+            if (window.__cloudStore) {
+                if (!window.__cloudStore.db && typeof window.__retryCloudSync === 'function') {
+                    await window.__retryCloudSync();
                 }
+                if (window.__cloudStore.db) {
+                    const ok = await syncAllStateToCloud();
+                    if (ok) {
+                        showToast('Sincronizado com a nuvem! O celular já recebeu a lista atualizada.');
+                        return;
+                    }
+                }
+            }
+            const detail = window.__cloudStore?.lastError ? `: ${window.__cloudStore.lastError}` : '';
+            showToast('Nuvem desconectada' + detail, 'error');
+        }
+
+        async function recoverPreviousCompanies() {
+            const keysToCheck = [STORAGE_KEY_COMPANIES, 'conectalocal_companies_v2', 'conectalocal_companies_v1'];
+            let recovered = [];
+            for (const k of keysToCheck) {
+                const list = await dbGetItem(k);
+                if (Array.isArray(list) && list.length > recovered.length) {
+                    recovered = list;
+                }
+            }
+            if (recovered.length > 0) {
+                const existingIds = new Set(companies.map(c => c.id));
+                let added = 0;
+                recovered.forEach(item => {
+                    if (!existingIds.has(item.id)) {
+                        companies.push(item);
+                        added++;
+                    }
+                });
+                await saveCompanies();
+                renderAdminView();
+                showToast(added > 0 ? `${added} empresa(s) resgatada(s) com sucesso!` : 'Todas as empresas anteriores já estão na lista!');
             } else {
-                showToast('Nuvem ainda conectando, tente novamente em 2 segundos.', 'error');
+                showToast('Nenhum cadastro antigo encontrado neste navegador.', 'error');
             }
         }
 
@@ -2117,7 +2251,8 @@
             const desc = document.getElementById('admin-storage-desc');
             if (!banner || !icon || !title || !desc) return;
 
-            const isCloudOn = Boolean(window.__cloudStore && window.__cloudStore.enabled);
+            const isCloudOn = Boolean(window.__cloudStore && window.__cloudStore.enabled && !window.__cloudStore.lastError);
+            const cloudErr = window.__cloudStore?.lastError || '';
 
             if (isCloudOn) {
                 banner.className = 'bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
@@ -2132,9 +2267,11 @@
                 icon.className = 'w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0';
                 icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
                 title.className = 'text-xs sm:text-sm font-extrabold text-amber-950';
-                title.textContent = `Alterações salvas localmente (${companies.length} empresas)`;
+                title.textContent = `Nuvem aguardando conexão (${companies.length} empresas salvas localmente)`;
                 desc.className = 'text-xs text-amber-800';
-                desc.textContent = 'Clique em "Forçar Sincronização" para enviar para a nuvem e atualizar no celular.';
+                desc.textContent = cloudErr
+                    ? cloudErr
+                    : 'Clique em "Forçar Sincronização" para conectar ao banco na nuvem.';
             }
         }
 
@@ -4753,7 +4890,3 @@
     </script>
 </body>
 </html>
-</html>
-<meta name="lomadee" content="2324685" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2254392300715189"
-     crossorigin="anonymous"></script>
