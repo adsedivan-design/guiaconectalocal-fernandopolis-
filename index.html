@@ -1257,6 +1257,40 @@
                     <div id="video-recording-badge" class="hidden absolute top-3 left-3 bg-rose-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
                         <span class="w-2 h-2 rounded-full bg-white animate-ping"></span> GRAVANDO (<span id="video-progress-sec">0</span>/20s)
                     </div>
+                    <div class="absolute bottom-3 left-3 bg-indigo-600/90 backdrop-blur-xs text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-music"></i> <span id="company-video-audio-badge">Pop Comercial Alegre</span>
+                    </div>
+                </div>
+
+                <!-- Seletor de Trilha Sonora & Áudio para o Vídeo da Empresa -->
+                <div class="w-full mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
+                            <i class="fa-solid fa-music text-violet-600 mr-1"></i> Música de Fundo do Vídeo
+                        </span>
+                        <button type="button" id="btn-test-company-audio" onclick="toggleCompanyVideoAudioPreview()" class="px-2.5 py-1 rounded-lg bg-violet-100 hover:bg-violet-200 text-violet-700 text-[11px] font-bold transition-colors">
+                            <i class="fa-solid fa-play mr-1"></i> Ouvir Música
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="comp-audio-opt-pop" onclick="selectCompanyVideoAudio('pop')" class="p-2 rounded-xl border-2 border-violet-600 bg-violet-50 text-left transition-all">
+                            <span class="block text-xs font-bold text-slate-900">✨ Pop Comercial</span>
+                            <span class="block text-[10px] text-slate-500">Vibrante e alegre</span>
+                        </button>
+                        <button type="button" id="comp-audio-opt-lofi" onclick="selectCompanyVideoAudio('lofi')" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition-all">
+                            <span class="block text-xs font-bold text-slate-900">🎧 Lo-Fi Chill</span>
+                            <span class="block text-[10px] text-slate-500">Suave e elegante</span>
+                        </button>
+                        <button type="button" id="comp-audio-opt-acoustic" onclick="selectCompanyVideoAudio('acoustic')" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition-all">
+                            <span class="block text-xs font-bold text-slate-900">🎸 Violão Acústico</span>
+                            <span class="block text-[10px] text-slate-500">Leve e acolhedor</span>
+                        </button>
+                        <label id="comp-audio-opt-custom" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer text-left transition-all">
+                            <span class="block text-xs font-bold text-indigo-700"><i class="fa-solid fa-upload mr-1"></i> Enviar MP3</span>
+                            <span id="comp-custom-audio-name" class="block text-[10px] text-slate-500 truncate">Minha música/voz</span>
+                            <input type="file" accept="audio/*" onchange="handleCompanyVideoAudioUpload(event)" class="hidden">
+                        </label>
+                    </div>
                 </div>
 
                 <!-- Barra de Progresso -->
@@ -3548,6 +3582,72 @@
         let promoRecordedBlobUrl = null;
         let promoRecordedBlob = null;
         let promoRecordedFilename = 'video-empresa.mp4';
+        let companyVideoAudioStyle = 'pop';
+        let companyCustomAudioUrl = null;
+        let isCompanyPreviewingAudio = false;
+
+        function selectCompanyVideoAudio(style) {
+            companyVideoAudioStyle = style;
+            studioAudioStyle = style;
+
+            ['pop', 'lofi', 'acoustic'].forEach(st => {
+                const el = document.getElementById(`comp-audio-opt-${st}`);
+                if (!el) return;
+                el.className = style === st
+                    ? 'p-2 rounded-xl border-2 border-violet-600 bg-violet-50 text-left transition-all'
+                    : 'p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left transition-all';
+            });
+
+            const customLabel = document.getElementById('comp-audio-opt-custom');
+            if (customLabel) {
+                customLabel.className = style === 'custom'
+                    ? 'p-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 cursor-pointer text-left transition-all'
+                    : 'p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer text-left transition-all';
+            }
+
+            const badge = document.getElementById('company-video-audio-badge');
+            if (badge) {
+                if (style === 'pop') badge.textContent = 'Pop Comercial Alegre';
+                else if (style === 'lofi') badge.textContent = 'Lo-Fi Chill Elegante';
+                else if (style === 'acoustic') badge.textContent = 'Violão Acústico Brasil';
+                else badge.textContent = 'Áudio Personalizado';
+            }
+
+            if (isCompanyPreviewingAudio) {
+                stopAdminStudioAudioEngine();
+                startAdminStudioAudioEngine(true);
+            }
+        }
+
+        function handleCompanyVideoAudioUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (companyCustomAudioUrl) URL.revokeObjectURL(companyCustomAudioUrl);
+            companyCustomAudioUrl = URL.createObjectURL(file);
+            studioCustomAudioUrl = companyCustomAudioUrl;
+
+            const nameEl = document.getElementById('comp-custom-audio-name');
+            if (nameEl) nameEl.textContent = file.name;
+            selectCompanyVideoAudio('custom');
+            showToast('Música/áudio carregado! Será gravado junto no vídeo da empresa.');
+        }
+
+        function toggleCompanyVideoAudioPreview() {
+            const btn = document.getElementById('btn-test-company-audio');
+            if (isCompanyPreviewingAudio) {
+                isCompanyPreviewingAudio = false;
+                stopAdminStudioAudioEngine();
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-play mr-1"></i> Ouvir Música';
+            } else {
+                isCompanyPreviewingAudio = true;
+                studioAudioStyle = companyVideoAudioStyle;
+                if (companyVideoAudioStyle === 'custom' && companyCustomAudioUrl) {
+                    studioCustomAudioUrl = companyCustomAudioUrl;
+                }
+                startAdminStudioAudioEngine(true);
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-stop mr-1"></i> Parar Som';
+            }
+        }
 
         async function loadSafeCanvasImage(url) {
             if (!url) return null;
@@ -3593,6 +3693,7 @@
             document.getElementById('video-status-text').textContent = 'Pronto! Clique em "Gerar Vídeo Promocional" para gravar e compartilhar.';
             document.getElementById('video-recording-badge').classList.add('hidden');
             document.getElementById('video-share-actions').classList.add('hidden');
+            selectCompanyVideoAudio(companyVideoAudioStyle);
 
             const startBtn = document.getElementById('btn-start-video-render');
             startBtn.disabled = false;
@@ -3607,6 +3708,10 @@
 
         function closePromoVideoModal() {
             stopPromoVideoProcesses();
+            isCompanyPreviewingAudio = false;
+            const testBtn = document.getElementById('btn-test-company-audio');
+            if (testBtn) testBtn.innerHTML = '<i class="fa-solid fa-play mr-1"></i> Ouvir Música';
+            stopAdminStudioAudioEngine();
             document.getElementById('promo-video-modal').classList.add('hidden');
         }
 
@@ -3852,6 +3957,13 @@
             }
 
             stopPromoVideoProcesses();
+            if (isCompanyPreviewingAudio) {
+                isCompanyPreviewingAudio = false;
+                const testBtn = document.getElementById('btn-test-company-audio');
+                if (testBtn) testBtn.innerHTML = '<i class="fa-solid fa-play mr-1"></i> Ouvir Música';
+            }
+            stopAdminStudioAudioEngine();
+
             if (promoRecordedBlobUrl) {
                 URL.revokeObjectURL(promoRecordedBlobUrl);
                 promoRecordedBlobUrl = null;
@@ -3871,20 +3983,31 @@
             shareActions.classList.add('hidden');
             recBadge.classList.remove('hidden');
 
-            let stream;
+            let canvasStream;
             try {
-                stream = canvas.captureStream(30);
+                canvasStream = canvas.captureStream(30);
             } catch (err) {
                 promoVideoLoadedImg = null;
                 drawPromoVideoFrame(0);
-                stream = canvas.captureStream(30);
+                canvasStream = canvas.captureStream(30);
             }
 
+            studioAudioStyle = companyVideoAudioStyle;
+            if (companyVideoAudioStyle === 'custom' && companyCustomAudioUrl) {
+                studioCustomAudioUrl = companyCustomAudioUrl;
+            }
+            const audioStream = startAdminStudioAudioEngine(true);
+            const combinedTracks = [...canvasStream.getVideoTracks()];
+            if (audioStream) {
+                audioStream.getAudioTracks().forEach(track => combinedTracks.push(track));
+            }
+            const stream = new MediaStream(combinedTracks);
+
             const mimeTypes = [
-                'video/mp4;codecs=avc1',
+                'video/mp4;codecs=avc1,mp4a.40.2',
                 'video/mp4',
-                'video/webm;codecs=vp9',
-                'video/webm;codecs=vp8',
+                'video/webm;codecs=vp9,opus',
+                'video/webm;codecs=vp8,opus',
                 'video/webm'
             ];
             const selectedMime = mimeTypes.find(type => MediaRecorder.isTypeSupported(type)) || '';
@@ -3905,6 +4028,7 @@
             };
 
             promoMediaRecorder.onstop = () => {
+                stopAdminStudioAudioEngine();
                 recBadge.classList.add('hidden');
                 startBtn.disabled = false;
                 startBtn.classList.remove('opacity-60', 'cursor-not-allowed');
@@ -3916,13 +4040,13 @@
                     promoRecordedBlobUrl = URL.createObjectURL(blob);
                     const ext = blobType.includes('mp4') ? 'mp4' : 'webm';
                     const slug = promoVideoCompany.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-                    promoRecordedFilename = `reels-${slug}.${ext}`;
+                    promoRecordedFilename = `reels-${slug}-com-musica.${ext}`;
 
                     downloadBtn.href = promoRecordedBlobUrl;
                     downloadBtn.download = promoRecordedFilename;
                     shareActions.classList.remove('hidden');
-                    statusEl.textContent = 'Vídeo de 20s pronto! Escolha abaixo para compartilhar ou baixar.';
-                    showToast('Vídeo promocional de 20 segundos gerado com sucesso!');
+                    statusEl.textContent = 'Vídeo de 20s com música pronto! Baixe ou envie agora.';
+                    showToast('Vídeo promocional com música gerado com sucesso!');
                 } else {
                     statusEl.textContent = 'Não foi possível capturar os quadros do vídeo. Tente novamente.';
                     showToast('Falha ao gerar o arquivo de vídeo.', 'error');
