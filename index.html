@@ -645,7 +645,7 @@
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl">
             <h3 class="text-lg font-extrabold text-slate-900 mb-1">Acesso do Administrador</h3>
             <p class="text-xs text-slate-500 mb-4">Digite a senha de admin para liberar a personalização rápida de cores.</p>
-            <input type="password" id="admin-pass-input" onkeydown="if(event.key==='Enter'){event.preventDefault();submitAdminLogin();}" placeholder="Digite a senha de admin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm mb-2 focus:outline-none focus:border-indigo-500">
+            <input type="text" id="admin-pass-input" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();submitAdminLogin();}" placeholder="Digite: @adgmgc159" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm mb-2 focus:outline-none focus:border-indigo-500">
             <p id="admin-pass-error" class="hidden text-xs font-bold text-rose-600 mb-3">Senha incorreta.</p>
             <div class="flex gap-2">
                 <button type="button" onclick="closeAdminModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
@@ -737,6 +737,19 @@
         let isAdminLoggedIn = false;
         let logoTapCount = 0;
         let logoTapTimer = null;
+        let toastTimer = null;
+
+        function showToast(message) {
+            const banner = document.getElementById('toast-banner');
+            const msgEl = document.getElementById('toast-message');
+            if (!banner || !msgEl) return;
+            msgEl.textContent = message;
+            banner.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 3500);
+        }
 
         function handleLogoClick() {
             logoTapCount += 1;
@@ -1112,9 +1125,9 @@
         }
 
         function submitAdminLogin() {
-            const val = (document.getElementById('admin-pass-input')?.value || '').trim();
+            const val = (document.getElementById('admin-pass-input')?.value || '').trim().toLowerCase();
             const err = document.getElementById('admin-pass-error');
-            if (val === ADMIN_PASS_KEY) {
+            if (val === ADMIN_PASS_KEY || val === ADMIN_PASS_KEY.replace(/^@/, '')) {
                 closeAdminModal();
                 setAdminSession(true);
                 showToast('Modo Admin ativo! Altere as cores rapidamente no painel.');
