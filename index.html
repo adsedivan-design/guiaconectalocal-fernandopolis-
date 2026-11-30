@@ -290,8 +290,8 @@
     <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
-                <!-- Logo (Duplo clique abre o acesso Admin) -->
-                <button type="button" onclick="navigateTo('vitrine')" ondblclick="openAdminModal()" class="flex items-center gap-2.5 text-left focus:outline-none group" title="Duplo clique para acesso Admin">
+                <!-- Logo (Duplo clique ou 3 cliques abrem o acesso Admin) -->
+                <button type="button" onclick="handleLogoClick()" ondblclick="openAdminModal()" class="flex items-center gap-2.5 text-left focus:outline-none group" title="Duplo clique ou 3 cliques para acesso Admin">
                     <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform" style="background-color: var(--brand-primary);">
                         <i class="fa-solid fa-store text-lg"></i>
                     </div>
@@ -723,7 +723,7 @@
             }
         ];
 
-        const ADMIN_PASS_KEY = 'Admin@2026';
+        const ADMIN_PASS_KEY = '@adgmgc159';
         const COLOR_STORAGE_KEY = 'conectalocal_colors_v1';
 
         let companies = [...DEFAULT_COMPANIES];
@@ -735,15 +735,23 @@
         let selectedPlanName = 'Destaque Pro';
         let selectedPlanFeatured = true;
         let isAdminLoggedIn = false;
+        let logoTapCount = 0;
+        let logoTapTimer = null;
 
-        function showToast(msg) {
-            const banner = document.getElementById('toast-banner');
-            const text = document.getElementById('toast-message');
-            if (!banner || !text) return;
-            text.textContent = msg;
-            banner.classList.remove('hidden');
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => banner.classList.add('hidden'), 3800);
+        function handleLogoClick() {
+            logoTapCount += 1;
+            clearTimeout(logoTapTimer);
+            if (logoTapCount >= 3) {
+                logoTapCount = 0;
+                openAdminModal();
+                return;
+            }
+            logoTapTimer = setTimeout(() => {
+                if (logoTapCount === 1) {
+                    navigateTo('vitrine');
+                }
+                logoTapCount = 0;
+            }, 450);
         }
 
         function updateCloudStatusUI() {
@@ -1104,13 +1112,17 @@
         }
 
         function submitAdminLogin() {
-            const val = (document.getElementById('admin-pass-input')?.value || '').trim();
+            const rawVal = document.getElementById('admin-pass-input')?.value || '';
+            const normalizedVal = rawVal.replace(/\s+/g, '').toLowerCase();
+            const expectedKey = ADMIN_PASS_KEY.replace(/\s+/g, '').toLowerCase();
             const err = document.getElementById('admin-pass-error');
-            if (val === ADMIN_PASS_KEY) {
+
+            if (normalizedVal === expectedKey) {
                 closeAdminModal();
                 setAdminSession(true);
                 showToast('Modo Admin ativo! Altere as cores rapidamente no painel.');
             } else if (err) {
+                err.textContent = 'Senha incorreta. Verifique e tente novamente.';
                 err.classList.remove('hidden');
             }
         }
@@ -1190,4 +1202,4 @@
         });
     </script>
 </body>
-</html><meta name="lomadee" content="2324685" /><meta name="google-adsense-account" content="ca-pub-2254392300715189">
+</html>
