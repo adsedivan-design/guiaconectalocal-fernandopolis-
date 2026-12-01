@@ -1310,7 +1310,7 @@
     <script>
         // ==================== CONFIGURAÇÕES & CONSTANTES ====================
         const SITE_BASE_URL = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
-            ? (window.location.origin + window.location.pathname).replace(/\/index\.html$/i, '')
+            ? (window.location.origin + window.location.pathname).replace(/\/index\.html$/i, '').replace(/\/$/, '')
             : 'https://guiaconectalocal.com.br';
         const DB_NAME = 'ConectaLocalDB_v1';
         const DB_STORE = 'kv_store';
@@ -4167,22 +4167,44 @@
         }
 
         // ==================== INICIALIZAÇÃO DO SISTEMA ====================
+        let isAppInitialized = false;
+
+        async function initConectaLocalApp() {
+            if (isAppInitialized) return;
+            isAppInitialized = true;
+
+            try {
+                await loadAllData();
+                updateUnlockedBadge();
+                renderLogoMarquee();
+                renderVitrine();
+                renderAffiliateOffers();
+                renderAdSenseSlots();
+
+                if (!handleUrlHashRouting()) {
+                    updateDefaultCatalogSEO();
+                }
+            } catch (err) {
+                console.error('Erro na inicialização:', err);
+                companies = [...DEFAULT_COMPANIES];
+                affiliateOffers = [...DEFAULT_AFFILIATES];
+                renderLogoMarquee();
+                renderVitrine();
+                renderAffiliateOffers();
+                renderAdSenseSlots();
+            }
+        }
+
         window.addEventListener('hashchange', () => {
             handleUrlHashRouting();
         });
 
-        window.onload = async function () {
-            await loadAllData();
-            updateUnlockedBadge();
-            renderLogoMarquee();
-            renderVitrine();
-            renderAffiliateOffers();
-            renderAdSenseSlots();
-
-            if (!handleUrlHashRouting()) {
-                updateDefaultCatalogSEO();
-            }
-        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initConectaLocalApp);
+        } else {
+            initConectaLocalApp();
+        }
+        window.addEventListener('load', initConectaLocalApp);
     </script>
 </body>
 </html>
