@@ -289,7 +289,7 @@
                     <button type="button" onclick="shareCompanyOnWhatsApp()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl shadow-2xs transition-colors">
                         <i class="fa-brands fa-whatsapp text-base"></i> Compartilhar
                     </button>
-                    <button type="button" onclick="openPromoVideoModal(currentViewingCompanyId)" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 px-4 py-2 rounded-xl shadow-2xs transition-colors">
+                    <button type="button" id="btn-top-company-video" onclick="openPromoVideoModal(currentViewingCompanyId)" class="hidden inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 px-4 py-2 rounded-xl shadow-2xs transition-colors">
                         <i class="fa-solid fa-film"></i> Gerar Vídeo Reels/Status
                     </button>
                 </div>
@@ -1273,6 +1273,7 @@
         const STORAGE_KEY_PIX_KEY = 'conectalocal_pix_receiver_v2';
         const STORAGE_KEY_IG_HANDLE = 'conectalocal_instagram_handle_v2';
         const STORAGE_KEY_PALETTE = 'conectalocal_theme_palette_v2';
+        const STORAGE_KEY_OWNED_COMPANIES = 'conectalocal_owned_companies_v2';
         const DEFAULT_ADMIN_PIN = 'Admin@2026';
         const DEFAULT_IG_HANDLE = '@conectalocalfernandopolis';
 
@@ -1308,6 +1309,7 @@
         let currentViewingCompanyId = null;
         let currentNfcCompanyId = null;
         let currentNfcQuickReviewCompanyId = null;
+        let ownedCompanyIds = [];
 
         let paymentSession = {
             unlocked: false,
@@ -1936,6 +1938,15 @@
             }
 
             try {
+                const storedOwned = await dbGetItem(STORAGE_KEY_OWNED_COMPANIES);
+                if (Array.isArray(storedOwned)) {
+                    ownedCompanyIds = storedOwned.map(String);
+                }
+            } catch (e) {
+                ownedCompanyIds = [];
+            }
+
+            try {
                 const storedPalette = await dbGetItem(STORAGE_KEY_PALETTE);
                 if (storedPalette && typeof storedPalette === 'object') {
                     applyThemePaletteToDOM(storedPalette);
@@ -1985,16 +1996,30 @@
             await dbSetItem(STORAGE_KEY_COMPANIES, companies);
             hasUnsavedHtmlChanges = true;
             updateAdminStorageBanner();
-            renderLogoMarquee();
-            renderVitrine();
-            return true;
         }
 
         async function saveAffiliates() {
             await dbSetItem(STORAGE_KEY_AFFILIATES, affiliateOffers);
             hasUnsavedHtmlChanges = true;
             updateAdminStorageBanner();
-            return true;
+        }
+
+        function canUserGenerateVideoForCompany(companyId) {
+            if (isAdminLoggedIn) return true;
+            if (!companyId) return false;
+            return ownedCompanyIds.includes(String(companyId));
+        }
+
+        function canUserAccessNfcCard() {
+            return Boolean(isAdminLoggedIn);
+        }
+
+        async function registerOwnedCompanyId(companyId) {
+            const idStr = String(companyId);
+            if (!ownedCompanyIds.includes(idStr)) {
+                ownedCompanyIds.push(idStr);
+                await dbSetItem(STORAGE_KEY_OWNED_COMPANIES, ownedCompanyIds);
+            }
         }
 
         async function savePaymentSession() {
@@ -2415,6 +2440,13 @@
             const safeLink = isSafeUrl(comp.link, false) ? comp.link : '';
             const stats = getCompanyRatingStats(comp);
             const reviewsList = Array.isArray(comp.reviews) ? comp.reviews : [];
+            const canGenerateVideo = canUserGenerateVideoForCompany(comp.id);
+            const canAccessNfc = canUserAccessNfcCard();
+
+            const topVideoBtn = document.getElementById('btn-top-company-video');
+            if (topVideoBtn) {
+                topVideoBtn.classList.toggle('hidden', !canGenerateVideo);
+            }
 
             const container = document.getElementById('company-profile-container');
             if (!container) return;
@@ -2565,28 +2597,32 @@
                             </div>
                         </div>
 
-                        <!-- Cartão NFC & QR Code Oficial de Avaliação -->
+                        ${canAccessNfc ? `
+                        <!-- Cartão NFC & QR Code Oficial de Avaliação (Exclusivo Admin) -->
                         <div class="brand-hero-surface rounded-2xl p-5 text-white shadow-sm space-y-2.5 border border-white/10">
                             <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase bg-white/15 px-2.5 py-0.5 rounded-full text-emerald-300">
-                                <i class="fa-solid fa-wifi rotate-90"></i> Cartão NFC & QR Code
+                                <i class="fa-solid fa-wifi rotate-90"></i> Exclusivo Admin • NFC & QR Code
                             </span>
-                            <h4 class="text-sm font-extrabold">Avaliação Oficial ConectaLocal Fernandópolis</h4>
-                            <p class="text-xs text-slate-200">Gere ou baixe o cartão NFC + QR Code desta empresa para receber avaliações dos clientes direto no Guia ConectaLocal.</p>
+                            <h4 class="text-sm font-extrabold">Cartão NFC & QR Code Oficial</h4>
+                            <p class="text-xs text-slate-200">Gere ou baixe o cartão NFC + QR Code desta empresa para receber avaliações direto no Guia ConectaLocal.</p>
                             <button type="button" onclick="openNfcQrModal('${escapeHtml(comp.id)}')" class="w-full py-2.5 px-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl text-xs transition-colors shadow-2xs">
                                 <i class="fa-solid fa-qrcode mr-1"></i> Abrir Cartão NFC & QR Code
                             </button>
                         </div>
+                        ` : ''}
 
+                        ${canGenerateVideo ? `
                         <div class="brand-gradient-pill bg-gradient-to-br from-violet-600 to-fuchsia-600 rounded-2xl p-5 text-white shadow-sm space-y-2.5">
                             <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase bg-white/20 px-2.5 py-0.5 rounded-full">
-                                <i class="fa-solid fa-film"></i> Divulgação em Vídeo
+                                <i class="fa-solid fa-film"></i> Área do Anunciante / Admin
                             </span>
                             <h4 class="text-sm font-extrabold">Vídeo Automático para Redes Sociais</h4>
-                            <p class="text-xs text-white/90">Gere um vídeo vertical animado com a foto, endereço e WhatsApp desta empresa para postar no Instagram Reels, TikTok ou Status.</p>
+                            <p class="text-xs text-white/90">Gere um vídeo vertical animado com a foto, endereço e WhatsApp da sua empresa para postar no Instagram Reels, TikTok ou Status.</p>
                             <button type="button" onclick="openPromoVideoModal('${escapeHtml(comp.id)}')" class="w-full py-2.5 px-3 bg-white hover:bg-violet-50 text-indigo-700 font-extrabold rounded-xl text-xs transition-colors shadow-2xs">
                                 <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Criar Vídeo Agora
                             </button>
                         </div>
+                        ` : ''}
                     </div>
                 </div>
             `;
@@ -2631,6 +2667,11 @@
         }
 
         function openNfcQrModal(companyId) {
+            if (!canUserAccessNfcCard()) {
+                showToast('Acesso restrito: apenas o Administrador pode gerar o Cartão NFC e QR Code.', 'error');
+                return;
+            }
+
             const comp = companies.find(c => String(c.id) === String(companyId));
             if (!comp) {
                 showToast('Empresa não encontrada.', 'error');
@@ -3275,16 +3316,14 @@
 
                 companies.unshift(newComp);
                 await saveCompanies();
+                await registerOwnedCompanyId(newComp.id);
 
                 paymentSession = { unlocked: false, plan: '', price: 0, featured: false, token: '' };
                 await savePaymentSession();
                 updateUnlockedBadge();
                 document.getElementById('company-form').reset();
-                showToast('Empresa cadastrada! Seu Cartão NFC & QR Code foi gerado!');
+                showToast('Empresa cadastrada com sucesso! Seu gerador de vídeo já está liberado.');
                 openCompanyProfile(newComp.id, true, false);
-                setTimeout(() => {
-                    openNfcQrModal(newComp.id);
-                }, 250);
             } catch (err) {
                 showToast('Erro ao salvar empresa: ' + (err?.message || 'verifique os campos.'), 'error');
             }
@@ -3874,6 +3913,11 @@
         }
 
         async function openPromoVideoModal(companyId) {
+            if (!canUserGenerateVideoForCompany(companyId)) {
+                showToast('Apenas o proprietário da empresa cadastrada ou o Administrador podem gerar vídeos.', 'error');
+                return;
+            }
+
             const comp = companies.find(c => String(c.id) === String(companyId));
             if (!comp) {
                 showToast('Selecione uma empresa para gerar o vídeo.', 'error');
