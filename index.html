@@ -901,14 +901,13 @@
 
                         <div class="space-y-2 max-h-64 overflow-y-auto pr-1" id="admin-affiliates-list"></div>
                     </div>
-
-                    <!-- Google AdSense -->
+                    <!-- Google AdSense & Verificações de Redes -->
                     <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-2xs space-y-5">
                         <div class="flex items-start justify-between gap-2">
                             <div>
-                                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-extrabold uppercase">Monetização Google AdSense</span>
-                                <h3 class="text-lg font-extrabold text-slate-900 mt-1">Verificação & Blocos de Anúncios</h3>
-                                <p class="text-xs text-slate-500">Cole a tag de verificação do AdSense e gere seu arquivo <code>ads.txt</code> para aprovação.</p>
+                                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-extrabold uppercase">Monetização &amp; Verificação</span>
+                                <h3 class="text-lg font-extrabold text-slate-900 mt-1">Verificação &amp; Blocos de Anúncios</h3>
+                                <p class="text-xs text-slate-500">Cole a tag do AdSense, Lomadee (<code>&lt;meta name="lomadee" ...&gt;</code>) ou outras redes e gere seu <code>ads.txt</code>.</p>
                             </div>
                             <button type="button" onclick="openAdSenseChecklistModal()" class="px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 rounded-xl text-[11px] font-extrabold shrink-0">
                                 <i class="fa-solid fa-list-check mr-1"></i> Guia de Aprovação
@@ -917,8 +916,9 @@
 
                         <form onsubmit="handleSaveAdSense(event)" class="space-y-3.5">
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">1. Código de Verificação do Site (Tag &lt;head&gt; ou ID ca-pub-...) *</label>
-                                <textarea id="adsense-code-head" rows="2" placeholder="Cole aqui a tag <script async src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-...'></script> ou seu ID ca-pub-0000000000000000" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs font-mono bg-slate-50 focus:bg-white outline-none"></textarea>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">1. Tags de Verificação do Site (AdSense, Lomadee, etc. - &lt;head&gt;) *</label>
+                                <textarea id="adsense-code-head" rows="4" placeholder="Cole uma ou mais tags (uma por linha). Ex:&#10;<meta name=&quot;google-adsense-account&quot; content=&quot;ca-pub-...&quot;>&#10;<meta name=&quot;lomadee&quot; content=&quot;2324685&quot; />" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs font-mono bg-slate-50 focus:bg-white outline-none"></textarea>
+                                <p class="text-[11px] text-slate-500 mt-1">Suporta múltiplas tags <code>&lt;meta&gt;</code> e <code>&lt;script&gt;</code> simultaneamente.</p>
                             </div>
 
                             <div>
@@ -933,7 +933,7 @@
 
                             <div class="flex flex-wrap items-center gap-2">
                                 <button type="submit" class="flex-1 py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs transition-colors">
-                                    <i class="fa-solid fa-floppy-disk mr-1.5"></i> Salvar Códigos AdSense
+                                    <i class="fa-solid fa-floppy-disk mr-1.5"></i> Salvar Códigos &amp; Verificações
                                 </button>
                                 <button type="button" onclick="downloadAdsTxtFile()" class="py-2.5 px-3.5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl text-xs transition-colors" title="Baixar arquivo ads.txt para enviar na raiz do GitHub">
                                     <i class="fa-solid fa-file-arrow-down mr-1"></i> Baixar ads.txt
@@ -1058,6 +1058,95 @@
                 <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase">Brinde Exclusivo • ConectaLocal</span>
                 <h3 class="text-xl font-extrabold text-slate-900 mt-1">Cartão NFC & QR Code de Avaliação</h3>
                 <p class="text-xs text-slate-500">Ao aproximar o celular (NFC) ou escanear o QR Code, o cliente avalia a empresa direto no <strong>Guia ConectaLocal Fernandópolis</strong>.</p>
+            </div>
+
+            <div class="brand-hero-surface rounded-3xl p-5 text-white text-center shadow-lg border border-white/10 space-y-3">
+                <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-indigo-200">
+                    <span><i class="fa-solid fa-wifi rotate-90 mr-1"></i> NFC ATIVO</span>
+                    <span id="nfc-card-serial-code">CL-FER-001</span>
+                </div>
+                <div>
+                    <h4 id="nfc-card-company-name" class="text-lg font-black tracking-tight">Nome da Empresa</h4>
+                    <p id="nfc-card-company-cat" class="text-[11px] text-emerald-300 font-semibold">Categoria • Fernandópolis - SP</p>
+                </div>
+                <div class="bg-white p-3 rounded-2xl inline-block shadow-md">
+                    <div id="nfc-card-qrcode-box"></div>
+                </div>
+                <p class="text-xs font-bold text-amber-300">★ ★ ★ ★ ★<br><span class="text-white font-semibold">Aponte a câmera ou aproxime o celular para avaliar!</span></p>
+            </div>
+
+            <div class="mt-4 space-y-2.5">
+                <div>
+                    <label class="block text-[10px] font-extrabold text-slate-500 uppercase mb-1">Link Oficial Gravado no NFC / QR Code:</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="nfc-tag-url-input" readonly class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-[11px] font-mono text-slate-600 outline-none">
+                        <button type="button" onclick="copyNfcReviewLink()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs shrink-0">
+                            Copiar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" onclick="writeNfcTagDirectly()" class="py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs transition-colors">
+                        <i class="fa-solid fa-wifi rotate-90 mr-1"></i> Gravar Tag NFC
+                    </button>
+                    <button type="button" onclick="downloadNfcCardPng()" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition-colors">
+                        <i class="fa-solid fa-download mr-1"></i> Baixar Arte PNG
+                    </button>
+                </div>
+                <button type="button" onclick="openNfcDirectReviewTest()" class="w-full py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition-colors">
+                    Simular Tela de Avaliação do Cliente
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL AVALIAÇÃO RÁPIDA (VIA NFC / QR CODE / BOTÃO AVALIAR) ==================== -->
+    <div id="nfc-quick-review-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative fade-in">
+            <button type="button" onclick="closeNfcQuickReviewModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3.5 mb-4">
+                <img id="nfc-review-company-img" src="https://placehold.co/100x100/e2e8f0/475569?text=Logo" alt="Empresa" class="w-14 h-14 rounded-2xl object-cover border border-slate-200 shrink-0">
+                <div>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase">Avaliação Verificada</span>
+                    <h3 id="nfc-review-company-name" class="text-lg font-extrabold text-slate-900 leading-tight mt-0.5">Empresa</h3>
+                    <p id="nfc-review-company-meta" class="text-xs text-slate-500">Categoria • Fernandópolis - SP</p>
+                </div>
+            </div>
+
+            <form onsubmit="handleSubmitNfcQuickReview(event)" class="space-y-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-center">
+                    <span class="block text-xs font-bold text-slate-700 mb-2">Toque nas estrelas para avaliar:</span>
+                    <div class="flex items-center justify-center gap-2">
+                        <button type="button" onclick="selectNfcQuickStars(1)" data-nfc-star="1" class="nfc-quick-star-btn text-3xl text-amber-400 hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" onclick="selectNfcQuickStars(2)" data-nfc-star="2" class="nfc-quick-star-btn text-3xl text-amber-400 hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" onclick="selectNfcQuickStars(3)" data-nfc-star="3" class="nfc-quick-star-btn text-3xl text-amber-400 hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" onclick="selectNfcQuickStars(4)" data-nfc-star="4" class="nfc-quick-star-btn text-3xl text-amber-400 hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" onclick="selectNfcQuickStars(5)" data-nfc-star="5" class="nfc-quick-star-btn text-3xl text-amber-400 hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></button>
+                    </div>
+                    <input type="hidden" id="nfc-quick-rating-value" value="5">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Seu Nome *</label>
+                    <input type="text" id="nfc-quick-author" required maxlength="50" placeholder="Ex: João Silva" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Seu Comentário *</label>
+                    <textarea id="nfc-quick-comment" rows="3" required maxlength="240" placeholder="Conte como foi o atendimento..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl text-sm shadow-md transition-colors">
+                    <i class="fa-solid fa-star mr-1.5"></i> Enviar Minha Avaliação
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- ==================== MODAL ADMIN: CADASTRAR / EDITAR EMPRESA ==================== -->
     <div id="admin-company-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative fade-in max-h-[92vh] overflow-y-auto">
@@ -1309,7 +1398,11 @@
         let hasUnsavedHtmlChanges = false;
         let companies = [];
         let affiliateOffers = [];
-        let adsenseConfig = { head: '<meta name="google-adsense-account" content="ca-pub-2254392300715189">', top: '', middle: '' };
+        let adsenseConfig = {
+            head: '<meta name="google-adsense-account" content="ca-pub-2254392300715189">\n<meta name="lomadee" content="2324685" />',
+            top: '',
+            middle: ''
+        };
         let selectedCategory = 'Todas';
         let selectedAffiliateFilter = 'Todas';
         let currentViewingCompanyId = null;
@@ -2092,6 +2185,7 @@
         }
 
         function exportUpdatedHtmlFile() {
+            applyAdSenseHeadTag();
             const docClone = document.documentElement.cloneNode(true);
             docClone.removeAttribute('style');
             const scripts = docClone.querySelectorAll('script');
@@ -2102,12 +2196,14 @@
                     const serializedIg = JSON.stringify(normalizeInstagramHandle(instagramHandle));
                     const serializedPix = JSON.stringify(String(pixReceiverKey || '17997472315'));
                     const serializedPalette = JSON.stringify(activePalette, null, 4);
+                    const serializedAdsense = JSON.stringify(adsenseConfig, null, 4);
                     sc.textContent = sc.textContent
                         .replace(/const DEFAULT_COMPANIES = \[[\s\S]*?\];/, `const DEFAULT_COMPANIES = ${serializedCompanies};`)
                         .replace(/const DEFAULT_AFFILIATES = \[[\s\S]*?\];/, `const DEFAULT_AFFILIATES = ${serializedAffiliates};`)
                         .replace(/const DEFAULT_IG_HANDLE = '[^']*';/, `const DEFAULT_IG_HANDLE = ${serializedIg};`)
                         .replace(/let pixReceiverKey = '[^']*';/, `let pixReceiverKey = ${serializedPix};`)
-                        .replace(/const DEFAULT_PALETTE = \{[\s\S]*?\};/, `const DEFAULT_PALETTE = ${serializedPalette};`);
+                        .replace(/const DEFAULT_PALETTE = \{[\s\S]*?\};/, `const DEFAULT_PALETTE = ${serializedPalette};`)
+                        .replace(/let adsenseConfig = \{[\s\S]*?\};/, `let adsenseConfig = ${serializedAdsense};`);
                 }
             });
 
@@ -2845,80 +2941,153 @@
 
             const grad = ctx.createLinearGradient(0, 0, 720, 1040);
             grad.addColorStop(0, activePalette.hero || '#0f172a');
-            grad.addColorStop(1, activePalette.primary || '#4f46e5');
+            grad.addColorStop(0.55, activePalette.primary || '#4f46e5');
+            grad.addColorStop(1, activePalette.secondary || '#7c3aed');
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, 720, 1040);
 
+            // Borda interna decorativa
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+            ctx.lineWidth = 4;
+            drawRoundedRect(ctx, 32, 32, 656, 976, 40);
+            ctx.stroke();
+
+            // Cabeçalho NFC e Serial
             ctx.fillStyle = '#a5b4fc';
-            ctx.font = 'bold 22px Inter, sans-serif';
+            ctx.font = '800 20px Inter, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('NFC ATIVO • CONECTALOCAL', 68, 92);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#6ee7b7';
+            ctx.fillText(getNfcSerialCode(comp), 652, 92);
+
+            // Nome da Empresa e Categoria
             ctx.textAlign = 'center';
-            ctx.fillText('CARTÃO OFICIAL NFC & QR CODE', 360, 76);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 42px Inter, sans-serif';
+            const afterTitleY = wrapCanvasText(ctx, comp.name, 360, 175, 600, 50, 2);
 
             ctx.fillStyle = '#34d399';
-            ctx.font = '800 26px Inter, sans-serif';
-            ctx.fillText('GUIA CONECTALOCAL FERNANDÓPOLIS', 360, 118);
+            ctx.font = '700 24px Inter, sans-serif';
+            ctx.fillText(`${comp.category} • Fernandópolis - SP`, 360, afterTitleY + 24);
 
+            // Moldura branca do QR Code
+            const qrBoxSize = 360;
+            const qrBoxX = (720 - qrBoxSize) / 2;
+            const qrBoxY = 330;
             ctx.fillStyle = '#ffffff';
-            ctx.font = '900 38px Inter, sans-serif';
-            ctx.fillText(comp.name.slice(0, 32), 360, 200);
-
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = '600 22px Inter, sans-serif';
-            ctx.fillText(`${comp.category} • Fernandópolis - SP`, 360, 242);
-
-            ctx.fillStyle = '#ffffff';
-            drawRoundedRect(ctx, 160, 290, 400, 430, 32);
+            drawRoundedRect(ctx, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 32);
             ctx.fill();
 
-            if (qrCanvasEl) {
-                ctx.drawImage(qrCanvasEl, 205, 325, 310, 310);
-            } else if (qrImg && qrImg.complete) {
-                ctx.drawImage(qrImg, 205, 325, 310, 310);
+            const qrSource = qrCanvasEl || qrImg;
+            if (qrSource) {
+                ctx.drawImage(qrSource, qrBoxX + 30, qrBoxY + 30, qrBoxSize - 60, qrBoxSize - 60);
             }
 
-            ctx.fillStyle = '#0f172a';
-            ctx.font = '800 18px Inter, sans-serif';
-            ctx.fillText('APONTE A CÂMERA OU APROXIME O CELULAR', 360, 682);
-
-            ctx.fillStyle = '#facc15';
-            ctx.font = '900 36px Inter, sans-serif';
-            ctx.fillText('★ ★ ★ ★ ★', 360, 795);
+            // Estrelas e Chamada para Ação
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = '900 44px Inter, sans-serif';
+            ctx.fillText('★ ★ ★ ★ ★', 360, 765);
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = '800 25px Inter, sans-serif';
-            ctx.fillText('Avalie nossa empresa no', 360, 855);
-            ctx.fillText('Guia ConectaLocal Fernandópolis!', 360, 892);
+            ctx.font = '800 28px Inter, sans-serif';
+            ctx.fillText('Aponte a câmera ou aproxime', 360, 825);
+            ctx.fillText('o celular para avaliar!', 360, 862);
 
-            ctx.fillStyle = '#94a3b8';
-            ctx.font = '600 18px Inter, sans-serif';
-            ctx.fillText(`Código do Cartão: ${getNfcSerialCode(comp)}`, 360, 968);
+            // Rodapé Oficial
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+            drawRoundedRect(ctx, 68, 905, 584, 68, 22);
+            ctx.fill();
 
-            const link = document.createElement('a');
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '700 20px Inter, sans-serif';
+            ctx.fillText('Guia Oficial • guiaconectalocal.com.br', 360, 946);
+
             const slug = comp.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-            link.download = `cartao-nfc-qrcode-${slug}.png`;
+            const link = document.createElement('a');
+            link.download = `cartao-nfc-${slug}.png`;
             link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
             link.click();
-            showToast('Arte do Cartão NFC & QR Code baixada em PNG!');
+            document.body.removeChild(link);
+            showToast('Arte PNG do Cartão NFC & QR Code baixada!');
         }
 
-        // ==================== MONETIZAÇÃO: ADSENSE & AFILIADOS ====================
+        // ==================== MONETIZAÇÃO: ADSENSE, LOMADEE & VERIFICAÇÕES ====================
         function applyAdSenseHeadTag() {
             const rawHead = (adsenseConfig.head || '').trim();
+
+            // Remove tags dinâmicas antigas antes de reaplicar
+            document.head.querySelectorAll('[data-custom-verification="true"]').forEach(el => el.remove());
+
             if (!rawHead) return;
 
-            let pubId = '';
-            const matchPub = rawHead.match(/ca-pub-\d{10,20}/i);
-            if (matchPub) {
-                pubId = matchPub[0];
+            // Suporte rápido caso o usuário cole apenas o ID "ca-pub-..."
+            if (/^ca-pub-\d{10,20}$/i.test(rawHead)) {
+                const pubId = rawHead;
+                if (!document.head.querySelector(`meta[name="google-adsense-account"][content="${pubId}"]`)) {
+                    const meta = document.createElement('meta');
+                    meta.name = 'google-adsense-account';
+                    meta.content = pubId;
+                    meta.setAttribute('data-custom-verification', 'true');
+                    document.head.appendChild(meta);
+                }
+                if (!document.head.querySelector(`script[src*="${pubId}"]`)) {
+                    const s = document.createElement('script');
+                    s.async = true;
+                    s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${pubId}`;
+                    s.crossOrigin = 'anonymous';
+                    s.setAttribute('data-custom-verification', 'true');
+                    document.head.appendChild(s);
+                }
+                return;
             }
 
-            if (pubId && !document.querySelector(`script[src*="${pubId}"]`)) {
-                const s = document.createElement('script');
-                s.async = true;
-                s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${pubId}`;
-                s.crossOrigin = 'anonymous';
-                document.head.appendChild(s);
-            }
+            // Interpreta múltiplas tags HTML (<meta>, <script>, <link>) coladas pelo administrador
+            const tempContainer = document.createElement('div');
+            tempContainer.innerHTML = rawHead;
+
+            Array.from(tempContainer.children).forEach(node => {
+                const tagName = node.tagName.toUpperCase();
+                if (tagName === 'META') {
+                    const metaName = node.getAttribute('name');
+                    const metaProp = node.getAttribute('property');
+                    const metaContent = node.getAttribute('content') || '';
+
+                    // Evita duplicar meta tags já existentes no <head>
+                    if (metaName && document.head.querySelector(`meta[name="${CSS.escape(metaName)}"][content="${CSS.escape(metaContent)}"]`)) {
+                        return;
+                    }
+                    if (metaProp && document.head.querySelector(`meta[property="${CSS.escape(metaProp)}"][content="${CSS.escape(metaContent)}"]`)) {
+                        return;
+                    }
+
+                    const newMeta = document.createElement('meta');
+                    Array.from(node.attributes).forEach(attr => newMeta.setAttribute(attr.name, attr.value));
+                    newMeta.setAttribute('data-custom-verification', 'true');
+                    document.head.appendChild(newMeta);
+                } else if (tagName === 'SCRIPT') {
+                    const src = node.getAttribute('src');
+                    if (src && document.head.querySelector(`script[src="${CSS.escape(src)}"]`)) {
+                        return;
+                    }
+                    const newScript = document.createElement('script');
+                    Array.from(node.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+                    if (node.textContent) newScript.textContent = node.textContent;
+                    newScript.setAttribute('data-custom-verification', 'true');
+                    document.head.appendChild(newScript);
+                } else if (tagName === 'LINK') {
+                    const href = node.getAttribute('href');
+                    if (href && document.head.querySelector(`link[href="${CSS.escape(href)}"]`)) {
+                        return;
+                    }
+                    const newLink = document.createElement('link');
+                    Array.from(node.attributes).forEach(attr => newLink.setAttribute(attr.name, attr.value));
+                    newLink.setAttribute('data-custom-verification', 'true');
+                    document.head.appendChild(newLink);
+                }
+            });
         }
 
         function renderAdSenseSlots() {
@@ -3970,6 +4139,64 @@
 
             copyTextFallback(caption);
             showToast('Legenda pronta copiada para colar no Instagram ou WhatsApp!');
+        }
+
+        function stopPromoVideoProcesses() {
+            if (promoVideoAnimId) {
+                cancelAnimationFrame(promoVideoAnimId);
+                promoVideoAnimId = null;
+            }
+            if (promoMediaRecorder && promoMediaRecorder.state !== 'inactive') {
+                try {
+                    promoMediaRecorder.stop();
+                } catch (e) {}
+            }
+        }
+
+        function closePromoVideoModal() {
+            stopPromoVideoProcesses();
+            cleanupPromoLoadedImageUrl();
+            document.getElementById('promo-video-modal').classList.add('hidden');
+        }
+
+        function drawRoundedRect(ctx, x, y, width, height, radius) {
+            const r = Math.min(radius, width / 2, height / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + width, y, x + width, y + height, r);
+            ctx.arcTo(x + width, y + height, x, y + height, r);
+            ctx.arcTo(x, y + height, x, y, r);
+            ctx.arcTo(x, y, x + width, y, r);
+            ctx.closePath();
+        }
+
+        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 3) {
+            const words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
+            let line = '';
+            let currentY = y;
+            let lineCount = 0;
+
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line ? line + ' ' + words[n] : words[n];
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {
+                    lineCount++;
+                    if (lineCount >= maxLines) {
+                        ctx.fillText(line.trim() + '...', x, currentY);
+                        return currentY + lineHeight;
+                    }
+                    ctx.fillText(line.trim(), x, currentY);
+                    line = words[n];
+                    currentY += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            if (line) {
+                ctx.fillText(line.trim(), x, currentY);
+                currentY += lineHeight;
+            }
+            return currentY;
         }
 
         async function openPromoVideoModal(companyId) {
