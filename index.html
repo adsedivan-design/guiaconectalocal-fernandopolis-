@@ -170,9 +170,6 @@
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         Empresas Parceiras em Destaque
                     </span>
-                    <button type="button" onclick="navigateTo('planos')" class="text-[11px] font-bold text-indigo-600 hover:underline">
-                        Colocar minha logo aqui →
-                    </button>
                 </div>
                 <div class="relative w-full overflow-hidden">
                     <div id="companies-logo-marquee" class="animate-marquee flex items-center gap-4 px-4"></div>
@@ -1375,59 +1372,20 @@
 
         const DEFAULT_COMPANIES = [
             {
-                id: 'comp-1',
-                name: 'Pizzaria & Forneria Bella Napoli',
-                category: 'Alimentação',
-                whatsapp: '5517997472315',
-                address: 'Av. Expedicionários Brasileiros, 1450 - Centro, Fernandópolis - SP',
-                description: 'Pizzas artesanais assadas no forno a lenha com massa de fermentação natural 48h. Delivery rápido todos os dias a partir das 18h.',
-                image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80',
-                link: 'https://www.instagram.com/conectalocalfernandopolis/',
-                plan: 'Destaque Pro',
-                price: 59.90,
-                featured: true,
-                status: 'approved',
-                createdAt: '2026-11-20',
-                reviews: [
-                    { author: 'Mariana Souza', rating: 5, comment: 'Melhor pizza da cidade, entrega super rápida e massa leve!', date: '24/11/2026' },
-                    { author: 'Carlos Henrique', rating: 5, comment: 'Atendimento nota 10 no WhatsApp e ingredientes de primeira.', date: '26/11/2026' }
-                ]
-            },
-            {
-                id: 'comp-2',
-                name: 'Edy Cell BR Assistência Técnica',
+                id: 'comp-1796045373692',
+                name: 'EDY CELL BR ASSISTÊNCIA TÉCNICA',
                 category: 'Assistência Técnica',
                 whatsapp: '5517997472315',
-                address: 'Av. Paulo Saravalli, 890A - Centro, Fernandópolis - SP, 15600-025',
-                description: 'Troca de tela, bateria, reparo em placas de iPhone, Samsung, Xiaomi e notebooks. Orçamento gratuito na hora com garantia.',
+                address: 'AV PAULO SARAVALLI 890',
                 image: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80',
-                link: 'https://www.instagram.com/conectalocalfernandopolis/',
-                plan: 'Destaque Pro',
-                price: 59.90,
+                description: '🟢CONSERTO DE CELULARES\n🟢TABLETS\n🟢NOTEBOOKS\n🟢MICRO\n🟢ACESSÓRIOS',
+                plan: 'Cortesia Admin',
+                price: 0,
+                status: 'approved',
                 featured: true,
-                status: 'approved',
-                createdAt: '2026-11-21',
-                reviews: [
-                    { author: 'Roberto Almeida', rating: 5, comment: 'Trocaram a tela do meu celular em menos de 1 hora, serviço impecável!', date: '25/11/2026' }
-                ]
-            },
-            {
-                id: 'comp-3',
-                name: 'Clínica OdontoPrime & Estética',
-                category: 'Saúde & Estética',
-                whatsapp: '5517997472315',
-                address: 'Av. Líbero de Almeida Silvares, 2100 - Coester, Fernandópolis - SP',
-                description: 'Implantes, lentes de contato dental, clareamento a laser e harmonização facial. Atendimento humanizado e horários flexíveis.',
-                image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80',
-                link: '',
-                plan: 'Plano Mensal',
-                price: 29.90,
-                featured: false,
-                status: 'approved',
-                createdAt: '2026-11-22',
-                reviews: [
-                    { author: 'Fernanda Lima', rating: 5, comment: 'Profissionais super atenciosos e clínica muito moderna.', date: '27/11/2026' }
-                ]
+                link: 'https://www.instagram.com/edycellbr/',
+                createdAt: '2026-11-30',
+                reviews: []
             },
             {
                 id: 'comp-4',
@@ -1443,44 +1401,18 @@
                 featured: false,
                 status: 'approved',
                 createdAt: '2026-11-23',
-                reviews: [
-                    { author: 'José Renato', rating: 4, comment: 'Preço justo, transparência no orçamento e entrega no prazo.', date: '28/11/2026' }
-                ]
+                reviews: []
             }
         ];
 
         const DEFAULT_AFFILIATES = [
             {
-                id: 'aff-1',
+                id: 'aff-1796050197106',
                 platform: 'Shopee',
-                title: 'Kit Ferramentas Elétricas Parafusadeira 21V Completa',
-                price: 'R$ 149,90',
-                image: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=600&q=80',
-                url: 'https://shopee.com.br'
-            },
-            {
-                id: 'aff-2',
-                platform: 'Mercado Livre',
-                title: 'Smartwatch Esportivo GPS Prova D’água Amoled',
-                price: 'R$ 189,00',
-                image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80',
-                url: 'https://mercadolivre.com.br'
-            },
-            {
-                id: 'aff-3',
-                platform: 'Lomadee',
-                title: 'Fritadeira Elétrica Air Fryer 5L Inox Digital',
-                price: 'R$ 329,90',
-                image: 'https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=600&q=80',
-                url: 'https://www.lomadee.com'
-            },
-            {
-                id: 'aff-4',
-                platform: 'Shopee',
-                title: 'Fone de Ouvido Bluetooth Cancelamento de Ruído',
-                price: 'R$ 79,90',
-                image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80',
-                url: 'https://shopee.com.br'
+                price: '***',
+                title: 'Shopee',
+                image: 'https://cdn.lomadee.com.br/domain/6c850040-57a7-4c49-8baa-6e5f66d878de/logo/shopee-com-logo.png',
+                url: 'https://lmdee.link/VSZQwfgPeTGb'
             }
         ];
 
@@ -2472,8 +2404,11 @@
                             <a href="https://wa.me/${phone}?text=${waText}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl text-center shadow-2xs transition-colors flex items-center justify-center gap-1.5">
                                 <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
                             </a>
-                            <button type="button" onclick="openCompanyProfile('${escapeHtml(comp.id)}')" class="py-2.5 px-3.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-xl transition-colors">
-                                Avaliar / Ver
+                            <button type="button" onclick="openNfcQuickReviewModal('${escapeHtml(comp.id)}')" class="py-2.5 px-3 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold rounded-xl transition-colors flex items-center gap-1" title="Avaliar esta empresa agora">
+                                <i class="fa-solid fa-star text-amber-500"></i> Avaliar
+                            </button>
+                            <button type="button" onclick="openCompanyProfile('${escapeHtml(comp.id)}')" class="py-2.5 px-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-xl transition-colors">
+                                Ver
                             </button>
                             ${isAdminLoggedIn ? `
                                 <button type="button" onclick="openAdminCompanyModal('${escapeHtml(comp.id)}')" class="py-2.5 px-3 bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold rounded-xl transition-colors" title="Edição Rápida">
@@ -2888,7 +2823,12 @@
 
             await saveCompanies();
             closeNfcQuickReviewModal();
-            openCompanyProfile(comp.id, false, false);
+            if (currentViewingCompanyId && String(currentViewingCompanyId) === String(comp.id)) {
+                openCompanyProfile(comp.id, false, false);
+            } else {
+                renderLogoMarquee();
+                renderVitrine();
+            }
             showToast('Avaliação registrada no Guia ConectaLocal Fernandópolis! Muito obrigado!');
         }
 
