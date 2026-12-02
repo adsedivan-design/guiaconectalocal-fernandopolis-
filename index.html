@@ -49,6 +49,10 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <!-- Verificação & Script Global Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2254392300715189">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2254392300715189" crossorigin="anonymous"></script>
+
     <style>
         :root {
             --brand-primary: #4f46e5;
@@ -893,28 +897,41 @@
 
                     <!-- Google AdSense -->
                     <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-2xs space-y-5">
-                        <div>
-                            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-extrabold uppercase">Monetização por Exibição</span>
-                            <h3 class="text-lg font-extrabold text-slate-900 mt-1">Blocos de Anúncios Google AdSense</h3>
-                            <p class="text-xs text-slate-500">Cole os códigos HTML/Script gerados na sua conta do Google AdSense para ativar os banners automaticamente.</p>
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-extrabold uppercase">Monetização Google AdSense</span>
+                                <h3 class="text-lg font-extrabold text-slate-900 mt-1">Verificação & Blocos de Anúncios</h3>
+                                <p class="text-xs text-slate-500">Cole a tag de verificação do AdSense e gere seu arquivo <code>ads.txt</code> para aprovação.</p>
+                            </div>
+                            <button type="button" onclick="openAdSenseChecklistModal()" class="px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 rounded-xl text-[11px] font-extrabold shrink-0">
+                                <i class="fa-solid fa-list-check mr-1"></i> Guia de Aprovação
+                            </button>
                         </div>
 
-                        <form onsubmit="handleSaveAdSense(event)" class="space-y-4">
+                        <form onsubmit="handleSaveAdSense(event)" class="space-y-3.5">
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Banner Topo (Leaderboard abaixo do Hero)</label>
-                                <textarea id="adsense-code-top" rows="4" placeholder="Cole aqui o código <ins class='adsbygoogle' ...></ins> do Google AdSense..." class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono bg-slate-50 focus:bg-white outline-none"></textarea>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">1. Código de Verificação do Site (Tag &lt;head&gt; ou ID ca-pub-...) *</label>
+                                <textarea id="adsense-code-head" rows="2" placeholder="Cole aqui a tag <script async src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-...'></script> ou seu ID ca-pub-0000000000000000" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs font-mono bg-slate-50 focus:bg-white outline-none"></textarea>
                             </div>
 
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Banner Intermediário (Entre Empresas e Ofertas)</label>
-                                <textarea id="adsense-code-middle" rows="4" placeholder="Cole aqui o segundo bloco de anúncio do Google AdSense..." class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono bg-slate-50 focus:bg-white outline-none"></textarea>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">2. Banner Topo (Leaderboard abaixo do Hero)</label>
+                                <textarea id="adsense-code-top" rows="3" placeholder="Cole aqui o código <ins class='adsbygoogle' ...></ins> do bloco superior..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs font-mono bg-slate-50 focus:bg-white outline-none"></textarea>
                             </div>
 
-                            <div class="flex items-center gap-2.5">
-                                <button type="submit" class="flex-1 py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs transition-colors">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">3. Banner Intermediário (Entre Empresas e Ofertas)</label>
+                                <textarea id="adsense-code-middle" rows="3" placeholder="Cole aqui o segundo bloco de anúncio do Google AdSense..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs font-mono bg-slate-50 focus:bg-white outline-none"></textarea>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="submit" class="flex-1 py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs transition-colors">
                                     <i class="fa-solid fa-floppy-disk mr-1.5"></i> Salvar Códigos AdSense
                                 </button>
-                                <button type="button" onclick="clearAdSense()" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold rounded-xl text-xs transition-colors">
+                                <button type="button" onclick="downloadAdsTxtFile()" class="py-2.5 px-3.5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl text-xs transition-colors" title="Baixar arquivo ads.txt para enviar na raiz do GitHub">
+                                    <i class="fa-solid fa-file-arrow-down mr-1"></i> Baixar ads.txt
+                                </button>
+                                <button type="button" onclick="clearAdSense()" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold rounded-xl text-xs transition-colors">
                                     Limpar
                                 </button>
                             </div>
@@ -925,110 +942,39 @@
         </section>
     </main>
 
-    <!-- ==================== MODAL ADMIN: CADASTRAR / EDITAR EMPRESA ==================== -->
-    <div id="admin-company-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative fade-in max-h-[92vh] overflow-y-auto">
-            <button type="button" onclick="closeAdminCompanyModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+    <!-- ==================== MODAL PÁGINAS INSTITUCIONAIS (OBRIGATÓRIO ADSENSE) ==================== -->
+    <div id="legal-policy-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative fade-in max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeLegalPolicyModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <div class="mb-5">
-                <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase">Controle do Criador</span>
-                <h3 id="admin-modal-company-title" class="text-2xl font-extrabold text-slate-900 mt-1">Cadastrar Nova Empresa</h3>
-                <p class="text-xs text-slate-500">Preencha ou edite os dados completos da empresa. Alterações são salvas imediatamente.</p>
+            <div class="flex flex-wrap gap-2 mb-5 border-b border-slate-200 pb-4">
+                <button type="button" onclick="openLegalPolicyModal('privacidade')" id="tab-legal-privacidade" class="legal-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white">Política de Privacidade</button>
+                <button type="button" onclick="openLegalPolicyModal('termos')" id="tab-legal-termos" class="legal-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700">Termos de Uso</button>
+                <button type="button" onclick="openLegalPolicyModal('sobre')" id="tab-legal-sobre" class="legal-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700">Sobre Nós</button>
+                <button type="button" onclick="openLegalPolicyModal('contato')" id="tab-legal-contato" class="legal-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700">Contato</button>
             </div>
 
-            <form id="admin-company-form" onsubmit="handleAdminSaveCompany(event)" class="space-y-4">
-                <input type="hidden" id="admin-edit-comp-id" value="">
+            <div id="legal-policy-content" class="text-sm text-slate-600 space-y-3 leading-relaxed"></div>
+        </div>
+    </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nome da Empresa *</label>
-                        <input type="text" id="admin-comp-name" required placeholder="Ex: Pizzaria Bella Napoli" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Categoria *</label>
-                        <select id="admin-comp-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
-                            <option value="Alimentação">Alimentação & Delivery</option>
-                            <option value="Assistência Técnica">Assistência Técnica</option>
-                            <option value="Saúde & Estética">Saúde & Estética</option>
-                            <option value="Construção & Reformas">Construção & Reformas</option>
-                            <option value="Automotivo">Automotivo</option>
-                            <option value="Consultoria & Negócios">Consultoria & Negócios</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">WhatsApp (com DDD) *</label>
-                        <input type="tel" id="admin-comp-whatsapp" required placeholder="Ex: 5517997472315" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Endereço / Localização *</label>
-                        <input type="text" id="admin-comp-address" required placeholder="Ex: Av. Brasil, 1200 - Centro, Fernandópolis - SP" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Foto / Logotipo da Empresa</label>
-                    <div class="flex flex-col sm:flex-row items-center gap-3">
-                        <img id="admin-comp-img-preview" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80" alt="Preview" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 shrink-0">
-                        <div class="flex-1 w-full space-y-2">
-                            <label class="inline-flex items-center gap-2 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl cursor-pointer transition-colors">
-                                <i class="fa-solid fa-upload text-indigo-600"></i> <span id="admin-upload-label">Selecionar Arquivo de Imagem</span>
-                                <input type="file" id="admin-comp-file" accept="image/*" onchange="handleAdminImageUpload(event)" class="hidden">
-                            </label>
-                            <input type="url" id="admin-comp-image-url" oninput="handleAdminImageUrlChange()" placeholder="Ou cole o link (URL) da imagem..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-indigo-500 outline-none">
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Descrição dos Serviços *</label>
-                    <textarea id="admin-comp-desc" rows="3" required placeholder="Descreva os serviços, diferenciais e horários..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Plano</label>
-                        <select id="admin-comp-plan" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white outline-none">
-                            <option value="Cortesia Admin">Cortesia Admin (R$ 0,00)</option>
-                            <option value="Plano Mensal">Plano Mensal (R$ 29,90)</option>
-                            <option value="Destaque Pro">Destaque Pro (R$ 59,90)</option>
-                            <option value="Trimestral VIP">Trimestral VIP (R$ 149,90)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Status</label>
-                        <select id="admin-comp-status" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white outline-none">
-                            <option value="approved">Publicado na Vitrine</option>
-                            <option value="pending">Pendente de Aprovação</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Destaque no Topo</label>
-                        <select id="admin-comp-featured" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white outline-none">
-                            <option value="true">Sim (Selo Destaque)</option>
-                            <option value="false">Não (Padrão)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Link Externo (Instagram ou Site)</label>
-                    <input type="url" id="admin-comp-link" placeholder="https://www.instagram.com/conectalocalfernandopolis/" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                </div>
-
-                <div class="pt-3 flex items-center justify-end gap-3 border-t border-slate-100">
-                    <button type="button" onclick="closeAdminCompanyModal()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs sm:text-sm">
-                        Cancelar
-                    </button>
-                    <button type="submit" id="admin-save-comp-submit-btn" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm text-xs sm:text-sm">
-                        <i class="fa-solid fa-check mr-1.5"></i> Salvar Empresa
-                    </button>
-                </div>
-            </form>
+    <!-- ==================== MODAL PASSO A PASSO GOOGLE ADSENSE ==================== -->
+    <div id="adsense-checklist-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl relative fade-in max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="document.getElementById('adsense-checklist-modal').classList.add('hidden')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-extrabold uppercase">Checklist Oficial</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-1 mb-3">Como Inscrever o Guia no Google AdSense</h3>
+            <ol class="space-y-3 text-xs sm:text-sm text-slate-700 list-decimal pl-5">
+                <li><strong>Ative o HTTPS no GitHub Pages:</strong> Certifique-se de que o site abre com cadeado em <code>https://guiaconectalocal.com.br</code>.</li>
+                <li><strong>Cadastre mais empresas reais (mínimo 8 a 12):</strong> O Google analisa se o portal tem conteúdo útil e variedade de comércios locais antes de aprovar.</li>
+                <li><strong>Crie sua conta no Google AdSense:</strong> Acesse <code>adsense.google.com</code>, informe o endereço <code>https://guiaconectalocal.com.br</code> e copie o snippet de código fornecido.</li>
+                <li><strong>Cole aqui no Painel Admin:</strong> Cole a tag no campo <em>"1. Código de Verificação do Site"</em>, clique em <strong>Salvar Códigos AdSense</strong> e depois em <strong>Baixar HTML Atualizado</strong>.</li>
+                <li><strong>Envie o <code>index.html</code> e o <code>ads.txt</code> ao GitHub:</strong> Suba os dois arquivos na raiz do repositório e clique em <em>"Solicitar revisão"</em> no AdSense.</li>
+            </ol>
         </div>
     </div>
 
@@ -1289,16 +1235,19 @@
 
     <!-- ==================== RODAPÉ ==================== -->
     <footer class="bg-white border-t border-slate-200 py-8 px-4 mt-12">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-            <div class="flex items-center gap-2">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
                 <span class="font-bold text-slate-800">ConectaLocal</span>
-                <span>© 2026 • Guia Comercial Fernandópolis</span>
+                <span>© 2026 • Guia Comercial Fernandópolis - SP</span>
                 <span id="footer-ig-handle" class="font-semibold text-pink-600">@conectalocalfernandopolis</span>
             </div>
-            <div class="flex items-center gap-5">
-                <button type="button" onclick="navigateTo('vitrine')" class="hover:text-indigo-600">Vitrine</button>
-                <button type="button" onclick="navigateTo('planos')" class="hover:text-indigo-600">Anunciar Empresa</button>
-                <button type="button" onclick="navigateTo('cadastro')" class="hover:text-indigo-600">Cadastrar Página</button>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button type="button" onclick="navigateTo('vitrine')" class="hover:text-indigo-600 font-medium">Vitrine</button>
+                <button type="button" onclick="navigateTo('planos')" class="hover:text-indigo-600 font-medium">Anunciar Empresa</button>
+                <button type="button" onclick="openLegalPolicyModal('sobre')" class="hover:text-indigo-600 font-medium">Sobre Nós</button>
+                <button type="button" onclick="openLegalPolicyModal('privacidade')" class="hover:text-indigo-600 font-medium">Política de Privacidade</button>
+                <button type="button" onclick="openLegalPolicyModal('termos')" class="hover:text-indigo-600 font-medium">Termos de Uso</button>
+                <button type="button" onclick="openLegalPolicyModal('contato')" class="hover:text-indigo-600 font-medium">Contato</button>
             </div>
         </div>
     </footer>
@@ -1349,7 +1298,7 @@
         let hasUnsavedHtmlChanges = false;
         let companies = [];
         let affiliateOffers = [];
-        let adsenseConfig = { top: '', middle: '' };
+        let adsenseConfig = { head: '<meta name="google-adsense-account" content="ca-pub-2254392300715189">', top: '', middle: '' };
         let selectedCategory = 'Todas';
         let selectedAffiliateFilter = 'Todas';
         let currentViewingCompanyId = null;
@@ -2902,7 +2851,27 @@
         }
 
         // ==================== MONETIZAÇÃO: ADSENSE & AFILIADOS ====================
+        function applyAdSenseHeadTag() {
+            const rawHead = (adsenseConfig.head || '').trim();
+            if (!rawHead) return;
+
+            let pubId = '';
+            const matchPub = rawHead.match(/ca-pub-\d{10,20}/i);
+            if (matchPub) {
+                pubId = matchPub[0];
+            }
+
+            if (pubId && !document.querySelector(`script[src*="${pubId}"]`)) {
+                const s = document.createElement('script');
+                s.async = true;
+                s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${pubId}`;
+                s.crossOrigin = 'anonymous';
+                document.head.appendChild(s);
+            }
+        }
+
         function renderAdSenseSlots() {
+            applyAdSenseHeadTag();
             const topSlot = document.getElementById('adsense-slot-top');
             const midSlot = document.getElementById('adsense-slot-middle');
 
@@ -2927,6 +2896,92 @@
                     `;
                 }
             }
+        }
+
+        function openAdSenseChecklistModal() {
+            document.getElementById('adsense-checklist-modal').classList.remove('hidden');
+        }
+
+        function downloadAdsTxtFile() {
+            const rawHead = (adsenseConfig.head || '').trim();
+            const matchPub = rawHead.match(/pub-\d{10,20}/i);
+            const publisherId = matchPub ? matchPub[0].toLowerCase() : 'pub-0000000000000000';
+            const content = `google.com, ${publisherId}, DIRECT, f08c47fec0942fa0\n`;
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ads.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            if (!matchPub) {
+                showToast('Arquivo ads.txt gerado! Lembre-se de colar seu ID ca-pub-... antes para preencher automaticamente.', 'error');
+            } else {
+                showToast(`Arquivo ads.txt baixado com seu ID ${publisherId}! Envie para a raiz do GitHub.`);
+            }
+        }
+
+        function openLegalPolicyModal(tab = 'privacidade') {
+            const modal = document.getElementById('legal-policy-modal');
+            const contentEl = document.getElementById('legal-policy-content');
+            if (!modal || !contentEl) return;
+
+            document.querySelectorAll('.legal-tab-btn').forEach(btn => {
+                btn.className = 'legal-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700';
+            });
+            const activeTab = document.getElementById(`tab-legal-${tab}`);
+            if (activeTab) {
+                activeTab.className = 'legal-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white';
+            }
+
+            if (tab === 'privacidade') {
+                contentEl.innerHTML = `
+                    <h3 class="text-xl font-extrabold text-slate-900">Política de Privacidade — ConectaLocal</h3>
+                    <p>A sua privacidade é prioridade no <strong>ConectaLocal (guiaconectalocal.com.br)</strong>. Esta Política descreve como coletamos, utilizamos e protegemos as informações dos visitantes e empresas anunciantes em Fernandópolis e região.</p>
+                    <h4 class="font-bold text-slate-900 pt-2">1. Cookies e Google AdSense</h4>
+                    <p>Utilizamos fornecedores terceiros, incluindo o <strong>Google</strong>, que empregam cookies (como o cookie DART) para exibir anúncios relevantes com base nas visitas anteriores dos usuários ao nosso portal e a outros sites na Internet. Você pode desativar a publicidade personalizada acessando as <em>Configurações de Anúncios do Google</em>.</p>
+                    <h4 class="font-bold text-slate-900 pt-2">2. Dados de Avaliações e Cadastros</h4>
+                    <p>Ao publicar uma avaliação ou cadastrar uma empresa, apenas os dados comerciais públicos (nome, endereço, telefone comercial e comentários enviados voluntariamente) são exibidos na vitrine do guia.</p>
+                    <h4 class="font-bold text-slate-900 pt-2">3. Conformidade LGPD</h4>
+                    <p>Respeitamos integralmente a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Qualquer titular ou empresa pode solicitar a atualização ou remoção de seus dados a qualquer momento pelo nosso canal de atendimento.</p>
+                `;
+            } else if (tab === 'termos') {
+                contentEl.innerHTML = `
+                    <h3 class="text-xl font-extrabold text-slate-900">Termos de Uso — ConectaLocal</h3>
+                    <p>Ao acessar e utilizar o portal <strong>guiaconectalocal.com.br</strong>, você concorda com os seguintes termos:</p>
+                    <h4 class="font-bold text-slate-900 pt-2">1. Finalidade do Guia</h4>
+                    <p>O ConectaLocal atua como diretório comercial digital para facilitar o encontro entre consumidores de Fernandópolis/SP e empresas ou prestadores de serviços locais, sem cobrar comissões sobre negociações realizadas via WhatsApp.</p>
+                    <h4 class="font-bold text-slate-900 pt-2">2. Responsabilidade pelas Informações</h4>
+                    <p>As informações, ofertas, preços e horários publicados nos perfis são de responsabilidade exclusiva dos respectivos estabelecimentos anunciantes. Avaliações ofensivas ou fraudulentas poderão ser moderadas pela administração.</p>
+                `;
+            } else if (tab === 'sobre') {
+                contentEl.innerHTML = `
+                    <h3 class="text-xl font-extrabold text-slate-900">Sobre o ConectaLocal Fernandópolis</h3>
+                    <p>O <strong>ConectaLocal</strong> nasceu com a missão de fortalecer o comércio local de <strong>Fernandópolis - SP e região</strong>, oferecendo uma vitrine moderna, rápida e acessível para lojistas, restaurantes, assistências técnicas e profissionais autônomos.</p>
+                    <p>Por meio de páginas exclusivas com mapa interativo, avaliações verificadas de clientes, Cartão NFC/QR Code e contato direto via WhatsApp, aproximamos quem procura qualidade de quem oferece os melhores serviços na cidade.</p>
+                `;
+            } else if (tab === 'contato') {
+                contentEl.innerHTML = `
+                    <h3 class="text-xl font-extrabold text-slate-900">Fale Conosco — Atendimento Oficial</h3>
+                    <p>Precisa de suporte para anunciar sua empresa, atualizar dados cadastrais ou esclarecer dúvidas sobre privacidade e parcerias?</p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2 text-xs">
+                        <p><strong>Portal:</strong> https://guiaconectalocal.com.br</p>
+                        <p><strong>Cidade Base:</strong> Fernandópolis — Estado de São Paulo, Brasil</p>
+                        <p><strong>Instagram Oficial:</strong> ${escapeHtml(instagramHandle)}</p>
+                        <p><strong>WhatsApp Comercial:</strong> (17) 99747-2315</p>
+                    </div>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeLegalPolicyModal() {
+            document.getElementById('legal-policy-modal').classList.add('hidden');
         }
 
         function setAffiliateFilter(platform) {
@@ -3366,6 +3421,8 @@
             updateAdminStorageBanner();
 
             document.getElementById('admin-pix-key-input').value = pixReceiverKey;
+            const headField = document.getElementById('adsense-code-head');
+            if (headField) headField.value = adsenseConfig.head || '';
             document.getElementById('adsense-code-top').value = adsenseConfig.top || '';
             document.getElementById('adsense-code-middle').value = adsenseConfig.middle || '';
 
@@ -3701,17 +3758,22 @@
         async function handleSaveAdSense(event) {
             event.preventDefault();
             adsenseConfig = {
+                head: (document.getElementById('adsense-code-head')?.value || '').trim(),
                 top: document.getElementById('adsense-code-top').value,
                 middle: document.getElementById('adsense-code-middle').value
             };
             await dbSetItem(STORAGE_KEY_ADSENSE, adsenseConfig);
+            hasUnsavedHtmlChanges = true;
+            updateAdminStorageBanner();
             renderAdSenseSlots();
-            showToast('Códigos do Google AdSense salvos!');
+            showToast('Códigos do Google AdSense salvos! Lembre-se de baixar o HTML atualizado para publicar.');
         }
 
         async function clearAdSense() {
-            adsenseConfig = { top: '', middle: '' };
+            adsenseConfig = { head: '', top: '', middle: '' };
             await dbSetItem(STORAGE_KEY_ADSENSE, adsenseConfig);
+            const headField = document.getElementById('adsense-code-head');
+            if (headField) headField.value = '';
             document.getElementById('adsense-code-top').value = '';
             document.getElementById('adsense-code-middle').value = '';
             renderAdSenseSlots();
