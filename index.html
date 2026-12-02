@@ -113,8 +113,8 @@
     <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-2xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
-                <!-- Logo (Duplo clique abre o acesso Admin) -->
-                <button type="button" onclick="navigateTo('vitrine')" ondblclick="navigateTo('admin')" class="flex items-center gap-2.5 text-left focus:outline-none group" title="Duplo clique para abrir o Painel Admin">
+                <!-- Logo (Duplo clique ou 5 toques rápidos abre o acesso Admin) -->
+                <button type="button" onclick="handleLogoTap()" ondblclick="navigateTo('admin')" class="flex items-center gap-2.5 text-left focus:outline-none group touch-manipulation select-none" title="Duplo clique ou 5 toques rápidos para abrir o Painel Admin">
                     <div class="brand-gradient-pill w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
                         <i class="fa-solid fa-store text-lg"></i>
                     </div>
@@ -807,7 +807,7 @@
                             </div>
                             <div>
                                 <h3 class="text-base font-extrabold text-slate-900">Instagram Oficial do Guia</h3>
-                                <p class="text-xs text-slate-500">Atualiza o vídeo e as legendas automaticamente.</p>
+                                <p class="text-xs text-slate-500">Atualiza o rodapé, vídeo e legendas automaticamente.</p>
                             </div>
                         </div>
                         <form onsubmit="handleUpdateInstagramHandle(event)" class="space-y-3">
@@ -1093,7 +1093,7 @@
 
             <div id="payment-pix-box" class="space-y-4">
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center text-center">
-                    <div id="pix-qrcode-canvas" class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs mb-2.5"></div>
+                    <div id="pix-qrcode-canvas" class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs mb-2.5 min-h-[146px] min-w-[146px] flex items-center justify-center"></div>
                     <p class="text-xs font-bold text-slate-800">Pague <span id="pix-amount-label" class="text-emerald-600">R$ 59,90</span> via PIX</p>
                     <p class="text-[11px] text-slate-500 mt-0.5">Chave PIX: <strong id="checkout-pix-key-display" class="font-mono text-slate-700">17997472315</strong></p>
                 </div>
@@ -1131,7 +1131,7 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL CARTÃO NFC & QR CODE OFICIAL (EMPRESA CADASTRADA & ADMIN) ==================== -->
+    <!-- ==================== MODAL CARTÃO NFC & QR CODE OFICIAL (SOMENTE ADMIN) ==================== -->
     <div id="nfc-qrcode-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative fade-in max-h-[94vh] overflow-y-auto">
             <button type="button" onclick="closeNfcQrModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
@@ -1139,7 +1139,7 @@
             </button>
 
             <div class="mb-4">
-                <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase">Exclusivo Empresa Cadastrada & Admin</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase">Exclusivo Administrador</span>
                 <h3 class="text-xl font-extrabold text-slate-900 mt-1">Cartão NFC & QR Code de Avaliação</h3>
                 <p class="text-xs text-slate-500">Ao aproximar o celular (NFC) ou escanear o QR Code, o cliente avalia a empresa direto no <strong>Guia ConectaLocal Fernandópolis</strong>.</p>
             </div>
@@ -1198,7 +1198,7 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL GERADOR DE VÍDEO PROMOCIONAL (EMPRESA CADASTRADA & ADMIN) ==================== -->
+    <!-- ==================== MODAL GERADOR DE VÍDEO PROMOCIONAL (SOMENTE ADMIN) ==================== -->
     <div id="promo-video-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative fade-in max-h-[94vh] overflow-y-auto">
             <button type="button" onclick="closePromoVideoModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
@@ -1206,7 +1206,7 @@
             </button>
 
             <div class="mb-4">
-                <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-700 text-[11px] font-extrabold uppercase">Exclusivo Empresa Cadastrada & Admin • 9:16</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-700 text-[11px] font-extrabold uppercase">Exclusivo Administrador • 9:16</span>
                 <h3 class="text-xl font-extrabold text-slate-900 mt-1">Vídeo para Reels, TikTok & Status</h3>
                 <p id="video-modal-subtitle" class="text-xs text-slate-500">Gere um vídeo completo de 20 segundos pronto para postar nas redes sociais.</p>
             </div>
@@ -1352,7 +1352,10 @@
             <div class="flex flex-wrap items-center gap-2">
                 <span class="font-bold text-slate-800">ConectaLocal</span>
                 <span>© 2026 • guiaconectalocal.com.br</span>
-                <span id="footer-ig-handle" class="font-semibold text-pink-600">@conectalocalfernandopolis</span>
+                <a id="footer-ig-link" href="https://www.instagram.com/conectalocalfernandopolis/" target="_blank" rel="noopener noreferrer" class="font-semibold text-pink-600 hover:underline inline-flex items-center gap-1">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span id="footer-ig-handle">@conectalocalfernandopolis</span>
+                </a>
             </div>
             <div class="flex items-center gap-5">
                 <button type="button" onclick="navigateTo('vitrine')" class="hover:text-indigo-600">Vitrine</button>
@@ -1373,7 +1376,6 @@
         const DB_STORE = 'kv_store';
         const STORAGE_KEY_COMPANIES = 'conectalocal_companies_v2';
         const STORAGE_KEY_PAYMENT = 'conectalocal_payment_session_v2';
-        const STORAGE_KEY_OWNED_COMPANIES = 'conectalocal_owned_companies_v1';
         const STORAGE_KEY_AFFILIATES = 'conectalocal_affiliates_v2';
         const STORAGE_KEY_ADSENSE = 'conectalocal_adsense_v2';
         const STORAGE_KEY_ADMIN_PASS = 'conectalocal_admin_password_v2';
@@ -1477,7 +1479,6 @@
         let hasUnsavedHtmlChanges = false;
         let companies = [];
         let affiliateOffers = [];
-        let ownedCompanyIds = [];
         let adsenseConfig = {
             top: `<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2254392300715189" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>`,
             middle: `<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2254392300715189" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>`
@@ -1488,29 +1489,36 @@
         let paymentSession = { unlocked: false, plan: '', price: 0, featured: false, token: '' };
         let pendingCheckout = { plan: 'Destaque Pro', price: 59.90, featured: true };
 
-        // ==================== CONTROLE DE PERMISSÃO (ADMIN / EMPRESA CADASTRADA / VISITANTE) ====================
-        function isRegisteredCompanyOwner(companyId) {
-            if (!companyId) return false;
-            return Array.isArray(ownedCompanyIds) && ownedCompanyIds.map(String).includes(String(companyId));
-        }
+        // ==================== CORREÇÃO 1: CONTADOR DE 5 TOQUES NO LOGO (MOBILE) & CONTROLE ADMIN ====================
+        let logoTapCount = 0;
+        let logoTapTimer = null;
 
-        function canCompanyGenerateVideo(companyId) {
-            if (isAdminLoggedIn) return true;
-            return isRegisteredCompanyOwner(companyId);
-        }
+        function handleLogoTap() {
+            logoTapCount++;
+            clearTimeout(logoTapTimer);
 
-        function canAccessNfcQrCode(companyId) {
-            if (isAdminLoggedIn) return true;
-            return isRegisteredCompanyOwner(companyId);
-        }
-
-        async function registerOwnedCompany(companyId) {
-            if (!companyId) return;
-            if (!Array.isArray(ownedCompanyIds)) ownedCompanyIds = [];
-            if (!ownedCompanyIds.map(String).includes(String(companyId))) {
-                ownedCompanyIds.push(String(companyId));
-                await dbSetItem(STORAGE_KEY_OWNED_COMPANIES, ownedCompanyIds);
+            if (logoTapCount >= 5) {
+                logoTapCount = 0;
+                navigateTo('admin');
+                return;
             }
+
+            if (logoTapCount === 1) {
+                navigateTo('vitrine');
+            }
+
+            logoTapTimer = setTimeout(() => {
+                logoTapCount = 0;
+            }, 1400);
+        }
+
+        // Apenas o Administrador autenticado pode gerar vídeos ou Cartão NFC / QR Code
+        function canCompanyGenerateVideo() {
+            return Boolean(isAdminLoggedIn);
+        }
+
+        function canAccessNfcQrCode() {
+            return Boolean(isAdminLoggedIn);
         }
 
         // ==================== UTILITÁRIOS GERAIS & ARMAZENAMENTO ====================
@@ -1587,6 +1595,41 @@
                 document.execCommand('copy');
                 document.body.removeChild(ta);
             } catch (e) {}
+        }
+
+        // ==================== CORREÇÃO 2: VALIDAÇÃO SEGURA DE QRCode ====================
+        function renderSafeQRCode(container, text, options = {}) {
+            if (!container) return false;
+            container.innerHTML = '';
+
+            if (typeof window.QRCode !== 'function') {
+                container.innerHTML = `
+                    <div class="p-3 text-center text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl max-w-[160px]">
+                        <i class="fa-solid fa-qrcode text-amber-500 text-base mb-1 block"></i>
+                        QR Code carregando... use o código Copia e Cola abaixo.
+                    </div>
+                `;
+                return false;
+            }
+
+            try {
+                new window.QRCode(container, {
+                    text: String(text || ''),
+                    width: options.width || 140,
+                    height: options.height || 140,
+                    colorDark: options.colorDark || '#0f172a',
+                    colorLight: options.colorLight || '#ffffff',
+                    correctLevel: window.QRCode.CorrectLevel ? window.QRCode.CorrectLevel.M : 0
+                });
+                return true;
+            } catch (err) {
+                container.innerHTML = `
+                    <div class="p-3 text-center text-[11px] font-semibold text-slate-600 bg-slate-100 rounded-xl">
+                        Use o botão Copiar ao lado.
+                    </div>
+                `;
+                return false;
+            }
         }
 
         function openIndexedDB() {
@@ -1733,7 +1776,7 @@
 
                 cloudAppId = (typeof __app_id !== 'undefined' && __app_id) ? String(__app_id) : 'conectalocal-fernandopolis';
 
-                const [{ initializeApp }, { getAuth, signInAnonymously, signInWithCustomToken }, { getFirestore, doc, setDoc, onSnapshot }] = await Promise.all([
+                const [{ initializeApp }, { getAuth, signInAnonymously, signInWithCustomToken }, { getFirestore, doc, onSnapshot }] = await Promise.all([
                     import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
                     import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
                     import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
@@ -1812,12 +1855,8 @@
                     } finally {
                         isApplyingCloudSnapshot = false;
                     }
-                }, (err) => {
-                    console.warn('Erro ao ouvir sincronização em tempo real:', err);
-                });
-            } catch (err) {
-                console.warn('Sincronização em nuvem indisponível neste ambiente:', err);
-            }
+                }, () => {});
+            } catch (err) {}
         }
 
         async function pushStateToCloud() {
@@ -1834,9 +1873,7 @@
                     updatedAt: Date.now(),
                     __lastWriterTab: window.__conectaTabId || 'tab'
                 }, { merge: true });
-            } catch (err) {
-                console.warn('Falha ao enviar atualização para a nuvem:', err);
-            }
+            } catch (err) {}
         }
 
         async function applyThemePreset(presetKey) {
@@ -1846,6 +1883,7 @@
             await dbSetItem(STORAGE_KEY_PALETTE, activePalette);
             hasUnsavedHtmlChanges = true;
             updateAdminStorageBanner();
+            pushStateToCloud();
             showToast('Tema de cores aplicado e salvo!');
         }
 
@@ -1854,6 +1892,7 @@
             await dbSetItem(STORAGE_KEY_PALETTE, activePalette);
             hasUnsavedHtmlChanges = true;
             updateAdminStorageBanner();
+            pushStateToCloud();
             showToast('Paleta personalizada salva com sucesso!');
         }
 
@@ -1862,6 +1901,7 @@
             await dbSetItem(STORAGE_KEY_PALETTE, activePalette);
             hasUnsavedHtmlChanges = true;
             updateAdminStorageBanner();
+            pushStateToCloud();
             showToast('Paleta restaurada para o padrão!');
         }
 
@@ -1998,12 +2038,20 @@
             return cleaned ? '@' + cleaned : DEFAULT_IG_HANDLE;
         }
 
+        function getInstagramProfileUrl(handle) {
+            const cleanUser = normalizeInstagramHandle(handle).replace(/^@/, '');
+            return `https://www.instagram.com/${encodeURIComponent(cleanUser)}/`;
+        }
+
         function applyInstagramHandleUI() {
             const ig = normalizeInstagramHandle(instagramHandle);
             instagramHandle = ig;
 
             const footerEl = document.getElementById('footer-ig-handle');
             if (footerEl) footerEl.textContent = ig;
+
+            const footerLinkEl = document.getElementById('footer-ig-link');
+            if (footerLinkEl) footerLinkEl.href = getInstagramProfileUrl(ig);
 
             const adminInput = document.getElementById('admin-instagram-input');
             if (adminInput && document.activeElement !== adminInput) {
@@ -2014,8 +2062,7 @@
         function syncInstagramHandleFromInput(value) {
             const raw = String(value || '').trim();
             instagramHandle = raw ? ('@' + raw.replace(/^@+/, '').replace(/\s+/g, '')) : DEFAULT_IG_HANDLE;
-            const footerEl = document.getElementById('footer-ig-handle');
-            if (footerEl) footerEl.textContent = instagramHandle;
+            applyInstagramHandleUI();
         }
 
         async function handleUpdateInstagramHandle(event) {
@@ -2026,6 +2073,7 @@
             hasUnsavedHtmlChanges = true;
             updateAdminStorageBanner();
             applyInstagramHandleUI();
+            pushStateToCloud();
             showToast(`Instagram atualizado para ${instagramHandle}!`);
         }
 
@@ -2132,13 +2180,6 @@
             }
 
             try {
-                const storedOwned = await dbGetItem(STORAGE_KEY_OWNED_COMPANIES);
-                ownedCompanyIds = Array.isArray(storedOwned) ? storedOwned : [];
-            } catch (e) {
-                ownedCompanyIds = [];
-            }
-
-            try {
                 const storedAffiliates = await dbGetItem(STORAGE_KEY_AFFILIATES);
                 if (Array.isArray(storedAffiliates)) {
                     affiliateOffers = storedAffiliates;
@@ -2219,10 +2260,6 @@
             return true;
         }
 
-        async function saveCompaniesData() {
-            return saveCompanies();
-        }
-
         async function saveAffiliates() {
             await dbSetItem(STORAGE_KEY_AFFILIATES, affiliateOffers);
             hasUnsavedHtmlChanges = true;
@@ -2294,9 +2331,40 @@
             }
         }
 
+        // ==================== CORREÇÃO 5: EXPORTAÇÃO LIMPA DO HTML ====================
         function exportUpdatedHtmlFile() {
             try {
                 const docClone = document.documentElement.cloneNode(true);
+
+                // Remove estilos e scripts temporários injetados pelo Tailwind CDN ou extensões
+                docClone.querySelectorAll('style').forEach(st => {
+                    if (!st.textContent.includes('--brand-primary')) {
+                        st.remove();
+                    }
+                });
+                docClone.querySelectorAll('script').forEach(sc => {
+                    const src = sc.getAttribute('src') || '';
+                    if (src.includes('google') || src.includes('adsense') || src.includes('firebase')) {
+                        if (!src.includes('tailwindcss') && !src.includes('qrcode')) {
+                            sc.remove();
+                        }
+                    }
+                });
+
+                // Reseta o estado da UI clonada para abrir sempre limpo na vitrine
+                const adminDash = docClone.querySelector('#admin-dashboard');
+                const adminLogin = docClone.querySelector('#admin-login-box');
+                const viewAdmin = docClone.querySelector('#view-admin');
+                const viewVitrine = docClone.querySelector('#view-vitrine');
+                if (adminDash) adminDash.classList.add('hidden');
+                if (adminLogin) adminLogin.classList.remove('hidden');
+                if (viewAdmin) viewAdmin.classList.add('hidden');
+                if (viewVitrine) viewVitrine.classList.remove('hidden');
+
+                docClone.querySelectorAll('#checkout-modal, #nfc-qrcode-modal, #promo-video-modal, #guide-video-modal, #admin-company-modal, #quick-code-export-modal, #toast-box').forEach(modal => {
+                    modal.classList.add('hidden');
+                });
+
                 const scripts = docClone.querySelectorAll('script');
                 scripts.forEach(sc => {
                     if (sc.textContent && sc.textContent.includes('const DEFAULT_COMPANIES =')) {
@@ -2305,6 +2373,8 @@
                         const serializedIg = JSON.stringify(normalizeInstagramHandle(instagramHandle)).replace(/<\/script>/gi, '<\\/script>');
                         const serializedPix = JSON.stringify(String(pixReceiverKey || '17997472315')).replace(/<\/script>/gi, '<\\/script>');
                         const serializedPalette = JSON.stringify(activePalette, null, 4).replace(/<\/script>/gi, '<\\/script>');
+
+                        // Usa funções de retorno () => ... para evitar interpretação de $& ou $'
                         sc.textContent = sc.textContent
                             .replace(/const DEFAULT_COMPANIES = \[[\s\S]*?\];/, () => `const DEFAULT_COMPANIES = ${serializedCompanies};`)
                             .replace(/const DEFAULT_AFFILIATES = \[[\s\S]*?\];/, () => `const DEFAULT_AFFILIATES = ${serializedAffiliates};`)
@@ -2327,7 +2397,7 @@
 
                 hasUnsavedHtmlChanges = false;
                 updateAdminStorageBanner();
-                showToast('Arquivo index.html pronto para subir no GitHub!');
+                showToast('Arquivo index.html limpo e pronto para subir no GitHub!');
             } catch (err) {
                 showToast('Erro ao gerar o arquivo HTML: ' + (err?.message || 'tente novamente.'), 'error');
             }
@@ -2389,7 +2459,7 @@
             document.title = `${comp.name} (${comp.category}) — ConectaLocal Guia Comercial`;
         }
 
-        // ==================== NAVEGAÇÃO ====================
+        // ==================== NAVEGAÇÃO & CORREÇÃO 6: ROTEAMENTO DE HASH ====================
         function navigateTo(viewName, companyId = null) {
             const views = ['vitrine', 'empresa', 'planos', 'cadastro', 'admin'];
             views.forEach(v => {
@@ -2452,15 +2522,23 @@
         }
 
         function handleUrlHashRouting() {
-            const hash = window.location.hash || '';
-            if (hash === '#admin') {
+            const rawHash = window.location.hash || '';
+            const cleanHash = rawHash.split('?')[0].split('&')[0].replace(/\/+$/, '');
+
+            if (cleanHash === '#admin') {
                 navigateTo('admin');
                 return true;
             }
-            if (hash.startsWith('#empresa/')) {
-                const rawPath = hash.replace('#empresa/', '');
-                const [encodedId, subAction] = rawPath.split('/');
-                const compId = decodeURIComponent(encodedId || '');
+            if (cleanHash.startsWith('#empresa/')) {
+                const rawPath = cleanHash.replace('#empresa/', '');
+                const parts = rawPath.split('/').filter(Boolean);
+                const encodedId = parts[0] || '';
+                const subAction = parts[1] || '';
+                let compId = encodedId;
+                try {
+                    compId = decodeURIComponent(encodedId);
+                } catch (e) {}
+
                 const exists = companies.find(c => String(c.id) === String(compId));
                 if (exists) {
                     openCompanyProfile(compId, false, subAction === 'avaliar');
@@ -2662,8 +2740,8 @@
 
             updateCompanyPageSEO(company);
 
-            const allowVideo = canCompanyGenerateVideo(company.id);
-            const allowNfcQr = canAccessNfcQrCode(company.id);
+            const allowVideo = canCompanyGenerateVideo();
+            const allowNfcQr = canAccessNfcQrCode();
 
             const headerActionsEl = document.getElementById('company-header-actions');
             if (headerActionsEl) {
@@ -2766,7 +2844,7 @@
                             ` : ''}
                         </div>
 
-                        <!-- SEÇÃO DE AVALIAÇÕES DOS CLIENTES (ESTILO GOOGLE) -->
+                        <!-- SEÇÃO DE AVALIAÇÕES DOS CLIENTES -->
                         <div id="company-reviews-section" class="pt-6 border-t border-slate-200 space-y-5">
                             <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4">
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -2786,7 +2864,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Barras de Distribuição Estilo Google (5 a 1 estrela) -->
                                 <div class="space-y-1.5 pt-2 border-t border-slate-100">
                                     ${starCounts.map(row => `
                                         <div class="flex items-center gap-2.5 text-[11px]">
@@ -2825,7 +2902,6 @@
                                 </div>
                             </form>
 
-                            <!-- Lista de Comentários -->
                             <div class="space-y-3">
                                 ${reviewsListHtml}
                             </div>
@@ -2858,16 +2934,16 @@
                     <!-- Coluna Lateral -->
                     <div class="lg:col-span-5 space-y-4">
                         ${allowNfcQr ? `
-                            <!-- CARTÃO NFC & QR CODE (SOMENTE EMPRESA CADASTRADA & ADMIN) -->
+                            <!-- CARTÃO NFC & QR CODE (SOMENTE ADMIN LOGADO) -->
                             <div class="bg-slate-900 text-white rounded-2xl p-5 border border-slate-800 shadow-sm space-y-3">
                                 <div class="flex items-center justify-between">
                                     <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
                                         <i class="fa-solid fa-wifi rotate-90"></i> Cartão NFC & QR Code
                                     </span>
-                                    <span class="text-[10px] font-bold text-slate-400">Exclusivo</span>
+                                    <span class="text-[10px] font-bold text-slate-400">Admin</span>
                                 </div>
                                 <h4 class="text-sm font-extrabold">Cartão Oficial de Avaliações</h4>
-                                <p class="text-xs text-slate-300 leading-relaxed">Acesse o cartão com <strong>NFC e QR Code</strong> vinculado ao <strong>Guia ConectaLocal Fernandópolis</strong> para seus clientes avaliarem na hora.</p>
+                                <p class="text-xs text-slate-300 leading-relaxed">Acesse o cartão com <strong>NFC e QR Code</strong> vinculado ao <strong>Guia ConectaLocal Fernandópolis</strong>.</p>
                                 <button type="button" onclick="openNfcQrModal('${escapeHtml(company.id)}')" class="w-full py-2.5 px-3 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5">
                                     <i class="fa-solid fa-qrcode"></i> Gerar / Ver Cartão NFC & QR Code
                                 </button>
@@ -2891,7 +2967,7 @@
                         </div>
 
                         ${allowVideo ? `
-                            <!-- GERADOR DE VÍDEO (SOMENTE EMPRESA CADASTRADA & ADMIN) -->
+                            <!-- GERADOR DE VÍDEO (SOMENTE ADMIN LOGADO) -->
                             <div class="bg-gradient-to-br from-violet-600 to-fuchsia-600 rounded-2xl p-5 text-white shadow-sm space-y-2.5">
                                 <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase bg-white/20 px-2.5 py-0.5 rounded-full">
                                     <i class="fa-solid fa-film"></i> Divulgação em Vídeo
@@ -2917,10 +2993,6 @@
             } else {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
-        }
-
-        function openCompanyPage(companyId) {
-            openCompanyProfile(companyId, true);
         }
 
         function getCompanyShareUrl(companyId, forReview = false) {
@@ -2974,12 +3046,12 @@
             }
         }
 
-        // ==================== CARTÃO NFC & QR CODE DE AVALIAÇÃO ====================
+        // ==================== CARTÃO NFC & QR CODE DE AVALIAÇÃO (SOMENTE ADMIN) ====================
         let activeNfcCompanyId = null;
 
         function openNfcQrModal(companyId) {
-            if (!canAccessNfcQrCode(companyId)) {
-                showToast('Acesso restrito: apenas a empresa cadastrada ou o administrador pode gerar Cartão NFC e QR Code.', 'error');
+            if (!canAccessNfcQrCode()) {
+                showToast('Acesso restrito ao administrador do guia.', 'error');
                 return;
             }
             const comp = companies.find(c => String(c.id) === String(companyId));
@@ -2995,19 +3067,12 @@
             document.getElementById('nfc-tag-url-input').value = reviewUrl;
 
             const qrBox = document.getElementById('nfc-card-qrcode-box');
-            if (qrBox) {
-                qrBox.innerHTML = '';
-                if (typeof QRCode !== 'undefined') {
-                    new QRCode(qrBox, {
-                        text: reviewUrl,
-                        width: 152,
-                        height: 152,
-                        colorDark: '#0f172a',
-                        colorLight: '#ffffff',
-                        correctLevel: QRCode.CorrectLevel.H
-                    });
-                }
-            }
+            renderSafeQRCode(qrBox, reviewUrl, {
+                width: 152,
+                height: 152,
+                colorDark: '#0f172a',
+                colorLight: '#ffffff'
+            });
 
             document.getElementById('nfc-qrcode-modal').classList.remove('hidden');
         }
@@ -3034,7 +3099,7 @@
             const comp = companies.find(c => String(c.id) === String(activeNfcCompanyId));
             const qrSource = document.querySelector('#nfc-card-qrcode-box canvas') || document.querySelector('#nfc-card-qrcode-box img');
             if (!comp || !qrSource) {
-                showToast('Não foi possível gerar a imagem do cartão.', 'error');
+                showToast('Não foi possível gerar a imagem do cartão. Aguarde o QR Code carregar.', 'error');
                 return;
             }
 
@@ -3205,21 +3270,12 @@
             document.getElementById('pix-copy-code').value = pixCode;
 
             const qrContainer = document.getElementById('pix-qrcode-canvas');
-            if (qrContainer) {
-                qrContainer.innerHTML = '';
-                if (typeof QRCode !== 'undefined' && pixCode) {
-                    try {
-                        new QRCode(qrContainer, {
-                            text: pixCode,
-                            width: 126,
-                            height: 126,
-                            colorDark: '#0f172a',
-                            colorLight: '#ffffff',
-                            correctLevel: QRCode.CorrectLevel.M
-                        });
-                    } catch (e) {}
-                }
-            }
+            renderSafeQRCode(qrContainer, pixCode, {
+                width: 126,
+                height: 126,
+                colorDark: '#0f172a',
+                colorLight: '#ffffff'
+            });
 
             const receiptMsg = encodeURIComponent(`Olá! Acabei de fazer o PIX de ${formatBRL(price)} referente ao plano *${planName}* no guiaconectalocal.com.br. Segue o comprovante:`);
             document.getElementById('pix-receipt-whatsapp').href = `https://wa.me/${sanitizePhone(pixReceiverKey)}?text=${receiptMsg}`;
@@ -3371,16 +3427,14 @@
                 };
 
                 companies.unshift(newComp);
-                await registerOwnedCompany(newComp.id);
                 await saveCompanies();
 
                 paymentSession = { unlocked: false, plan: '', price: 0, featured: false, token: '' };
                 await savePaymentSession();
                 updateUnlockedBadge();
                 document.getElementById('company-form').reset();
-                showToast('Empresa cadastrada! Seu Cartão NFC & QR Code e Gerador de Vídeos estão liberados para sua empresa.');
+                showToast('Empresa cadastrada e publicada na vitrine com sucesso!');
                 openCompanyProfile(newComp.id, true, false);
-                setTimeout(() => openNfcQrModal(newComp.id), 350);
             } catch (err) {
                 showToast('Erro ao salvar empresa: ' + (err?.message || 'verifique os campos.'), 'error');
             }
@@ -3492,6 +3546,7 @@
             await dbSetItem(STORAGE_KEY_PIX_KEY, pixReceiverKey);
             hasUnsavedHtmlChanges = true;
             updateAdminStorageBanner();
+            pushStateToCloud();
             showToast('Chave PIX recebedora atualizada com sucesso!');
         }
 
@@ -3898,6 +3953,7 @@
             };
             await dbSetItem(STORAGE_KEY_ADSENSE, adsenseConfig);
             renderAdSenseSlots();
+            pushStateToCloud();
             showToast('Códigos do Google AdSense salvos!');
         }
 
@@ -3907,6 +3963,7 @@
             document.getElementById('adsense-code-top').value = '';
             document.getElementById('adsense-code-middle').value = '';
             renderAdSenseSlots();
+            pushStateToCloud();
             showToast('Blocos AdSense restaurados.');
         }
 
@@ -3949,7 +4006,7 @@
             showToast('Dados de demonstração restaurados!');
         }
 
-        // ==================== GERADOR DE VÍDEO PROMOCIONAL ====================
+        // ==================== CORREÇÃO 3 & 4: GERADOR DE VÍDEO PROMOCIONAL (SOMENTE ADMIN) ====================
         let promoVideoCompany = null;
         let promoVideoLoadedImg = null;
         let promoVideoObjectUrlToRevoke = null;
@@ -3985,13 +4042,33 @@
                     img.src = objUrl;
                 });
             } catch (e) {
+                // Retorna null para acionar o fallback gráfico seguro sem contaminar o canvas (Tainted Canvas)
                 return null;
             }
         }
 
+        function getSupportedVideoMimeType() {
+            if (typeof window.MediaRecorder === 'undefined') return '';
+            const candidates = [
+                'video/webm;codecs=vp9',
+                'video/webm;codecs=vp8',
+                'video/webm',
+                'video/mp4;codecs=avc1',
+                'video/mp4'
+            ];
+            for (const mime of candidates) {
+                try {
+                    if (typeof window.MediaRecorder.isTypeSupported === 'function' && window.MediaRecorder.isTypeSupported(mime)) {
+                        return mime;
+                    }
+                } catch (e) {}
+            }
+            return '';
+        }
+
         async function openPromoVideoModal(companyId) {
-            if (!canCompanyGenerateVideo(companyId)) {
-                showToast('Acesso restrito: apenas empresas cadastradas ou o administrador podem gerar vídeos.', 'error');
+            if (!canCompanyGenerateVideo()) {
+                showToast('Acesso restrito ao administrador do guia.', 'error');
                 return;
             }
             const comp = companies.find(c => String(c.id) === String(companyId));
@@ -4029,10 +4106,6 @@
 
         function closePromoVideoModal() {
             stopPromoVideoProcesses();
-            if (promoVideoObjectUrlToRevoke) {
-                URL.revokeObjectURL(promoVideoObjectUrlToRevoke);
-                promoVideoObjectUrlToRevoke = null;
-            }
             document.getElementById('promo-video-modal').classList.add('hidden');
         }
 
@@ -4042,20 +4115,45 @@
                 promoVideoAnimId = null;
             }
             if (promoMediaRecorder && promoMediaRecorder.state !== 'inactive') {
-                try {
-                    promoMediaRecorder.stop();
-                } catch (e) {}
+                try { promoMediaRecorder.stop(); } catch (e) {}
             }
         }
 
-        function drawRoundedRect(ctx, x, y, w, h, r) {
+        function drawRoundedRect(ctx, x, y, width, height, radius) {
             ctx.beginPath();
-            ctx.moveTo(x + r, y);
-            ctx.arcTo(x + w, y, x + w, y + h, r);
-            ctx.arcTo(x + w, y + h, x, y + h, r);
-            ctx.arcTo(x, y + h, x, y, r);
-            ctx.arcTo(x, y, x + w, y, r);
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
             ctx.closePath();
+        }
+
+        function wrapCanvasText(ctx, text, maxWidth) {
+            const words = String(text || '').split(/\s+/);
+            const lines = [];
+            let currentLine = '';
+            for (let i = 0; i < words.length; i++) {
+                const testLine = currentLine ? currentLine + ' ' + words[i] : words[i];
+                if (ctx.measureText(testLine).width > maxWidth && currentLine) {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                } else {
+                    currentLine = testLine;
+                }
+            }
+            if (currentLine) lines.push(currentLine);
+            return lines;
+        }
+
+        function getCompanyInitials(name) {
+            const parts = String(name || 'CL').trim().split(/\s+/).filter(Boolean);
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
         }
 
         function drawPromoVideoFrame(progress) {
@@ -4065,246 +4163,213 @@
             const W = canvas.width;
             const H = canvas.height;
             const comp = promoVideoCompany;
-            const ig = normalizeInstagramHandle(instagramHandle);
 
-            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-            bgGrad.addColorStop(0, activePalette.hero || '#0f172a');
-            bgGrad.addColorStop(0.55, activePalette.primary || '#1e1b4b');
-            bgGrad.addColorStop(1, activePalette.secondary || '#311042');
-            ctx.fillStyle = bgGrad;
+            const grad = ctx.createLinearGradient(0, 0, W, H);
+            grad.addColorStop(0, activePalette.hero || '#0f172a');
+            grad.addColorStop(0.55, activePalette.primary || '#1e1b4b');
+            grad.addColorStop(1, activePalette.secondary || '#311042');
+            ctx.fillStyle = grad;
             ctx.fillRect(0, 0, W, H);
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-            drawRoundedRect(ctx, 40, 42, W - 80, 46, 23);
+            ctx.save();
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+            ctx.beginPath();
+            ctx.arc(W * 0.85, H * 0.14 + Math.sin(progress * Math.PI * 2) * 18, 130, 0, Math.PI * 2);
             ctx.fill();
+            ctx.restore();
 
-            ctx.fillStyle = '#ffffff';
+            ctx.fillStyle = 'rgba(255,255,255,0.12)';
+            drawRoundedRect(ctx, 130, 36, 280, 38, 19);
+            ctx.fill();
+            ctx.fillStyle = '#e0e7ff';
             ctx.font = 'bold 16px Inter, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(`CONECTALOCAL • ${ig.toUpperCase()}`, W / 2, 71);
+            ctx.fillText('CONECTALOCAL GUIA', W / 2, 61);
 
-            const cardX = 40;
-            const cardY = 112;
-            const cardW = W - 80;
-            const cardH = 380;
+            const cardX = 36;
+            const cardY = 100;
+            const cardW = W - 72;
+            const cardH = 330;
 
             ctx.save();
             drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 28);
             ctx.clip();
 
             if (promoVideoLoadedImg) {
-                const zoom = 1 + progress * 0.15;
-                const iw = promoVideoLoadedImg.width;
-                const ih = promoVideoLoadedImg.height;
+                const zoom = 1 + progress * 0.08;
+                const iw = promoVideoLoadedImg.width || cardW;
+                const ih = promoVideoLoadedImg.height || cardH;
                 const scale = Math.max(cardW / iw, cardH / ih) * zoom;
                 const dw = iw * scale;
                 const dh = ih * scale;
                 ctx.drawImage(promoVideoLoadedImg, cardX + (cardW - dw) / 2, cardY + (cardH - dh) / 2, dw, dh);
             } else {
-                ctx.fillStyle = '#1e293b';
+                // Fallback visual automático com iniciais e paleta da marca (sem erro de CORS)
+                const fallbackGrad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + cardH);
+                fallbackGrad.addColorStop(0, activePalette.primary || '#4f46e5');
+                fallbackGrad.addColorStop(1, activePalette.secondary || '#7c3aed');
+                ctx.fillStyle = fallbackGrad;
                 ctx.fillRect(cardX, cardY, cardW, cardH);
+
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+                ctx.beginPath();
+                ctx.arc(W / 2, cardY + cardH / 2, 84, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '900 64px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(getCompanyInitials(comp.name), W / 2, cardY + cardH / 2 + 22);
             }
             ctx.restore();
 
-            ctx.fillStyle = '#facc15';
-            drawRoundedRect(ctx, 60, cardY + 20, 230, 38, 19);
+            ctx.fillStyle = activePalette.primary || '#4f46e5';
+            drawRoundedRect(ctx, 56, 452, 230, 36, 12);
             ctx.fill();
-            ctx.fillStyle = '#0f172a';
+            ctx.fillStyle = '#ffffff';
             ctx.font = '800 15px Inter, sans-serif';
-            ctx.textAlign = 'left';
-            ctx.fillText(`★ ${String(comp.category || 'DESTAQUE').toUpperCase()}`, 78, cardY + 44);
+            ctx.textAlign = 'center';
+            ctx.fillText(comp.category.toUpperCase(), 171, 476);
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = '900 38px Inter, sans-serif';
-            ctx.textAlign = 'center';
-            const titleLines = wrapCanvasText(ctx, comp.name, W - 80, 2);
-            let ty = 550;
-            titleLines.forEach(line => {
-                ctx.fillText(line, W / 2, ty);
-                ty += 46;
+            ctx.font = '900 34px Inter, sans-serif';
+            ctx.textAlign = 'left';
+            const nameLines = wrapCanvasText(ctx, comp.name, W - 96).slice(0, 2);
+            let textY = 532;
+            nameLines.forEach(line => {
+                ctx.fillText(line, 48, textY);
+                textY += 42;
             });
 
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = '500 22px Inter, sans-serif';
-            const descLines = wrapCanvasText(ctx, comp.description, W - 90, 3);
-            let dy = ty + 14;
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '500 20px Inter, sans-serif';
+            const descLines = wrapCanvasText(ctx, comp.description, W - 96).slice(0, 3);
+            textY += 8;
             descLines.forEach(line => {
-                ctx.fillText(line, W / 2, dy);
-                dy += 32;
+                ctx.fillText(line, 48, textY);
+                textY += 28;
             });
 
-            if (comp.address) {
-                ctx.fillStyle = '#cbd5e1';
-                ctx.font = '600 18px Inter, sans-serif';
-                const addrLines = wrapCanvasText(ctx, `📍 ${comp.address}`, W - 90, 2);
-                let ay = dy + 16;
-                addrLines.forEach(line => {
-                    ctx.fillText(line, W / 2, ay);
-                    ay += 26;
-                });
-            }
+            const boxY = 710;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+            drawRoundedRect(ctx, 44, boxY, W - 88, 70, 18);
+            ctx.fill();
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = '600 17px Inter, sans-serif';
+            const addrLine = wrapCanvasText(ctx, '📍 ' + (comp.address || 'Fernandópolis - SP'), W - 124)[0] || '';
+            ctx.fillText(addrLine, 64, boxY + 41);
 
-            const pulse = 1 + Math.sin(progress * Math.PI * 10) * 0.025;
-            const btnW = (W - 100) * pulse;
-            const btnH = 74;
-            const btnX = (W - btnW) / 2;
-            const btnY = H - 155;
-
-            ctx.fillStyle = activePalette.accent || '#10b981';
-            drawRoundedRect(ctx, btnX, btnY, btnW, btnH, 24);
+            const btnY = 800;
+            const pulse = 1 + Math.sin(progress * Math.PI * 6) * 0.02;
+            ctx.save();
+            ctx.translate(W / 2, btnY + 36);
+            ctx.scale(pulse, pulse);
+            ctx.fillStyle = '#10b981';
+            drawRoundedRect(ctx, -(W - 88) / 2, -36, W - 88, 72, 22);
             ctx.fill();
 
+            const rawPhone = String(comp.whatsapp || '').replace(/^55/, '');
             ctx.fillStyle = '#ffffff';
-            ctx.font = '800 24px Inter, sans-serif';
+            ctx.font = '800 21px Inter, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('CHAMAR NO WHATSAPP AGORA', W / 2, btnY + 45);
+            ctx.fillText(`WHATSAPP: ${rawPhone}`, 0, 7);
+            ctx.restore();
 
-            ctx.fillStyle = 'rgba(255,255,255,0.85)';
-            ctx.font = '600 16px Inter, sans-serif';
-            ctx.fillText(`guiaconectalocal.com.br • ${ig}`, W / 2, H - 45);
-        }
-
-        function wrapCanvasText(ctx, text, maxWidth, maxLines) {
-            const words = String(text || '').split(/\s+/).filter(Boolean);
-            const lines = [];
-            let current = '';
-
-            for (let i = 0; i < words.length; i++) {
-                const test = current ? `${current} ${words[i]}` : words[i];
-                if (ctx.measureText(test).width <= maxWidth) {
-                    current = test;
-                } else {
-                    if (current) lines.push(current);
-                    current = words[i];
-                    if (lines.length >= maxLines) break;
-                }
-            }
-            if (lines.length < maxLines && current) {
-                lines.push(current);
-            }
-            if (lines.length === maxLines && words.length > 0) {
-                const lastIdx = lines.length - 1;
-                if (!lines[lastIdx].endsWith('...')) {
-                    const joined = lines.join(' ');
-                    if (joined.length < String(text).length) {
-                        lines[lastIdx] = lines[lastIdx].replace(/[.…]+$/, '') + '...';
-                    }
-                }
-            }
-            return lines;
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '600 14px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`guiaconectalocal.com.br • ${instagramHandle}`, W / 2, 922);
         }
 
         function startPromoVideoRecording() {
-            if (!promoVideoCompany) return;
             const canvas = document.getElementById('promo-video-canvas');
-            if (!canvas || typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
-                showToast('Seu navegador não suporta gravação de vídeo direto. Use o Chrome ou Edge.', 'error');
+            if (!canvas || typeof canvas.captureStream !== 'function' || typeof window.MediaRecorder === 'undefined') {
+                showToast('Este navegador não suporta gravação direta de vídeo. Use Chrome, Edge ou Android.', 'error');
+                return;
+            }
+
+            const mimeType = getSupportedVideoMimeType();
+            if (!mimeType) {
+                showToast('Seu navegador (ex: Safari iOS) não permite exportar vídeo direto por canvas.', 'error');
                 return;
             }
 
             stopPromoVideoProcesses();
-            if (promoRecordedBlobUrl) {
-                URL.revokeObjectURL(promoRecordedBlobUrl);
-                promoRecordedBlobUrl = null;
-            }
-            promoRecordedBlob = null;
-
-            const startBtn = document.getElementById('btn-start-video-render');
-            const badge = document.getElementById('video-recording-badge');
-            const secEl = document.getElementById('video-progress-sec');
-            const barEl = document.getElementById('video-progress-bar');
-            const statusEl = document.getElementById('video-status-text');
-            const shareBox = document.getElementById('video-share-actions');
-
-            startBtn.disabled = true;
-            startBtn.classList.add('opacity-60', 'cursor-not-allowed');
-            shareBox.classList.add('hidden');
-            badge.classList.remove('hidden');
-            statusEl.textContent = 'Gravando vídeo promocional (20s)... aguarde.';
-
             const stream = canvas.captureStream(30);
-            const mimeTypes = ['video/mp4;codecs=avc1', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
-            let selectedMime = '';
-            for (const m of mimeTypes) {
-                if (MediaRecorder.isTypeSupported(m)) {
-                    selectedMime = m;
-                    break;
-                }
-            }
-
             const chunks = [];
+
             try {
-                promoMediaRecorder = selectedMime
-                    ? new MediaRecorder(stream, { mimeType: selectedMime })
-                    : new MediaRecorder(stream);
+                promoMediaRecorder = new MediaRecorder(stream, { mimeType });
             } catch (e) {
-                promoMediaRecorder = new MediaRecorder(stream);
+                showToast('Não foi possível iniciar o gravador de vídeo neste dispositivo.', 'error');
+                return;
             }
 
-            promoMediaRecorder.ondataavailable = (ev) => {
-                if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+            promoMediaRecorder.ondataavailable = (e) => {
+                if (e.data && e.data.size > 0) chunks.push(e.data);
             };
 
             promoMediaRecorder.onstop = () => {
-                if (promoVideoAnimId) {
-                    cancelAnimationFrame(promoVideoAnimId);
-                    promoVideoAnimId = null;
-                }
-                badge.classList.add('hidden');
-                startBtn.disabled = false;
-                startBtn.classList.remove('opacity-60', 'cursor-not-allowed');
-
-                if (chunks.length === 0) {
-                    statusEl.textContent = 'Não foi possível capturar o vídeo. Tente novamente.';
-                    return;
-                }
-
-                const finalMime = promoMediaRecorder.mimeType || selectedMime || 'video/webm';
-                const ext = finalMime.includes('mp4') ? 'mp4' : 'webm';
-                const blob = new Blob(chunks, { type: finalMime });
+                if (chunks.length === 0) return;
+                const finalType = mimeType.includes('mp4') ? 'video/mp4' : 'video/webm';
+                const ext = finalType === 'video/mp4' ? 'mp4' : 'webm';
+                const blob = new Blob(chunks, { type: finalType });
                 promoRecordedBlob = blob;
+                if (promoRecordedBlobUrl) URL.revokeObjectURL(promoRecordedBlobUrl);
                 promoRecordedBlobUrl = URL.createObjectURL(blob);
 
-                const slug = (promoVideoCompany.name || 'empresa').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'empresa';
                 const dlBtn = document.getElementById('btn-download-promo-video');
                 dlBtn.href = promoRecordedBlobUrl;
-                dlBtn.download = `video-${slug}-conectalocal.${ext}`;
+                dlBtn.download = `${(promoVideoCompany?.name || 'empresa').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-video.${ext}`;
 
-                barEl.style.width = '100%';
-                statusEl.textContent = 'Vídeo pronto! Baixe no seu dispositivo para postar no Instagram, TikTok ou WhatsApp.';
-                shareBox.classList.remove('hidden');
+                document.getElementById('video-recording-badge').classList.add('hidden');
+                document.getElementById('video-share-actions').classList.remove('hidden');
+                document.getElementById('video-status-text').textContent = 'Vídeo de 20 segundos pronto! Baixe ou compartilhe abaixo.';
+
+                const startBtn = document.getElementById('btn-start-video-render');
+                startBtn.disabled = false;
+                startBtn.classList.remove('opacity-60', 'cursor-not-allowed');
                 showToast('Vídeo promocional gerado com sucesso!');
             };
 
+            const startBtn = document.getElementById('btn-start-video-render');
+            startBtn.disabled = true;
+            startBtn.classList.add('opacity-60', 'cursor-not-allowed');
+            document.getElementById('video-recording-badge').classList.remove('hidden');
+            document.getElementById('video-share-actions').classList.add('hidden');
+            document.getElementById('video-status-text').textContent = 'Renderizando vídeo de 20 segundos... aguarde.';
+
             const durationMs = 20000;
             const startTime = performance.now();
-            promoMediaRecorder.start(250);
+            promoMediaRecorder.start(200);
 
-            function stepFrame(now) {
+            function renderLoop(now) {
                 const elapsed = now - startTime;
                 const progress = Math.min(1, elapsed / durationMs);
-                const sec = Math.min(20, Math.ceil(elapsed / 1000));
-
                 drawPromoVideoFrame(progress);
-                if (secEl) secEl.textContent = String(sec);
-                if (barEl) barEl.style.width = `${Math.round(progress * 100)}%`;
 
-                if (elapsed < durationMs) {
-                    promoVideoAnimId = requestAnimationFrame(stepFrame);
+                const pct = Math.round(progress * 100);
+                document.getElementById('video-progress-bar').style.width = pct + '%';
+                document.getElementById('video-progress-sec').textContent = Math.min(20, Math.floor(elapsed / 1000));
+
+                if (progress < 1) {
+                    promoVideoAnimId = requestAnimationFrame(renderLoop);
                 } else {
+                    promoVideoAnimId = null;
                     if (promoMediaRecorder && promoMediaRecorder.state !== 'inactive') {
                         promoMediaRecorder.stop();
                     }
                 }
             }
 
-            promoVideoAnimId = requestAnimationFrame(stepFrame);
+            promoVideoAnimId = requestAnimationFrame(renderLoop);
         }
 
         // ==================== GERADOR DE VÍDEO PARA DIVULGAR O GUIA ====================
         let guideVideoAnimId = null;
         let guideMediaRecorder = null;
         let guideRecordedBlobUrl = null;
+        let guideRecordedBlob = null;
 
         function openGuidePromoVideoModal() {
             stopGuideVideoProcesses();
@@ -4312,10 +4377,12 @@
                 URL.revokeObjectURL(guideRecordedBlobUrl);
                 guideRecordedBlobUrl = null;
             }
+            guideRecordedBlob = null;
             document.getElementById('guide-video-progress-bar').style.width = '0%';
             document.getElementById('guide-video-status-text').textContent = 'Prévia pronta. Clique em Gravar Vídeo (20s).';
             document.getElementById('guide-video-recording-badge').classList.add('hidden');
             document.getElementById('guide-video-share-actions').classList.add('hidden');
+
             const startBtn = document.getElementById('btn-start-guide-video');
             startBtn.disabled = false;
             startBtn.classList.remove('opacity-60', 'cursor-not-allowed');
@@ -4345,220 +4412,208 @@
             const ctx = canvas.getContext('2d');
             const W = canvas.width;
             const H = canvas.height;
-            const ig = normalizeInstagramHandle(instagramHandle);
 
             const mode = document.getElementById('guide-video-mode')?.value || 'lojistas';
-            const headline = (document.getElementById('guide-video-headline')?.value || 'Sua empresa no topo de Fernandópolis!').trim();
-            const subline = (document.getElementById('guide-video-subline')?.value || 'WhatsApp direto, Cartão NFC/QR e avaliações reais').trim();
-            const cta = (document.getElementById('guide-video-cta')?.value || 'ACESSE: guiaconectalocal.com.br').trim();
+            const headline = document.getElementById('guide-video-headline')?.value.trim() || 'Sua empresa no topo de Fernandópolis!';
+            const subline = document.getElementById('guide-video-subline')?.value.trim() || 'WhatsApp direto, Cartão NFC/QR e avaliações reais';
+            const ctaText = document.getElementById('guide-video-cta')?.value.trim() || 'ACESSE: guiaconectalocal.com.br';
 
             const grad = ctx.createLinearGradient(0, 0, W, H);
             grad.addColorStop(0, activePalette.hero || '#0f172a');
-            grad.addColorStop(0.5, activePalette.primary || '#4f46e5');
-            grad.addColorStop(1, activePalette.secondary || '#7c3aed');
+            grad.addColorStop(0.55, activePalette.primary || '#1e1b4b');
+            grad.addColorStop(1, activePalette.secondary || '#3b0764');
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, W, H);
 
-            ctx.fillStyle = 'rgba(255,255,255,0.14)';
-            drawRoundedRect(ctx, 40, 44, W - 80, 48, 24);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+            drawRoundedRect(ctx, 110, 42, 320, 42, 21);
             ctx.fill();
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '800 16px Inter, sans-serif';
+            ctx.fillStyle = '#e0e7ff';
+            ctx.font = '800 17px Inter, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(`GUIA CONECTALOCAL • ${ig.toUpperCase()}`, W / 2, 74);
+            ctx.fillText('CONECTALOCAL GUIA COMERCIAL', W / 2, 69);
+
+            const badgeLabel = mode === 'moradores'
+                ? 'GUIA OFICIAL DA CIDADE'
+                : (mode === 'achadinhos' ? 'EMPRESAS + ACHADINHOS' : 'DIVULGUE SUA EMPRESA');
 
             ctx.fillStyle = activePalette.accent || '#10b981';
-            drawRoundedRect(ctx, 90, 120, W - 180, 42, 21);
+            drawRoundedRect(ctx, 135, 112, 270, 36, 18);
             ctx.fill();
             ctx.fillStyle = '#ffffff';
-            ctx.font = '800 15px Inter, sans-serif';
-            const modeTag = mode === 'moradores' ? 'CLIENTES & MORADORES' : (mode === 'achadinhos' ? 'GUIA + ACHADINHOS' : 'PARA EMPRESAS & LOJISTAS');
-            ctx.fillText(modeTag, W / 2, 147);
+            ctx.font = '900 14px Inter, sans-serif';
+            ctx.fillText(badgeLabel, W / 2, 135);
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = '900 40px Inter, sans-serif';
-            const hLines = wrapCanvasText(ctx, headline, W - 80, 3);
-            let hy = 230;
-            hLines.forEach(line => {
-                ctx.fillText(line, W / 2, hy);
-                hy += 48;
-            });
-
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = '600 22px Inter, sans-serif';
-            const sLines = wrapCanvasText(ctx, subline, W - 90, 3);
-            let sy = hy + 18;
-            sLines.forEach(line => {
-                ctx.fillText(line, W / 2, sy);
-                sy += 32;
-            });
-
-            const sampleList = companies.filter(c => c.status === 'approved').slice(0, 3);
-            let by = Math.max(sy + 30, 500);
-            sampleList.forEach((comp, idx) => {
-                const offsetX = Math.sin(progress * Math.PI * 2 + idx) * 8;
-                ctx.fillStyle = 'rgba(255,255,255,0.12)';
-                drawRoundedRect(ctx, 48 + offsetX, by, W - 96, 76, 20);
-                ctx.fill();
-
-                ctx.fillStyle = '#ffffff';
-                ctx.font = '800 20px Inter, sans-serif';
-                ctx.textAlign = 'left';
-                ctx.fillText(`✓ ${comp.name.slice(0, 26)}`, 72 + offsetX, by + 32);
-
-                ctx.fillStyle = '#cbd5e1';
-                ctx.font = '500 15px Inter, sans-serif';
-                ctx.fillText(`${comp.category} • WhatsApp Direto`, 72 + offsetX, by + 58);
-
-                by += 90;
-            });
-
-            const pulse = 1 + Math.sin(progress * Math.PI * 10) * 0.025;
-            const btnW = (W - 90) * pulse;
-            const btnH = 76;
-            const btnX = (W - btnW) / 2;
-            const btnY = H - 155;
-
-            ctx.fillStyle = '#ffffff';
-            drawRoundedRect(ctx, btnX, btnY, btnW, btnH, 24);
-            ctx.fill();
-
-            ctx.fillStyle = '#0f172a';
-            ctx.font = '900 21px Inter, sans-serif';
+            ctx.font = '900 38px Inter, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(cta.slice(0, 34), W / 2, btnY + 46);
+            const headLines = wrapCanvasText(ctx, headline, W - 80).slice(0, 3);
+            let yPos = 205;
+            headLines.forEach(line => {
+                ctx.fillText(line, W / 2, yPos);
+                yPos += 46;
+            });
 
-            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '600 20px Inter, sans-serif';
+            const subLines = wrapCanvasText(ctx, subline, W - 90).slice(0, 2);
+            yPos += 10;
+            subLines.forEach(line => {
+                ctx.fillText(line, W / 2, yPos);
+                yPos += 30;
+            });
+
+            const sampleCompanies = companies.filter(c => c.status === 'approved').slice(0, 3);
+            const cardsStartY = 420;
+            if (sampleCompanies.length > 0) {
+                sampleCompanies.forEach((comp, idx) => {
+                    const cardY = cardsStartY + idx * 104;
+                    const slideOffset = Math.sin((progress * Math.PI * 2) + idx) * 6;
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+                    drawRoundedRect(ctx, 44 + slideOffset, cardY, W - 88, 86, 20);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '800 20px Inter, sans-serif';
+                    ctx.textAlign = 'left';
+                    ctx.fillText(comp.name.slice(0, 28), 66 + slideOffset, cardY + 36);
+
+                    ctx.fillStyle = '#a5b4fc';
+                    ctx.font = '600 15px Inter, sans-serif';
+                    ctx.fillText(`${comp.category} • WhatsApp Direto`, 66 + slideOffset, cardY + 64);
+
+                    ctx.fillStyle = '#34d399';
+                    ctx.font = '800 14px Inter, sans-serif';
+                    ctx.textAlign = 'right';
+                    ctx.fillText('VERIFICADA ✓', W - 66 + slideOffset, cardY + 50);
+                });
+            }
+
+            const pulse = 1 + Math.sin(progress * Math.PI * 6) * 0.025;
+            ctx.save();
+            ctx.translate(W / 2, 815);
+            ctx.scale(pulse, pulse);
+            ctx.fillStyle = activePalette.accent || '#10b981';
+            drawRoundedRect(ctx, -(W - 80) / 2, -38, W - 80, 76, 22);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 20px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(ctaText.slice(0, 34), 0, 7);
+            ctx.restore();
+
+            ctx.fillStyle = '#94a3b8';
             ctx.font = '600 15px Inter, sans-serif';
-            ctx.fillText(`Fernandópolis - SP • ${ig}`, W / 2, H - 44);
+            ctx.textAlign = 'center';
+            ctx.fillText(`Siga ${instagramHandle} • guiaconectalocal.com.br`, W / 2, 918);
         }
 
         function startGuideVideoRecording() {
             const canvas = document.getElementById('guide-video-canvas');
-            if (!canvas || typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
-                showToast('Seu navegador não suporta gravação de vídeo direto.', 'error');
+            if (!canvas || typeof canvas.captureStream !== 'function' || typeof window.MediaRecorder === 'undefined') {
+                showToast('Este navegador não suporta gravação direta de vídeo.', 'error');
+                return;
+            }
+
+            const mimeType = getSupportedVideoMimeType();
+            if (!mimeType) {
+                showToast('Seu navegador (ex: Safari iOS) não permite exportar vídeo direto por canvas.', 'error');
                 return;
             }
 
             stopGuideVideoProcesses();
-            if (guideRecordedBlobUrl) {
-                URL.revokeObjectURL(guideRecordedBlobUrl);
-                guideRecordedBlobUrl = null;
-            }
-
-            const startBtn = document.getElementById('btn-start-guide-video');
-            const badge = document.getElementById('guide-video-recording-badge');
-            const secEl = document.getElementById('guide-video-progress-sec');
-            const barEl = document.getElementById('guide-video-progress-bar');
-            const statusEl = document.getElementById('guide-video-status-text');
-            const shareBox = document.getElementById('guide-video-share-actions');
-
-            startBtn.disabled = true;
-            startBtn.classList.add('opacity-60', 'cursor-not-allowed');
-            shareBox.classList.add('hidden');
-            badge.classList.remove('hidden');
-            statusEl.textContent = 'Gravando vídeo do guia (20s)... aguarde.';
-
             const stream = canvas.captureStream(30);
-            const mimeTypes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
-            let selectedMime = '';
-            for (const m of mimeTypes) {
-                if (MediaRecorder.isTypeSupported(m)) {
-                    selectedMime = m;
-                    break;
-                }
+            const chunks = [];
+
+            try {
+                guideMediaRecorder = new MediaRecorder(stream, { mimeType });
+            } catch (e) {
+                showToast('Não foi possível iniciar o gravador neste navegador.', 'error');
+                return;
             }
 
-            const chunks = [];
-            guideMediaRecorder = selectedMime
-                ? new MediaRecorder(stream, { mimeType: selectedMime })
-                : new MediaRecorder(stream);
-
-            guideMediaRecorder.ondataavailable = (ev) => {
-                if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+            guideMediaRecorder.ondataavailable = (e) => {
+                if (e.data && e.data.size > 0) chunks.push(e.data);
             };
 
             guideMediaRecorder.onstop = () => {
-                if (guideVideoAnimId) {
-                    cancelAnimationFrame(guideVideoAnimId);
-                    guideVideoAnimId = null;
-                }
-                badge.classList.add('hidden');
-                startBtn.disabled = false;
-                startBtn.classList.remove('opacity-60', 'cursor-not-allowed');
-
-                if (chunks.length === 0) {
-                    statusEl.textContent = 'Não foi possível capturar o vídeo.';
-                    return;
-                }
-
-                const blob = new Blob(chunks, { type: guideMediaRecorder.mimeType || selectedMime || 'video/webm' });
+                if (chunks.length === 0) return;
+                const finalType = mimeType.includes('mp4') ? 'video/mp4' : 'video/webm';
+                const ext = finalType === 'video/mp4' ? 'mp4' : 'webm';
+                const blob = new Blob(chunks, { type: finalType });
+                guideRecordedBlob = blob;
+                if (guideRecordedBlobUrl) URL.revokeObjectURL(guideRecordedBlobUrl);
                 guideRecordedBlobUrl = URL.createObjectURL(blob);
+
                 const dlBtn = document.getElementById('btn-download-guide-video');
                 dlBtn.href = guideRecordedBlobUrl;
-                dlBtn.download = 'divulgar-guia-conectalocal.webm';
+                dlBtn.download = `divulgar-guia-conectalocal.${ext}`;
 
-                barEl.style.width = '100%';
-                statusEl.textContent = 'Vídeo pronto! Baixe e poste no Reels, TikTok ou Status.';
-                shareBox.classList.remove('hidden');
-                showToast('Vídeo de divulgação do guia gerado!');
+                document.getElementById('guide-video-recording-badge').classList.add('hidden');
+                document.getElementById('guide-video-share-actions').classList.remove('hidden');
+                document.getElementById('guide-video-status-text').textContent = 'Vídeo do Guia pronto! Baixe e poste no Reels, TikTok ou Status.';
+
+                const startBtn = document.getElementById('btn-start-guide-video');
+                startBtn.disabled = false;
+                startBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+                showToast('Vídeo de divulgação do Guia gerado com sucesso!');
             };
+
+            const startBtn = document.getElementById('btn-start-guide-video');
+            startBtn.disabled = true;
+            startBtn.classList.add('opacity-60', 'cursor-not-allowed');
+            document.getElementById('guide-video-recording-badge').classList.remove('hidden');
+            document.getElementById('guide-video-share-actions').classList.add('hidden');
+            document.getElementById('guide-video-status-text').textContent = 'Renderizando vídeo do Guia (20s)... aguarde.';
 
             const durationMs = 20000;
             const startTime = performance.now();
-            guideMediaRecorder.start(250);
+            guideMediaRecorder.start(200);
 
-            function stepFrame(now) {
+            function renderLoop(now) {
                 const elapsed = now - startTime;
                 const progress = Math.min(1, elapsed / durationMs);
-                const sec = Math.min(20, Math.ceil(elapsed / 1000));
-
                 drawGuideVideoFrame(progress);
-                if (secEl) secEl.textContent = String(sec);
-                if (barEl) barEl.style.width = `${Math.round(progress * 100)}%`;
 
-                if (elapsed < durationMs) {
-                    guideVideoAnimId = requestAnimationFrame(stepFrame);
+                const pct = Math.round(progress * 100);
+                document.getElementById('guide-video-progress-bar').style.width = pct + '%';
+                document.getElementById('guide-video-progress-sec').textContent = Math.min(20, Math.floor(elapsed / 1000));
+
+                if (progress < 1) {
+                    guideVideoAnimId = requestAnimationFrame(renderLoop);
                 } else {
+                    guideVideoAnimId = null;
                     if (guideMediaRecorder && guideMediaRecorder.state !== 'inactive') {
                         guideMediaRecorder.stop();
                     }
                 }
             }
 
-            guideVideoAnimId = requestAnimationFrame(stepFrame);
+            guideVideoAnimId = requestAnimationFrame(renderLoop);
         }
 
         function copyGuideVideoCaption() {
-            const headline = (document.getElementById('guide-video-headline')?.value || 'Sua empresa no topo de Fernandópolis!').trim();
-            const cta = (document.getElementById('guide-video-cta')?.value || 'ACESSE: guiaconectalocal.com.br').trim();
-            const ig = normalizeInstagramHandle(instagramHandle);
-            const caption = `${headline}\n\n✅ WhatsApp direto com o cliente\n✅ Cartão NFC & QR Code de avaliações\n✅ Página exclusiva com mapa\n\n👉 ${cta}\n📲 Siga ${ig}\n\n#Fernandopolis #GuiaComercial #EmpreendedorismoLocal #NegociosLocais`;
+            const headline = document.getElementById('guide-video-headline')?.value.trim() || 'Sua empresa no topo de Fernandópolis!';
+            const subline = document.getElementById('guide-video-subline')?.value.trim() || '';
+            const caption = `🚀 ${headline}\n\n${subline}\n\n📲 Encontre os melhores serviços da cidade ou cadastre sua empresa hoje mesmo:\n👉 ${SITE_BASE_URL}\n📸 Siga ${instagramHandle}\n\n#ConectaLocal #GuiaComercial #Fernandopolis #ComercioLocal #NegociosLocais`;
             copyTextFallback(caption);
-            showToast('Legenda pronta copiada para a área de transferência!');
+            showToast('Legenda pronta copiada!');
         }
 
         // ==================== INICIALIZAÇÃO ====================
-        window.addEventListener('hashchange', () => {
-            handleUrlHashRouting();
-        });
+        window.addEventListener('hashchange', handleUrlHashRouting);
 
         window.addEventListener('DOMContentLoaded', async () => {
-            window.__conectaTabId = 'tab-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+            window.__conectaTabId = 'tab-' + Math.random().toString(36).slice(2, 9);
             await loadAllData();
             updateUnlockedBadge();
-            applyInstagramHandleUI();
             updateAdminLoginHint();
-            initRealtimeCloudSync();
-
-            const routedByHash = handleUrlHashRouting();
-            if (!routedByHash) {
-                renderLogoMarquee();
-                renderVitrine();
-                renderAffiliateOffers();
-                renderAdSenseSlots();
-                updateDefaultCatalogSEO();
+            const openedFromHash = handleUrlHashRouting();
+            if (!openedFromHash) {
+                navigateTo('vitrine');
             }
+            initRealtimeCloudSync();
         });
     </script>
 </body>
