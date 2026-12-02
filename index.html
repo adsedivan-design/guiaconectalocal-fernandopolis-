@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="seo-page-title">ConectaLocal — Guia Comercial, Empresas e Serviços em Fernandópolis e Região</title>
+    <!-- Favicon da aba do navegador (ao lado do nome do site) -->
+    <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M32 14c-8.837 0-16 6.895-16 15.4 0 11.2 16 20.6 16 20.6s16-9.4 16-20.6C48 20.895 40.837 14 32 14zm0 21a5.6 5.6 0 1 1 0-11.2A5.6 5.6 0 0 1 32 35z' fill='%23ffffff'/%3E%3C/svg%3E">
+    <link id="apple-dynamic-favicon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M32 14c-8.837 0-16 6.895-16 15.4 0 11.2 16 20.6 16 20.6s16-9.4 16-20.6C48 20.895 40.837 14 32 14zm0 21a5.6 5.6 0 1 1 0-11.2A5.6 5.6 0 0 1 32 35z' fill='%23ffffff'/%3E%3C/svg%3E">
 
     <!-- SEO Meta Tags -->
     <meta id="seo-meta-description" name="description" content="Encontre as melhores empresas, comércios, restaurantes, assistência técnica, saúde e prestadores de serviços em Fernandópolis e região. Fale direto no WhatsApp ou cadastre sua empresa!">
@@ -1644,6 +1647,15 @@
             root.style.setProperty('--brand-secondary', merged.secondary);
             root.style.setProperty('--brand-accent', merged.accent);
             root.style.setProperty('--brand-hero-bg', merged.hero);
+
+            const cleanHex = /^#[0-9a-fA-F]{6}$/.test(merged.primary)
+                ? '%23' + merged.primary.slice(1)
+                : '%234f46e5';
+            const favHref = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='${cleanHex}'/%3E%3Cpath d='M32 14c-8.837 0-16 6.895-16 15.4 0 11.2 16 20.6 16 20.6s16-9.4 16-20.6C48 20.895 40.837 14 32 14zm0 21a5.6 5.6 0 1 1 0-11.2A5.6 5.6 0 0 1 32 35z' fill='%23ffffff'/%3E%3C/svg%3E`;
+            const faviconEl = document.getElementById('dynamic-favicon');
+            const appleFaviconEl = document.getElementById('apple-dynamic-favicon');
+            if (faviconEl) faviconEl.href = favHref;
+            if (appleFaviconEl) appleFaviconEl.href = favHref;
 
             const hexPrimary = document.getElementById('palette-primary-hex');
             const pickPrimary = document.getElementById('palette-primary-picker');
@@ -4082,102 +4094,95 @@
             startBtn.classList.add('opacity-60', 'cursor-not-allowed');
             shareActions.classList.add('hidden');
             recBadge.classList.remove('hidden');
+            statusEl.textContent = 'Gravando vídeo promocional... aguarde 20 segundos.';
 
             const stream = canvas.captureStream(30);
             const chunks = [];
-            promoMediaRecorder = new MediaRecorder(stream);
-            promoMediaRecorder.ondataavailable = ev => {
-                if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+            let mimeType = 'video/webm;codecs=vp9';
+            let ext = 'webm';
+
+            if (!MediaRecorder.isTypeSupported(mimeType)) {
+                mimeType = 'video/webm';
+            }
+            if (MediaRecorder.isTypeSupported('video/mp4')) {
+                mimeType = 'video/mp4';
+                ext = 'mp4';
+            }
+
+            try {
+                promoMediaRecorder = new MediaRecorder(stream, { mimeType });
+            } catch (e) {
+                promoMediaRecorder = new MediaRecorder(stream);
+            }
+
+            promoMediaRecorder.ondataavailable = (e) => {
+                if (e.data && e.data.size > 0) chunks.push(e.data);
             };
+
             promoMediaRecorder.onstop = () => {
                 recBadge.classList.add('hidden');
+                const blob = new Blob(chunks, { type: promoMediaRecorder.mimeType || mimeType });
+                promoRecordedBlob = blob;
+
+                if (promoRecordedBlobUrl) URL.revokeObjectURL(promoRecordedBlobUrl);
+                promoRecordedBlobUrl = URL.createObjectURL(blob);
+
+                const slug = promoVideoCompany.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'empresa';
+                downloadBtn.href = promoRecordedBlobUrl;
+                downloadBtn.download = `video-${slug}.${ext}`;
+
+                barEl.style.width = '100%';
+                statusEl.textContent = 'Vídeo pronto! Baixe no dispositivo e poste onde quiser.';
+                shareActions.classList.remove('hidden');
                 startBtn.disabled = false;
                 startBtn.classList.remove('opacity-60', 'cursor-not-allowed');
-                if (chunks.length > 0) {
-                    const blob = new Blob(chunks, { type: promoMediaRecorder.mimeType || 'video/webm' });
-                    promoRecordedBlob = blob;
-                    promoRecordedBlobUrl = URL.createObjectURL(blob);
-                    downloadBtn.href = promoRecordedBlobUrl;
-                    shareActions.classList.remove('hidden');
-                    statusEl.textContent = 'Vídeo pronto! Baixe no botão abaixo.';
-                    showToast('Vídeo gerado com sucesso!');
-                }
+                showToast('Vídeo promocional gerado com sucesso!');
             };
+
+            promoMediaRecorder.start();
 
             const durationMs = 20000;
             const startTime = performance.now();
-            promoMediaRecorder.start(200);
 
-            function loop(now) {
+            function step(now) {
                 const elapsed = now - startTime;
-                const progress = Math.min(1, elapsed / durationMs);
+                const progress = Math.min(elapsed / durationMs, 1);
+                const sec = Math.min(Math.ceil(elapsed / 1000), 20);
+
+                if (secLabel) secLabel.textContent = sec;
+                if (barEl) barEl.style.width = `${(progress * 100).toFixed(1)}%`;
+
                 drawPromoVideoFrame(progress);
-                const pct = Math.round(progress * 100);
-                barEl.style.width = `${pct}%`;
-                secLabel.textContent = Math.min(20, Math.floor(elapsed / 1000));
-                statusEl.textContent = `Renderizando vídeo (20s)... ${pct}%`;
 
                 if (progress < 1) {
-                    promoVideoAnimId = requestAnimationFrame(loop);
+                    promoVideoAnimId = requestAnimationFrame(step);
                 } else {
-                    promoVideoAnimId = null;
                     if (promoMediaRecorder && promoMediaRecorder.state !== 'inactive') {
                         promoMediaRecorder.stop();
                     }
                 }
             }
-            promoVideoAnimId = requestAnimationFrame(loop);
+
+            promoVideoAnimId = requestAnimationFrame(step);
         }
 
-        // ==================== GERADOR DE VÍDEO PARA DIVULGAR O GUIA ====================
+        // ==================== GERADOR DE VÍDEO DO GUIA ====================
         let guideVideoAnimId = null;
         let guideMediaRecorder = null;
         let guideRecordedBlobUrl = null;
 
         function openGuidePromoVideoModal() {
             stopGuideVideoProcesses();
-            if (guideRecordedBlobUrl) {
-                URL.revokeObjectURL(guideRecordedBlobUrl);
-                guideRecordedBlobUrl = null;
-            }
-
-            const mode = document.getElementById('guide-video-mode')?.value || 'lojistas';
-            const headlineInput = document.getElementById('guide-video-headline');
-            const sublineInput = document.getElementById('guide-video-subline');
-            if (headlineInput && sublineInput) {
-                if (mode === 'lojistas') {
-                    headlineInput.value = 'Sua empresa no topo de Fernandópolis!';
-                    sublineInput.value = 'WhatsApp direto, Cartão NFC/QR e avaliações reais';
-                } else if (mode === 'moradores') {
-                    headlineInput.value = 'Tudo o que você precisa na cidade!';
-                    sublineInput.value = 'Comércios, serviços, mapa e contato direto no WhatsApp';
-                } else {
-                    headlineInput.value = 'Guia Local + Ofertas Selecionadas!';
-                    sublineInput.value = 'Negócios da região e achadinhos em um só lugar';
-                }
-            }
-
             document.getElementById('guide-video-progress-bar').style.width = '0%';
-            document.getElementById('guide-video-status-text').textContent = 'Prévia pronta. Clique em Gravar Vídeo (20s).';
             document.getElementById('guide-video-recording-badge').classList.add('hidden');
             document.getElementById('guide-video-share-actions').classList.add('hidden');
-
-            const startBtn = document.getElementById('btn-start-guide-video');
-            if (startBtn) {
-                startBtn.disabled = false;
-                startBtn.classList.remove('opacity-60', 'cursor-not-allowed');
-            }
-
+            document.getElementById('guide-video-status-text').textContent = 'Prévia pronta. Clique em Gravar Vídeo (20s).';
             document.getElementById('guide-video-modal').classList.remove('hidden');
             drawGuideVideoFrame(0.35);
         }
 
         function closeGuidePromoVideoModal() {
             stopGuideVideoProcesses();
-            if (guideRecordedBlobUrl) {
-                URL.revokeObjectURL(guideRecordedBlobUrl);
-                guideRecordedBlobUrl = null;
-            }
             document.getElementById('guide-video-modal').classList.add('hidden');
         }
 
@@ -4187,13 +4192,11 @@
                 guideVideoAnimId = null;
             }
             if (guideMediaRecorder && guideMediaRecorder.state !== 'inactive') {
-                try {
-                    guideMediaRecorder.stop();
-                } catch (e) {}
+                try { guideMediaRecorder.stop(); } catch (e) {}
             }
         }
 
-        function drawGuideVideoFrame(progress = 0.35) {
+        function drawGuideVideoFrame(progress) {
             const canvas = document.getElementById('guide-video-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
@@ -4201,120 +4204,73 @@
             const H = canvas.height;
             const ig = normalizeInstagramHandle(instagramHandle);
 
-            const mode = document.getElementById('guide-video-mode')?.value || 'lojistas';
-            const headline = (document.getElementById('guide-video-headline')?.value || 'ConectaLocal Guia Comercial').trim();
-            const subline = (document.getElementById('guide-video-subline')?.value || 'Empresas e serviços locais').trim();
+            const headline = (document.getElementById('guide-video-headline')?.value || 'Sua empresa no topo de Fernandópolis!').trim();
+            const subline = (document.getElementById('guide-video-subline')?.value || 'WhatsApp direto, Cartão NFC/QR e avaliações reais').trim();
             const cta = (document.getElementById('guide-video-cta')?.value || 'ACESSE: guiaconectalocal.com.br').trim();
 
-            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-            bgGrad.addColorStop(0, activePalette.hero || '#0f172a');
-            bgGrad.addColorStop(0.55, activePalette.primary || '#4f46e5');
-            bgGrad.addColorStop(1, activePalette.secondary || '#7c3aed');
-            ctx.fillStyle = bgGrad;
+            const grad = ctx.createLinearGradient(0, 0, W, H);
+            grad.addColorStop(0, activePalette.hero || '#0f172a');
+            grad.addColorStop(0.5, activePalette.primary || '#4f46e5');
+            grad.addColorStop(1, activePalette.secondary || '#7c3aed');
+            ctx.fillStyle = grad;
             ctx.fillRect(0, 0, W, H);
 
-            // Topo / Instagram
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-            drawRoundedRect(ctx, 40, 42, W - 80, 46, 23);
+            ctx.fillStyle = 'rgba(255,255,255,0.14)';
+            drawRoundedRect(ctx, 40, 46, W - 80, 48, 24);
             ctx.fill();
 
             ctx.fillStyle = '#ffffff';
             ctx.font = '800 16px Inter, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(`CONECTALOCAL • ${ig.toUpperCase()}`, W / 2, 71);
+            ctx.fillText(`GUIA CONECTALOCAL • ${ig.toUpperCase()}`, W / 2, 76);
 
-            // Card central animado com métricas reais do guia
-            const approvedCount = companies.filter(c => c.status === 'approved').length;
-            const pulseOffset = Math.sin(progress * Math.PI * 4) * 6;
-
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
-            drawRoundedRect(ctx, 36, 125 + pulseOffset * 0.4, W - 72, 370, 32);
-            ctx.fill();
-
-            ctx.fillStyle = '#34d399';
-            ctx.font = '900 17px Inter, sans-serif';
-            ctx.fillText(
-                mode === 'lojistas'
-                    ? 'PARA EMPRESAS & PROFISSIONAIS'
-                    : mode === 'moradores'
-                        ? 'GUIA COMERCIAL COMPLETO'
-                        : 'COMÉRCIO LOCAL + OFERTAS',
-                W / 2,
-                172 + pulseOffset * 0.4
-            );
-
-            // Título principal em até 2 linhas
             ctx.fillStyle = '#ffffff';
-            ctx.font = '900 34px Inter, sans-serif';
-            const words = headline.split(/\s+/);
-            let line1 = '';
-            let line2 = '';
-            words.forEach(w => {
-                if ((line1 + ' ' + w).trim().length <= 22 && !line2) {
-                    line1 = (line1 + ' ' + w).trim();
-                } else {
-                    line2 = (line2 + ' ' + w).trim();
-                }
-            });
-            ctx.fillText(line1 || 'ConectaLocal', W / 2, 235 + pulseOffset * 0.4);
-            if (line2) {
-                ctx.fillText(line2.slice(0, 26), W / 2, 278 + pulseOffset * 0.4);
-            }
+            ctx.font = '900 38px Inter, sans-serif';
+            ctx.fillText('ConectaLocal', W / 2, 165);
 
-            // Subtítulo / benefícios
+            ctx.fillStyle = '#a5f3fc';
+            ctx.font = '700 20px Inter, sans-serif';
+            ctx.fillText('FERNANDÓPOLIS E REGIÃO', W / 2, 202);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 30px Inter, sans-serif';
+            ctx.fillText(headline.slice(0, 32), W / 2, 320);
+
             ctx.fillStyle = '#e2e8f0';
-            ctx.font = '600 19px Inter, sans-serif';
-            ctx.fillText(subline.slice(0, 44), W / 2, 336 + pulseOffset * 0.4);
+            ctx.font = '600 20px Inter, sans-serif';
+            ctx.fillText(subline.slice(0, 42), W / 2, 375);
 
-            // Selo de empresas ativas
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
-            drawRoundedRect(ctx, 74, 385 + pulseOffset * 0.4, W - 148, 64, 20);
+            const activeCount = companies.filter(c => c.status === 'approved').length;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+            drawRoundedRect(ctx, 45, 440, W - 90, 220, 26);
             ctx.fill();
 
             ctx.fillStyle = '#facc15';
-            ctx.font = '800 20px Inter, sans-serif';
-            ctx.fillText(`★ ${approvedCount}+ EMPRESAS & SERVIÇOS ATIVOS`, W / 2, 424 + pulseOffset * 0.4);
+            ctx.font = '900 36px Inter, sans-serif';
+            ctx.fillText(`+${Math.max(activeCount, 12)} EMPRESAS`, W / 2, 515);
 
-            // Lista de 3 vantagens visuais
-            const perks = mode === 'lojistas'
-                ? [
-                    '✓ Página exclusiva + Mapa interativo',
-                    '✓ Cartão NFC & QR Code de Avaliação',
-                    '✓ Botão direto no WhatsApp sem taxa'
-                ]
-                : [
-                    '✓ Encontre serviços e lojas na hora',
-                    '✓ Avaliações reais de clientes locais',
-                    '✓ Fale direto no WhatsApp com 1 clique'
-                ];
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 19px Inter, sans-serif';
+            ctx.fillText('✓ Botão Direto para o WhatsApp', W / 2, 565);
+            ctx.fillText('✓ Cartão NFC & QR Code de Avaliação', W / 2, 602);
+            ctx.fillText('✓ Página Exclusiva com Mapa', W / 2, 639);
 
-            ctx.textAlign = 'left';
-            ctx.font = '700 21px Inter, sans-serif';
-            perks.forEach((p, idx) => {
-                const yPos = 555 + idx * 54;
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
-                drawRoundedRect(ctx, 44, yPos - 30, W - 88, 44, 14);
-                ctx.fill();
-                ctx.fillStyle = '#ffffff';
-                ctx.fillText(p, 64, yPos);
-            });
-
-            // Botão CTA inferior
-            ctx.textAlign = 'center';
+            const pulse = 1 + Math.sin(progress * Math.PI * 6) * 0.02;
+            ctx.save();
+            ctx.translate(W / 2, 835);
+            ctx.scale(pulse, pulse);
             ctx.fillStyle = activePalette.accent || '#10b981';
-            drawRoundedRect(ctx, 36, 805, W - 72, 82, 24);
+            drawRoundedRect(ctx, -(W - 80) / 2, -40, W - 80, 80, 26);
             ctx.fill();
-
-            ctx.fillStyle = '#0f172a';
+            ctx.fillStyle = '#ffffff';
             ctx.font = '900 21px Inter, sans-serif';
-            ctx.fillText(cta.slice(0, 34), W / 2, 854);
+            ctx.fillText(cta.slice(0, 34), 0, 7);
+            ctx.restore();
         }
 
         function startGuideVideoRecording() {
             const canvas = document.getElementById('guide-video-canvas');
-            if (!canvas) return;
-
-            if (typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
+            if (!canvas || typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
                 showToast('Seu navegador não suporta gravação de vídeo.', 'error');
                 return;
             }
@@ -4332,80 +4288,85 @@
             startBtn.classList.add('opacity-60', 'cursor-not-allowed');
             shareActions.classList.add('hidden');
             recBadge.classList.remove('hidden');
+            statusEl.textContent = 'Gravando vídeo do guia... aguarde 20 segundos.';
 
             const stream = canvas.captureStream(30);
             const chunks = [];
-            guideMediaRecorder = new MediaRecorder(stream);
-            guideMediaRecorder.ondataavailable = ev => {
-                if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+            let mimeType = 'video/webm;codecs=vp9';
+            let ext = 'webm';
+            if (!MediaRecorder.isTypeSupported(mimeType)) mimeType = 'video/webm';
+            if (MediaRecorder.isTypeSupported('video/mp4')) {
+                mimeType = 'video/mp4';
+                ext = 'mp4';
+            }
+
+            try {
+                guideMediaRecorder = new MediaRecorder(stream, { mimeType });
+            } catch (e) {
+                guideMediaRecorder = new MediaRecorder(stream);
+            }
+
+            guideMediaRecorder.ondataavailable = (e) => {
+                if (e.data && e.data.size > 0) chunks.push(e.data);
             };
+
             guideMediaRecorder.onstop = () => {
                 recBadge.classList.add('hidden');
+                const blob = new Blob(chunks, { type: guideMediaRecorder.mimeType || mimeType });
+                if (guideRecordedBlobUrl) URL.revokeObjectURL(guideRecordedBlobUrl);
+                guideRecordedBlobUrl = URL.createObjectURL(blob);
+                downloadBtn.href = guideRecordedBlobUrl;
+                downloadBtn.download = `divulgar-guia-conectalocal.${ext}`;
+                barEl.style.width = '100%';
+                statusEl.textContent = 'Vídeo do guia pronto! Baixe e poste nas redes.';
+                shareActions.classList.remove('hidden');
                 startBtn.disabled = false;
                 startBtn.classList.remove('opacity-60', 'cursor-not-allowed');
-                if (chunks.length > 0) {
-                    const blob = new Blob(chunks, { type: guideMediaRecorder.mimeType || 'video/webm' });
-                    if (guideRecordedBlobUrl) URL.revokeObjectURL(guideRecordedBlobUrl);
-                    guideRecordedBlobUrl = URL.createObjectURL(blob);
-                    downloadBtn.href = guideRecordedBlobUrl;
-                    shareActions.classList.remove('hidden');
-                    statusEl.textContent = 'Vídeo do guia pronto para baixar e postar!';
-                    showToast('Vídeo de divulgação do guia gerado!');
-                }
+                showToast('Vídeo de divulgação do guia gravado!');
             };
+
+            guideMediaRecorder.start();
 
             const durationMs = 20000;
             const startTime = performance.now();
-            guideMediaRecorder.start(200);
 
-            function loop(now) {
+            function step(now) {
                 const elapsed = now - startTime;
-                const progress = Math.min(1, elapsed / durationMs);
+                const progress = Math.min(elapsed / durationMs, 1);
+                const sec = Math.min(Math.ceil(elapsed / 1000), 20);
+                if (secLabel) secLabel.textContent = sec;
+                if (barEl) barEl.style.width = `${(progress * 100).toFixed(1)}%`;
                 drawGuideVideoFrame(progress);
-                const pct = Math.round(progress * 100);
-                barEl.style.width = `${pct}%`;
-                secLabel.textContent = Math.min(20, Math.floor(elapsed / 1000));
-                statusEl.textContent = `Gravando vídeo (20s)... ${pct}%`;
-
                 if (progress < 1) {
-                    guideVideoAnimId = requestAnimationFrame(loop);
-                } else {
-                    guideVideoAnimId = null;
-                    if (guideMediaRecorder && guideMediaRecorder.state !== 'inactive') {
-                        guideMediaRecorder.stop();
-                    }
+                    guideVideoAnimId = requestAnimationFrame(step);
+                } else if (guideMediaRecorder && guideMediaRecorder.state !== 'inactive') {
+                    guideMediaRecorder.stop();
                 }
             }
-            guideVideoAnimId = requestAnimationFrame(loop);
+
+            guideVideoAnimId = requestAnimationFrame(step);
         }
 
         function copyGuideVideoCaption() {
-            const headline = (document.getElementById('guide-video-headline')?.value || '').trim();
-            const subline = (document.getElementById('guide-video-subline')?.value || '').trim();
             const ig = normalizeInstagramHandle(instagramHandle);
-            const caption = `${headline}\n${subline}\n\nAcesse: ${SITE_BASE_URL}\nSiga ${ig} para mais novidades!\n\n#ConectaLocal #Fernandopolis #GuiaComercial #EmpreendedorismoLocal`;
+            const caption = `📍 ConectaLocal — O Guia Comercial de Fernandópolis e Região!\n\nEncontre empresas verificadas, fale direto no WhatsApp e veja avaliações reais.\nQuer colocar sua empresa em destaque com Cartão NFC & QR Code?\n\n🌐 Acesse: ${SITE_BASE_URL}\n📲 Siga: ${ig}\n\n#Fernandopolis #GuiaComercial #Empreendedores #NegociosLocais #ConectaLocal`;
             copyTextFallback(caption);
             showToast('Legenda pronta copiada!');
         }
 
         // ==================== INICIALIZAÇÃO ====================
-        window.addEventListener('hashchange', () => {
-            handleUrlHashRouting();
-        });
+        window.addEventListener('hashchange', handleUrlHashRouting);
 
         window.onload = async function () {
-            window.__conectaTabId = 'tab-' + Math.random().toString(36).slice(2, 9);
+            window.__conectaTabId = 'tab-' + Math.random().toString(36).slice(2, 10);
             await loadAllData();
             updateUnlockedBadge();
             renderLogoMarquee();
             renderVitrine();
             renderAffiliateOffers();
             renderAdSenseSlots();
-
-            if (!handleUrlHashRouting()) {
-                updateDefaultCatalogSEO();
-            }
-
+            updateDefaultCatalogSEO();
+            handleUrlHashRouting();
             await initRealtimeCloudSync();
         };
     </script>
