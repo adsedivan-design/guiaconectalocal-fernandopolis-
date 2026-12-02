@@ -1373,7 +1373,7 @@
         const DB_STORE = 'kv_store';
         const STORAGE_KEY_COMPANIES = 'conectalocal_companies_v2';
         const STORAGE_KEY_PAYMENT = 'conectalocal_payment_session_v2';
-        const STORAGE_KEY_REGISTERED_COMPANY_IDS = 'conectalocal_registered_company_ids_v1';
+        const STORAGE_KEY_OWNED_COMPANIES = 'conectalocal_owned_companies_v1';
         const STORAGE_KEY_AFFILIATES = 'conectalocal_affiliates_v2';
         const STORAGE_KEY_ADSENSE = 'conectalocal_adsense_v2';
         const STORAGE_KEY_ADMIN_PASS = 'conectalocal_admin_password_v2';
@@ -1383,4 +1383,3148 @@
         const STORAGE_KEY_PALETTE = 'conectalocal_theme_palette_v1';
         const DEFAULT_ADMIN_PIN = 'Admin@2026';
         const DEFAULT_IG_HANDLE = '@conectalocalfernandopolis';
-        const FALLBACK_COMPANY_IMAGE = '
+        const FALLBACK_COMPANY_IMAGE = 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80';
+
+        const DEFAULT_PALETTE = {
+            primary: '#4f46e5',
+            secondary: '#7c3aed',
+            accent: '#10b981',
+            hero: '#0f172a'
+        };
+
+        const DEFAULT_COMPANIES = [
+            {
+                id: 'comp-1',
+                name: 'Padaria Central & Café',
+                category: 'Alimentação',
+                whatsapp: '5517997472315',
+                address: 'Av. Brasil, 450 - Centro, Fernandópolis - SP',
+                description: 'Pães artesanais quentinhos a cada hora, café especial, bolos caseiros e encomendas para eventos.',
+                image: FALLBACK_COMPANY_IMAGE,
+                link: 'https://www.instagram.com/conectalocalfernandopolis/',
+                plan: 'Destaque Pro',
+                price: 59.90,
+                featured: true,
+                status: 'approved',
+                createdAt: '2026-01-15',
+                crmStatus: 'Ativo / Renovação',
+                crmNotes: 'Cliente destaque na vitrine principal.',
+                reviews: [
+                    {
+                        id: 'rev-1',
+                        author: 'Mariana Silva',
+                        rating: 5,
+                        comment: 'Café excelente e atendimento muito rápido todos os dias.',
+                        date: '2026-02-10'
+                    }
+                ]
+            },
+            {
+                id: 'comp-2',
+                name: 'Clínica Sorriso Vivo',
+                category: 'Saúde & Estética',
+                whatsapp: '5517997472315',
+                address: 'Rua São Paulo, 820 - Jardim América, Fernandópolis - SP',
+                description: 'Odontologia moderna, clareamento dental, implantes e avaliação preventiva com equipe especializada.',
+                image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80',
+                link: 'https://www.instagram.com/conectalocalfernandopolis/',
+                plan: 'Plano Mensal',
+                price: 29.90,
+                featured: false,
+                status: 'approved',
+                createdAt: '2026-01-20',
+                crmStatus: 'Novo Contato',
+                crmNotes: 'Oferecer upgrade para Destaque Pro.',
+                reviews: []
+            }
+        ];
+
+        const DEFAULT_AFFILIATES = [
+            {
+                id: 'aff-1',
+                platform: 'Shopee',
+                price: 'R$ 69,90',
+                title: 'Fone de Ouvido Sem Fio Bluetooth TWS',
+                image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80',
+                url: 'https://shopee.com.br'
+            },
+            {
+                id: 'aff-2',
+                platform: 'Mercado Livre',
+                price: 'R$ 139,00',
+                title: 'Smartwatch Relógio Inteligente IP68',
+                image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80',
+                url: 'https://mercadolivre.com.br'
+            }
+        ];
+
+        const THEME_PRESETS = {
+            indigo: { primary: '#4f46e5', secondary: '#7c3aed', accent: '#10b981', hero: '#0f172a' },
+            emerald: { primary: '#059669', secondary: '#0d9488', accent: '#f59e0b', hero: '#064e3b' },
+            sunset: { primary: '#ea580c', secondary: '#e11d48', accent: '#facc15', hero: '#1e1b4b' },
+            royal: { primary: '#2563eb', secondary: '#0284c7', accent: '#22c55e', hero: '#0f172a' },
+            ruby: { primary: '#e11d48', secondary: '#9333ea', accent: '#10b981', hero: '#18181b' },
+            gold: { primary: '#d97706', secondary: '#b45309', accent: '#10b981', hero: '#111827' }
+        };
+
+        let activePalette = { ...DEFAULT_PALETTE };
+        let pixReceiverKey = '17997472315';
+        let instagramHandle = DEFAULT_IG_HANDLE;
+        let failedAdminAttempts = 0;
+        let adminLockoutUntil = 0;
+        let isAdminLoggedIn = false;
+        let isUploadingImage = false;
+        let hasUnsavedHtmlChanges = false;
+        let companies = [];
+        let affiliateOffers = [];
+        let ownedCompanyIds = [];
+        let adsenseConfig = {
+            top: `<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2254392300715189" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>`,
+            middle: `<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2254392300715189" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>`
+        };
+        let selectedCategory = 'Todas';
+        let selectedAffiliateFilter = 'Todas';
+        let currentViewingCompanyId = null;
+        let paymentSession = { unlocked: false, plan: '', price: 0, featured: false, token: '' };
+        let pendingCheckout = { plan: 'Destaque Pro', price: 59.90, featured: true };
+
+        // ==================== CONTROLE DE PERMISSÃO (ADMIN / EMPRESA CADASTRADA / VISITANTE) ====================
+        function isRegisteredCompanyOwner(companyId) {
+            if (!companyId) return false;
+            return Array.isArray(ownedCompanyIds) && ownedCompanyIds.map(String).includes(String(companyId));
+        }
+
+        function canCompanyGenerateVideo(companyId) {
+            if (isAdminLoggedIn) return true;
+            return isRegisteredCompanyOwner(companyId);
+        }
+
+        function canAccessNfcQrCode(companyId) {
+            if (isAdminLoggedIn) return true;
+            return isRegisteredCompanyOwner(companyId);
+        }
+
+        async function registerOwnedCompany(companyId) {
+            if (!companyId) return;
+            if (!Array.isArray(ownedCompanyIds)) ownedCompanyIds = [];
+            if (!ownedCompanyIds.map(String).includes(String(companyId))) {
+                ownedCompanyIds.push(String(companyId));
+                await dbSetItem(STORAGE_KEY_OWNED_COMPANIES, ownedCompanyIds);
+            }
+        }
+
+        // ==================== UTILITÁRIOS GERAIS & ARMAZENAMENTO ====================
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function sanitizePhone(phone) {
+            const digits = String(phone || '').replace(/\D/g, '');
+            if (!digits) return '5517997472315';
+            if (digits.length === 10 || digits.length === 11) return '55' + digits;
+            return digits;
+        }
+
+        function sanitizeSafeUrl(url, fallback = FALLBACK_COMPANY_IMAGE) {
+            const raw = String(url || '').trim();
+            if (!raw) return fallback;
+            if (raw.startsWith('data:image/')) return raw;
+            if (/^https?:\/\//i.test(raw)) return raw;
+            return fallback;
+        }
+
+        function sanitizeExternalLink(url) {
+            const raw = String(url || '').trim();
+            if (!raw) return '';
+            if (/^https?:\/\//i.test(raw)) return raw;
+            if (/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(raw)) return 'https://' + raw;
+            return '';
+        }
+
+        function formatBRL(value) {
+            const num = Number(value || 0);
+            return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function showToast(message, type = 'success') {
+            const box = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+            if (!box || !msgEl) return;
+
+            msgEl.textContent = message;
+            if (iconEl) {
+                iconEl.className = type === 'error'
+                    ? 'fa-solid fa-circle-exclamation text-rose-400 text-lg'
+                    : 'fa-solid fa-circle-check text-emerald-400 text-lg';
+            }
+            box.classList.remove('hidden');
+            clearTimeout(window._conectaToastTimer);
+            window._conectaToastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3500);
+        }
+
+        function copyTextFallback(text) {
+            const value = String(text || '');
+            if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(value).catch(() => {});
+            }
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = value;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (e) {}
+        }
+
+        function openIndexedDB() {
+            return new Promise((resolve) => {
+                if (!('indexedDB' in window)) {
+                    resolve(null);
+                    return;
+                }
+                try {
+                    const req = indexedDB.open(DB_NAME, 1);
+                    req.onupgradeneeded = () => {
+                        const db = req.result;
+                        if (!db.objectStoreNames.contains(DB_STORE)) {
+                            db.createObjectStore(DB_STORE);
+                        }
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => resolve(null);
+                } catch (e) {
+                    resolve(null);
+                }
+            });
+        }
+
+        async function dbGetItem(key) {
+            try {
+                const rawLocal = localStorage.getItem(key);
+                if (rawLocal !== null) {
+                    return JSON.parse(rawLocal);
+                }
+            } catch (e) {}
+
+            const db = await openIndexedDB();
+            if (!db) return null;
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(DB_STORE, 'readonly');
+                    const store = tx.objectStore(DB_STORE);
+                    const req = store.get(key);
+                    req.onsuccess = () => resolve(req.result !== undefined ? req.result : null);
+                    req.onerror = () => resolve(null);
+                } catch (e) {
+                    resolve(null);
+                }
+            });
+        }
+
+        async function dbSetItem(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {}
+
+            const db = await openIndexedDB();
+            if (!db) return true;
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(DB_STORE, 'readwrite');
+                    const store = tx.objectStore(DB_STORE);
+                    store.put(value, key);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(true);
+                } catch (e) {
+                    resolve(true);
+                }
+            });
+        }
+
+        function applyThemePaletteToDOM(palette) {
+            const merged = { ...DEFAULT_PALETTE, ...(palette || {}) };
+            activePalette = merged;
+
+            const root = document.documentElement;
+            root.style.setProperty('--brand-primary', merged.primary);
+            root.style.setProperty('--brand-primary-dark', merged.primary);
+            root.style.setProperty('--brand-secondary', merged.secondary);
+            root.style.setProperty('--brand-accent', merged.accent);
+            root.style.setProperty('--brand-hero-bg', merged.hero);
+
+            const cleanHex = /^#[0-9a-fA-F]{6}$/.test(merged.primary)
+                ? '%23' + merged.primary.slice(1)
+                : '%234f46e5';
+            const favHref = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='${cleanHex}'/%3E%3Cpath d='M32 14c-8.837 0-16 6.895-16 15.4 0 11.2 16 20.6 16 20.6s16-9.4 16-20.6C48 20.895 40.837 14 32 14zm0 21a5.6 5.6 0 1 1 0-11.2A5.6 5.6 0 0 1 32 35z' fill='%23ffffff'/%3E%3C/svg%3E`;
+            const faviconEl = document.getElementById('dynamic-favicon');
+            const appleFaviconEl = document.getElementById('apple-dynamic-favicon');
+            if (faviconEl) faviconEl.href = favHref;
+            if (appleFaviconEl) appleFaviconEl.href = favHref;
+
+            const hexPrimary = document.getElementById('palette-primary-hex');
+            const pickPrimary = document.getElementById('palette-primary-picker');
+            const hexSecondary = document.getElementById('palette-secondary-hex');
+            const pickSecondary = document.getElementById('palette-secondary-picker');
+            const hexAccent = document.getElementById('palette-accent-hex');
+            const pickAccent = document.getElementById('palette-accent-picker');
+            const hexHero = document.getElementById('palette-hero-hex');
+            const pickHero = document.getElementById('palette-hero-picker');
+            const previewPill = document.getElementById('palette-preview-accent-pill');
+
+            if (hexPrimary) hexPrimary.value = merged.primary;
+            if (pickPrimary) pickPrimary.value = merged.primary;
+            if (hexSecondary) hexSecondary.value = merged.secondary;
+            if (pickSecondary) pickSecondary.value = merged.secondary;
+            if (hexAccent) hexAccent.value = merged.accent;
+            if (pickAccent) pickAccent.value = merged.accent;
+            if (hexHero) hexHero.value = merged.hero;
+            if (pickHero) pickHero.value = merged.hero;
+            if (previewPill) previewPill.style.backgroundColor = merged.accent;
+        }
+
+        function syncPaletteHexToPicker(channel, value) {
+            const clean = String(value || '').trim();
+            if (!/^#[0-9a-fA-F]{6}$/.test(clean)) return;
+            activePalette[channel] = clean;
+            const picker = document.getElementById(`palette-${channel}-picker`);
+            if (picker) picker.value = clean;
+            applyThemePaletteToDOM(activePalette);
+        }
+
+        function syncPalettePickerToHex(channel, value) {
+            const clean = String(value || '').trim();
+            if (!/^#[0-9a-fA-F]{6}$/.test(clean)) return;
+            activePalette[channel] = clean;
+            const hexInput = document.getElementById(`palette-${channel}-hex`);
+            if (hexInput) hexInput.value = clean;
+            applyThemePaletteToDOM(activePalette);
+        }
+
+        // ==================== SINCRONIZAÇÃO EM NUVEM (FIRESTORE) ====================
+        let cloudDb = null;
+        let cloudDocRef = null;
+        let cloudAppId = 'conectalocal-fernandopolis';
+        let cloudSyncReady = false;
+        let isApplyingCloudSnapshot = false;
+        let cloudUnsubscribe = null;
+
+        async function initRealtimeCloudSync() {
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    return;
+                }
+                const firebaseConfig = typeof __firebase_config === 'string'
+                    ? JSON.parse(__firebase_config)
+                    : __firebase_config;
+                if (!firebaseConfig || !firebaseConfig.projectId) return;
+
+                cloudAppId = (typeof __app_id !== 'undefined' && __app_id) ? String(__app_id) : 'conectalocal-fernandopolis';
+
+                const [{ initializeApp }, { getAuth, signInAnonymously, signInWithCustomToken }, { getFirestore, doc, setDoc, onSnapshot }] = await Promise.all([
+                    import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+                    import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+                    import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+                ]);
+
+                const app = initializeApp(firebaseConfig, 'ConectaLocalCloudApp');
+                const auth = getAuth(app);
+                cloudDb = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                if (!auth.currentUser) return;
+
+                cloudDocRef = doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'conectalocal_state', 'main');
+                cloudSyncReady = true;
+
+                if (cloudUnsubscribe) {
+                    try { cloudUnsubscribe(); } catch (e) {}
+                }
+
+                cloudUnsubscribe = onSnapshot(cloudDocRef, (snapshot) => {
+                    if (!snapshot.exists()) {
+                        pushStateToCloud();
+                        return;
+                    }
+                    const remote = snapshot.data();
+                    if (!remote || remote.__lastWriterTab === window.__conectaTabId) return;
+
+                    isApplyingCloudSnapshot = true;
+                    try {
+                        if (Array.isArray(remote.companies)) {
+                            companies = remote.companies;
+                            dbSetItem(STORAGE_KEY_COMPANIES, companies);
+                        }
+                        if (Array.isArray(remote.affiliateOffers)) {
+                            affiliateOffers = remote.affiliateOffers;
+                            dbSetItem(STORAGE_KEY_AFFILIATES, affiliateOffers);
+                        }
+                        if (remote.adsenseConfig && typeof remote.adsenseConfig === 'object') {
+                            adsenseConfig = remote.adsenseConfig;
+                            dbSetItem(STORAGE_KEY_ADSENSE, adsenseConfig);
+                        }
+                        if (remote.activePalette && typeof remote.activePalette === 'object') {
+                            applyThemePaletteToDOM(remote.activePalette);
+                            dbSetItem(STORAGE_KEY_PALETTE, activePalette);
+                        }
+                        if (remote.pixReceiverKey) {
+                            pixReceiverKey = String(remote.pixReceiverKey);
+                            dbSetItem(STORAGE_KEY_PIX_KEY, pixReceiverKey);
+                        }
+                        if (remote.instagramHandle) {
+                            instagramHandle = normalizeInstagramHandle(remote.instagramHandle);
+                            dbSetItem(STORAGE_KEY_IG_HANDLE, instagramHandle);
+                            applyInstagramHandleUI();
+                        }
+
+                        renderLogoMarquee();
+                        renderVitrine();
+                        renderAffiliateOffers();
+                        renderAdSenseSlots();
+                        updateDefaultCatalogSEO();
+
+                        if (currentViewingCompanyId) {
+                            const updatedComp = companies.find(c => String(c.id) === String(currentViewingCompanyId));
+                            if (updatedComp) {
+                                openCompanyProfile(currentViewingCompanyId, false);
+                            }
+                        }
+                        if (isAdminLoggedIn) {
+                            renderAdminView();
+                        }
+                    } finally {
+                        isApplyingCloudSnapshot = false;
+                    }
+                }, (err) => {
+                    console.warn('Erro ao ouvir sincronização em tempo real:', err);
+                });
+            } catch (err) {
+                console.warn('Sincronização em nuvem indisponível neste ambiente:', err);
+            }
+        }
+
+        async function pushStateToCloud() {
+            if (!cloudSyncReady || !cloudDocRef || isApplyingCloudSnapshot) return;
+            try {
+                const { setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+                await setDoc(cloudDocRef, {
+                    companies,
+                    affiliateOffers,
+                    adsenseConfig,
+                    activePalette,
+                    pixReceiverKey,
+                    instagramHandle,
+                    updatedAt: Date.now(),
+                    __lastWriterTab: window.__conectaTabId || 'tab'
+                }, { merge: true });
+            } catch (err) {
+                console.warn('Falha ao enviar atualização para a nuvem:', err);
+            }
+        }
+
+        async function applyThemePreset(presetKey) {
+            const preset = THEME_PRESETS[presetKey];
+            if (!preset) return;
+            applyThemePaletteToDOM(preset);
+            await dbSetItem(STORAGE_KEY_PALETTE, activePalette);
+            hasUnsavedHtmlChanges = true;
+            updateAdminStorageBanner();
+            showToast('Tema de cores aplicado e salvo!');
+        }
+
+        async function handleSaveCustomPalette(event) {
+            event.preventDefault();
+            await dbSetItem(STORAGE_KEY_PALETTE, activePalette);
+            hasUnsavedHtmlChanges = true;
+            updateAdminStorageBanner();
+            showToast('Paleta personalizada salva com sucesso!');
+        }
+
+        async function resetThemePaletteToDefault() {
+            applyThemePaletteToDOM(DEFAULT_PALETTE);
+            await dbSetItem(STORAGE_KEY_PALETTE, activePalette);
+            hasUnsavedHtmlChanges = true;
+            updateAdminStorageBanner();
+            showToast('Paleta restaurada para o padrão!');
+        }
+
+        // ==================== COMPRESSÃO DE IMAGEM ====================
+        async function compressImageToDataURL(file, maxWidth = 640, quality = 0.72) {
+            if (window.createImageBitmap) {
+                try {
+                    const bitmap = await createImageBitmap(file);
+                    let width = bitmap.width;
+                    let height = bitmap.height;
+                    if (width > maxWidth) {
+                        height = Math.round((height * maxWidth) / width);
+                        width = maxWidth;
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.drawImage(bitmap, 0, 0, width, height);
+                    if (typeof bitmap.close === 'function') bitmap.close();
+                    return canvas.toDataURL('image/jpeg', quality);
+                } catch (err) {}
+            }
+
+            return new Promise((resolve, reject) => {
+                const objectUrl = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = function () {
+                    try {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width || 640;
+                        let height = img.height || 480;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, width, height);
+                        URL.revokeObjectURL(objectUrl);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    } catch (e) {
+                        URL.revokeObjectURL(objectUrl);
+                        reject(e);
+                    }
+                };
+                img.onerror = function (e) {
+                    URL.revokeObjectURL(objectUrl);
+                    reject(e);
+                };
+                img.src = objectUrl;
+            });
+        }
+
+        // ==================== SISTEMA DE AVALIAÇÕES POR EMPRESA ====================
+        function getCompanyRatingStats(company) {
+            const list = Array.isArray(company?.reviews) ? company.reviews : [];
+            if (list.length === 0) {
+                return { average: 5.0, count: 0 };
+            }
+            const sum = list.reduce((acc, r) => acc + Math.max(1, Math.min(5, Number(r.rating) || 5)), 0);
+            return {
+                average: sum / list.length,
+                count: list.length
+            };
+        }
+
+        function renderStarsHtml(rating) {
+            const rounded = Math.round(Number(rating) || 0);
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                html += i <= rounded
+                    ? '<i class="fa-solid fa-star text-amber-400"></i>'
+                    : '<i class="fa-regular fa-star text-slate-300"></i>';
+            }
+            return html;
+        }
+
+        function selectReviewRating(stars) {
+            const valInput = document.getElementById('review-rating-value');
+            if (valInput) valInput.value = String(stars);
+            document.querySelectorAll('.review-star-btn').forEach(btn => {
+                const s = Number(btn.getAttribute('data-star'));
+                if (s <= stars) {
+                    btn.classList.remove('text-slate-300');
+                    btn.classList.add('text-amber-400');
+                } else {
+                    btn.classList.remove('text-amber-400');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+        }
+
+        async function handleSubmitCompanyReview(event, companyId) {
+            event.preventDefault();
+            const company = companies.find(c => String(c.id) === String(companyId));
+            if (!company) return;
+
+            const author = document.getElementById('review-author-name')?.value.trim();
+            const comment = document.getElementById('review-comment-text')?.value.trim();
+            const rating = Math.max(1, Math.min(5, Number(document.getElementById('review-rating-value')?.value || 5)));
+
+            if (!author || !comment) {
+                showToast('Preencha seu nome e comentário para avaliar.', 'error');
+                return;
+            }
+
+            if (!Array.isArray(company.reviews)) {
+                company.reviews = [];
+            }
+
+            company.reviews.unshift({
+                id: 'rev-' + Date.now(),
+                author,
+                rating,
+                comment,
+                date: new Date().toISOString().slice(0, 10)
+            });
+
+            await saveCompanies();
+            showToast('Avaliação publicada com sucesso! Obrigado pelo feedback.');
+            openCompanyProfile(companyId, false);
+            renderVitrine();
+        }
+
+        // ==================== INSTAGRAM OFICIAL ====================
+        function normalizeInstagramHandle(raw) {
+            const cleaned = String(raw || '').trim().replace(/^@+/, '').replace(/\s+/g, '');
+            return cleaned ? '@' + cleaned : DEFAULT_IG_HANDLE;
+        }
+
+        function applyInstagramHandleUI() {
+            const ig = normalizeInstagramHandle(instagramHandle);
+            instagramHandle = ig;
+
+            const footerEl = document.getElementById('footer-ig-handle');
+            if (footerEl) footerEl.textContent = ig;
+
+            const adminInput = document.getElementById('admin-instagram-input');
+            if (adminInput && document.activeElement !== adminInput) {
+                adminInput.value = ig;
+            }
+        }
+
+        function syncInstagramHandleFromInput(value) {
+            const raw = String(value || '').trim();
+            instagramHandle = raw ? ('@' + raw.replace(/^@+/, '').replace(/\s+/g, '')) : DEFAULT_IG_HANDLE;
+            const footerEl = document.getElementById('footer-ig-handle');
+            if (footerEl) footerEl.textContent = instagramHandle;
+        }
+
+        async function handleUpdateInstagramHandle(event) {
+            event.preventDefault();
+            const inputVal = document.getElementById('admin-instagram-input')?.value || '';
+            instagramHandle = normalizeInstagramHandle(inputVal);
+            await dbSetItem(STORAGE_KEY_IG_HANDLE, instagramHandle);
+            hasUnsavedHtmlChanges = true;
+            updateAdminStorageBanner();
+            applyInstagramHandleUI();
+            showToast(`Instagram atualizado para ${instagramHandle}!`);
+        }
+
+        // ==================== SEGURANÇA ADMIN ====================
+        function getAdminPassword() {
+            return localStorage.getItem(STORAGE_KEY_ADMIN_PASS) || DEFAULT_ADMIN_PIN;
+        }
+
+        async function hashPasswordSHA256(plainText) {
+            const normalized = String(plainText || '').trim();
+            if (window.crypto && window.crypto.subtle && window.isSecureContext) {
+                try {
+                    const encoder = new TextEncoder();
+                    const data = encoder.encode('ConectaLocalSalt::' + normalized);
+                    const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+                    const hashArray = Array.from(new Uint8Array(hashBuffer));
+                    return 'sha256:' + hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+                } catch (e) {
+                    return 'plain:' + btoa(unescape(encodeURIComponent(normalized)));
+                }
+            }
+            return 'plain:' + btoa(unescape(encodeURIComponent(normalized)));
+        }
+
+        function togglePasswordVisibility(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (!input || !icon) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function evaluateAdminPasswordStrength() {
+            const input = document.getElementById('new-admin-password');
+            const bar = document.getElementById('password-strength-bar');
+            const label = document.getElementById('password-strength-label');
+            if (!input || !bar || !label) return;
+
+            const val = input.value;
+            if (!val) {
+                bar.style.width = '0%';
+                bar.className = 'h-full w-0 bg-slate-400 transition-all duration-300';
+                label.textContent = 'Aguardando';
+                label.className = 'font-extrabold text-slate-400';
+                return;
+            }
+
+            let score = 0;
+            if (val.length >= 8) score++;
+            if (val.length >= 12) score++;
+            if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+
+            if (val.length < 8 || score <= 2) {
+                bar.style.width = '30%';
+                bar.className = 'h-full bg-rose-500 transition-all duration-300';
+                label.textContent = `Fraca (${val.length}/32)`;
+                label.className = 'font-extrabold text-rose-600';
+            } else if (score === 3 || score === 4) {
+                bar.style.width = '70%';
+                bar.className = 'h-full bg-amber-500 transition-all duration-300';
+                label.textContent = `Boa (${val.length}/32)`;
+                label.className = 'font-extrabold text-amber-600';
+            } else {
+                bar.style.width = '100%';
+                bar.className = 'h-full bg-emerald-500 transition-all duration-300';
+                label.textContent = `Muito Forte (${val.length}/32)`;
+                label.className = 'font-extrabold text-emerald-600';
+            }
+        }
+
+        function updateAdminLoginHint() {
+            const hasCustomHash = Boolean(localStorage.getItem(STORAGE_KEY_ADMIN_HASH));
+            const hasLegacyPass = Boolean(localStorage.getItem(STORAGE_KEY_ADMIN_PASS));
+            const hintEl = document.getElementById('admin-login-hint');
+            if (!hintEl) return;
+            if (hasCustomHash || hasLegacyPass) {
+                hintEl.innerHTML = 'Digite a <strong>sua senha pessoal de criador</strong> (8 a 32 dígitos) para acessar o painel.';
+            } else {
+                hintEl.innerHTML = 'Digite a senha de administrador para gerenciar o guia. (Senha inicial: <strong>Admin@2026</strong>)';
+            }
+        }
+
+        // ==================== CARREGAMENTO & PERSISTÊNCIA ====================
+        async function loadAllData() {
+            try {
+                const storedCompanies = await dbGetItem(STORAGE_KEY_COMPANIES);
+                if (Array.isArray(storedCompanies)) {
+                    companies = storedCompanies;
+                } else {
+                    companies = [...DEFAULT_COMPANIES];
+                    await dbSetItem(STORAGE_KEY_COMPANIES, companies);
+                }
+            } catch (e) {
+                companies = [...DEFAULT_COMPANIES];
+            }
+
+            try {
+                const storedOwned = await dbGetItem(STORAGE_KEY_OWNED_COMPANIES);
+                ownedCompanyIds = Array.isArray(storedOwned) ? storedOwned : [];
+            } catch (e) {
+                ownedCompanyIds = [];
+            }
+
+            try {
+                const storedAffiliates = await dbGetItem(STORAGE_KEY_AFFILIATES);
+                if (Array.isArray(storedAffiliates)) {
+                    affiliateOffers = storedAffiliates;
+                } else {
+                    affiliateOffers = [...DEFAULT_AFFILIATES];
+                    await dbSetItem(STORAGE_KEY_AFFILIATES, affiliateOffers);
+                }
+            } catch (e) {
+                affiliateOffers = [...DEFAULT_AFFILIATES];
+            }
+
+            try {
+                const storedAds = await dbGetItem(STORAGE_KEY_ADSENSE);
+                if (storedAds && typeof storedAds === 'object') adsenseConfig = storedAds;
+            } catch (e) {
+                adsenseConfig = { top: '', middle: '' };
+            }
+
+            try {
+                const storedPayment = await dbGetItem(STORAGE_KEY_PAYMENT);
+                if (storedPayment && typeof storedPayment === 'object') paymentSession = storedPayment;
+            } catch (e) {
+                paymentSession = { unlocked: false, plan: '', price: 0, featured: false, token: '' };
+            }
+
+            try {
+                const savedPalette = await dbGetItem(STORAGE_KEY_PALETTE);
+                applyThemePaletteToDOM(savedPalette || DEFAULT_PALETTE);
+            } catch (e) {
+                applyThemePaletteToDOM(DEFAULT_PALETTE);
+            }
+
+            const savedPix = await dbGetItem(STORAGE_KEY_PIX_KEY);
+            if (savedPix) pixReceiverKey = String(savedPix);
+
+            const savedIg = await dbGetItem(STORAGE_KEY_IG_HANDLE);
+            instagramHandle = savedIg ? normalizeInstagramHandle(savedIg) : DEFAULT_IG_HANDLE;
+            applyInstagramHandleUI();
+            updateAdminStorageBanner();
+        }
+
+        function updateAdminStorageBanner() {
+            const banner = document.getElementById('admin-storage-banner');
+            const icon = document.getElementById('admin-storage-icon');
+            const title = document.getElementById('admin-storage-title');
+            const desc = document.getElementById('admin-storage-desc');
+            if (!banner || !icon || !title || !desc) return;
+
+            if (hasUnsavedHtmlChanges) {
+                banner.className = 'bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                icon.className = 'w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0';
+                icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+                title.className = 'text-xs sm:text-sm font-extrabold text-amber-950';
+                title.textContent = `Você tem alterações salvas neste navegador (${companies.length} empresas cadastradas)`;
+                desc.className = 'text-xs text-amber-800';
+                desc.textContent = 'Clique em "Salvar no Arquivo HTML" para gerar o index.html definitivo com todas as empresas e cores gravadas.';
+            } else {
+                banner.className = 'bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                icon.className = 'w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0';
+                icon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                title.className = 'text-xs sm:text-sm font-extrabold text-emerald-950';
+                title.textContent = `Todas as ${companies.length} empresas estão salvas no navegador`;
+                desc.className = 'text-xs text-emerald-800';
+                desc.textContent = 'Use "Baixar HTML Atualizado" sempre que quiser publicar suas alterações no seu domínio.';
+            }
+        }
+
+        async function saveCompanies() {
+            const ok = await dbSetItem(STORAGE_KEY_COMPANIES, companies);
+            hasUnsavedHtmlChanges = true;
+            updateAdminStorageBanner();
+            renderLogoMarquee();
+            renderVitrine();
+            pushStateToCloud();
+            if (!ok) {
+                showToast('Aviso: salve o backup ou baixe o HTML atualizado para garantir seus dados.', 'error');
+            }
+            return true;
+        }
+
+        async function saveCompaniesData() {
+            return saveCompanies();
+        }
+
+        async function saveAffiliates() {
+            await dbSetItem(STORAGE_KEY_AFFILIATES, affiliateOffers);
+            hasUnsavedHtmlChanges = true;
+            updateAdminStorageBanner();
+            pushStateToCloud();
+            return true;
+        }
+
+        async function savePaymentSession() {
+            await dbSetItem(STORAGE_KEY_PAYMENT, paymentSession);
+        }
+
+        function exportCompaniesBackupJson() {
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                pixReceiverKey,
+                instagramHandle,
+                activePalette,
+                companies,
+                affiliateOffers,
+                adsenseConfig
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup-conectalocal-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Arquivo de backup (.json) baixado com sucesso!');
+        }
+
+        async function importCompaniesBackupJson(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                if (Array.isArray(parsed.companies)) {
+                    companies = parsed.companies;
+                    await saveCompanies();
+                }
+                if (Array.isArray(parsed.affiliateOffers)) {
+                    affiliateOffers = parsed.affiliateOffers;
+                    await saveAffiliates();
+                }
+                if (parsed.activePalette) {
+                    applyThemePaletteToDOM(parsed.activePalette);
+                    await dbSetItem(STORAGE_KEY_PALETTE, activePalette);
+                }
+                if (parsed.pixReceiverKey) {
+                    pixReceiverKey = String(parsed.pixReceiverKey);
+                    await dbSetItem(STORAGE_KEY_PIX_KEY, pixReceiverKey);
+                }
+                if (parsed.instagramHandle) {
+                    instagramHandle = normalizeInstagramHandle(parsed.instagramHandle);
+                    await dbSetItem(STORAGE_KEY_IG_HANDLE, instagramHandle);
+                    applyInstagramHandleUI();
+                }
+                renderAdminView();
+                renderAffiliateOffers();
+                showToast(`Backup restaurado! ${companies.length} empresas carregadas.`);
+            } catch (err) {
+                showToast('Arquivo de backup inválido.', 'error');
+            } finally {
+                event.target.value = '';
+            }
+        }
+
+        function exportUpdatedHtmlFile() {
+            try {
+                const docClone = document.documentElement.cloneNode(true);
+                const scripts = docClone.querySelectorAll('script');
+                scripts.forEach(sc => {
+                    if (sc.textContent && sc.textContent.includes('const DEFAULT_COMPANIES =')) {
+                        const serializedCompanies = JSON.stringify(companies, null, 4).replace(/<\/script>/gi, '<\\/script>');
+                        const serializedAffiliates = JSON.stringify(affiliateOffers, null, 4).replace(/<\/script>/gi, '<\\/script>');
+                        const serializedIg = JSON.stringify(normalizeInstagramHandle(instagramHandle)).replace(/<\/script>/gi, '<\\/script>');
+                        const serializedPix = JSON.stringify(String(pixReceiverKey || '17997472315')).replace(/<\/script>/gi, '<\\/script>');
+                        const serializedPalette = JSON.stringify(activePalette, null, 4).replace(/<\/script>/gi, '<\\/script>');
+                        sc.textContent = sc.textContent
+                            .replace(/const DEFAULT_COMPANIES = \[[\s\S]*?\];/, () => `const DEFAULT_COMPANIES = ${serializedCompanies};`)
+                            .replace(/const DEFAULT_AFFILIATES = \[[\s\S]*?\];/, () => `const DEFAULT_AFFILIATES = ${serializedAffiliates};`)
+                            .replace(/const DEFAULT_IG_HANDLE = '[^']*';/, () => `const DEFAULT_IG_HANDLE = ${serializedIg};`)
+                            .replace(/let pixReceiverKey = '[^']*';/, () => `let pixReceiverKey = ${serializedPix};`)
+                            .replace(/const DEFAULT_PALETTE = \{[\s\S]*?\};/, () => `const DEFAULT_PALETTE = ${serializedPalette};`);
+                    }
+                });
+
+                const htmlOutput = '<!DOCTYPE html>\n' + docClone.outerHTML;
+                const blob = new Blob([htmlOutput], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                hasUnsavedHtmlChanges = false;
+                updateAdminStorageBanner();
+                showToast('Arquivo index.html pronto para subir no GitHub!');
+            } catch (err) {
+                showToast('Erro ao gerar o arquivo HTML: ' + (err?.message || 'tente novamente.'), 'error');
+            }
+        }
+
+        function copyCurrentPageLink() {
+            const href = window.location.href || `${SITE_BASE_URL}/`;
+            copyTextFallback(href);
+            showToast('Link da página copiado!');
+        }
+
+        function openQuickCodeExportModal() {
+            const modal = document.getElementById('quick-code-export-modal');
+            const textarea = document.getElementById('quick-code-export-textarea');
+            if (!modal || !textarea) return;
+            textarea.value = `const DEFAULT_COMPANIES = ${JSON.stringify(companies, null, 4)};`;
+            modal.classList.remove('hidden');
+        }
+
+        function copyQuickCompaniesCode() {
+            const textarea = document.getElementById('quick-code-export-textarea');
+            if (!textarea) return;
+            copyTextFallback(textarea.value);
+            showToast('Bloco DEFAULT_COMPANIES copiado!');
+        }
+
+        // ==================== SEO DINÂMICO ====================
+        function updateDefaultCatalogSEO() {
+            const approved = companies.filter(c => c.status === 'approved');
+            document.title = 'ConectaLocal — Guia Comercial, Empresas e Serviços em Fernandópolis e Região';
+
+            const schemaEl = document.getElementById('seo-schema-jsonld');
+            if (schemaEl) {
+                const itemList = {
+                    '@context': 'https://schema.org',
+                    '@type': 'ItemList',
+                    'name': 'Empresas Cadastradas no ConectaLocal',
+                    'url': `${SITE_BASE_URL}/`,
+                    'numberOfItems': approved.length,
+                    'itemListElement': approved.map((comp, idx) => ({
+                        '@type': 'ListItem',
+                        'position': idx + 1,
+                        'item': {
+                            '@type': 'LocalBusiness',
+                            'name': comp.name,
+                            'description': comp.description,
+                            'telephone': '+' + sanitizePhone(comp.whatsapp),
+                            'address': comp.address,
+                            'url': getCompanyShareUrl(comp.id)
+                        }
+                    }))
+                };
+                schemaEl.textContent = JSON.stringify(itemList);
+            }
+        }
+
+        function updateCompanyPageSEO(comp) {
+            if (!comp) return;
+            document.title = `${comp.name} (${comp.category}) — ConectaLocal Guia Comercial`;
+        }
+
+        // ==================== NAVEGAÇÃO ====================
+        function navigateTo(viewName, companyId = null) {
+            const views = ['vitrine', 'empresa', 'planos', 'cadastro', 'admin'];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.add('hidden');
+            });
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-50', 'text-indigo-700');
+                btn.classList.add('text-slate-600');
+            });
+
+            document.querySelectorAll('.mob-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-50', 'text-indigo-700');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+
+            const activeNav = document.getElementById(`nav-${viewName}`);
+            if (activeNav) {
+                activeNav.classList.add('bg-indigo-50', 'text-indigo-700');
+                activeNav.classList.remove('text-slate-600');
+            }
+
+            const activeMob = document.getElementById(`mob-${viewName}`);
+            if (activeMob) {
+                activeMob.classList.add('bg-indigo-50', 'text-indigo-700');
+                activeMob.classList.remove('bg-slate-100', 'text-slate-600');
+            }
+
+            const targetView = document.getElementById(`view-${viewName}`);
+            if (targetView) targetView.classList.remove('hidden');
+
+            if (viewName === 'vitrine') {
+                currentViewingCompanyId = null;
+                if (window.location.hash) {
+                    try {
+                        history.replaceState(null, '', window.location.pathname + window.location.search);
+                    } catch (e) {}
+                }
+                renderLogoMarquee();
+                renderVitrine();
+                renderAffiliateOffers();
+                renderAdSenseSlots();
+                updateDefaultCatalogSEO();
+            } else if (viewName === 'empresa' && companyId) {
+                openCompanyProfile(companyId, false);
+            } else if (viewName === 'cadastro') {
+                syncCadastroViewState();
+            } else if (viewName === 'admin') {
+                if (window.location.hash !== '#admin') {
+                    try {
+                        history.replaceState(null, '', '#admin');
+                    } catch (e) {}
+                }
+                updateAdminLoginHint();
+                renderAdminView();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleUrlHashRouting() {
+            const hash = window.location.hash || '';
+            if (hash === '#admin') {
+                navigateTo('admin');
+                return true;
+            }
+            if (hash.startsWith('#empresa/')) {
+                const rawPath = hash.replace('#empresa/', '');
+                const [encodedId, subAction] = rawPath.split('/');
+                const compId = decodeURIComponent(encodedId || '');
+                const exists = companies.find(c => String(c.id) === String(compId));
+                if (exists) {
+                    openCompanyProfile(compId, false, subAction === 'avaliar');
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // ==================== VITRINE PÚBLICA & MARQUEE ====================
+        function renderLogoMarquee() {
+            const container = document.getElementById('companies-logo-marquee');
+            if (!container) return;
+
+            const approved = companies.filter(c => c.status === 'approved');
+            if (approved.length === 0) {
+                container.innerHTML = '<span class="text-xs text-slate-400 px-4">Cadastre sua empresa para aparecer aqui!</span>';
+                return;
+            }
+
+            const loopItems = [...approved, ...approved, ...approved];
+            container.innerHTML = loopItems.map(comp => `
+                <button type="button" data-company-id="${escapeHtml(comp.id)}" class="js-open-company-card shrink-0 flex items-center gap-3 bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-2xl px-3.5 py-2 transition-all group">
+                    <img src="${sanitizeSafeUrl(comp.image)}" alt="Logo ${escapeHtml(comp.name)}" onerror="this.src='${FALLBACK_COMPANY_IMAGE}'" class="w-9 h-9 rounded-xl object-cover border border-slate-200">
+                    <div class="text-left">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs font-bold text-slate-800 group-hover:text-indigo-700">${escapeHtml(comp.name)}</span>
+                            ${comp.featured ? '<i class="fa-solid fa-star text-[10px] text-amber-500"></i>' : ''}
+                        </div>
+                        <span class="block text-[10px] text-slate-500">${escapeHtml(comp.category)}</span>
+                    </div>
+                </button>
+            `).join('');
+
+            container.querySelectorAll('.js-open-company-card').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    openCompanyProfile(btn.getAttribute('data-company-id'));
+                });
+            });
+        }
+
+        function renderVitrine() {
+            const approved = companies.filter(c => c.status === 'approved');
+            approved.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+
+            const categories = ['Todas', ...new Set(approved.map(c => c.category))];
+            const filtersEl = document.getElementById('category-filters');
+            if (filtersEl) {
+                filtersEl.innerHTML = categories.map(cat => {
+                    const active = selectedCategory === cat;
+                    return `
+                        <button type="button" data-category="${escapeHtml(cat)}" class="js-category-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all ${active ? 'bg-indigo-600 text-white shadow-2xs' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
+                            ${escapeHtml(cat)}
+                        </button>
+                    `;
+                }).join('');
+
+                filtersEl.querySelectorAll('.js-category-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selectedCategory = btn.getAttribute('data-category') || 'Todas';
+                        renderVitrine();
+                    });
+                });
+            }
+
+            const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+            const filtered = approved.filter(comp => {
+                const matchCategory = selectedCategory === 'Todas' || comp.category === selectedCategory;
+                const matchQuery = !query ||
+                    comp.name.toLowerCase().includes(query) ||
+                    comp.description.toLowerCase().includes(query) ||
+                    comp.category.toLowerCase().includes(query) ||
+                    (comp.address && comp.address.toLowerCase().includes(query));
+                return matchCategory && matchQuery;
+            });
+
+            const countEl = document.getElementById('results-count');
+            if (countEl) countEl.textContent = filtered.length;
+
+            const grid = document.getElementById('companies-grid');
+            const emptyState = document.getElementById('empty-state');
+            if (!grid || !emptyState) return;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(c => {
+                const safeId = escapeHtml(c.id);
+                const safeName = escapeHtml(c.name);
+                const safeCategory = escapeHtml(c.category);
+                const safeAddress = escapeHtml(c.address || 'Fernandópolis - SP');
+                const safeDesc = escapeHtml(c.description);
+                const safeImg = sanitizeSafeUrl(c.image);
+                const waPhone = sanitizePhone(c.whatsapp);
+                const waText = encodeURIComponent(`Olá ${c.name}! Encontrei sua empresa no ConectaLocal Guia Comercial.`);
+                const ratingStats = getCompanyRatingStats(c);
+
+                return `
+                    <article class="bg-white rounded-3xl border ${c.featured ? 'border-indigo-300 ring-2 ring-indigo-500/10' : 'border-slate-200'} overflow-hidden shadow-2xs hover:shadow-lg transition-all flex flex-col justify-between group">
+                        <div>
+                            <div class="relative h-48 bg-slate-100 overflow-hidden cursor-pointer js-open-company-card" data-company-id="${safeId}">
+                                <img src="${safeImg}" onerror="this.src='${FALLBACK_COMPANY_IMAGE}'" alt="${safeName}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                ${c.featured ? `
+                                    <span class="brand-gradient-pill absolute top-3 left-3 bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-[10px] font-extrabold px-3 py-1 rounded-full shadow-sm">
+                                        <i class="fa-solid fa-star text-amber-300 mr-1"></i> DESTAQUE
+                                    </span>
+                                ` : ''}
+                                <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-xs text-slate-900 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-2xs flex items-center gap-1">
+                                    <i class="fa-solid fa-star text-amber-400"></i>
+                                    <span>${ratingStats.average.toFixed(1).replace('.', ',')}</span>
+                                    <span class="text-slate-400 font-semibold">(${ratingStats.count})</span>
+                                </span>
+                                <span class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-xs text-white text-[11px] font-semibold px-3 py-1 rounded-lg">
+                                    ${safeCategory}
+                                </span>
+                            </div>
+
+                            <div class="p-5">
+                                <h3 data-company-id="${safeId}" class="js-open-company-card font-extrabold text-lg text-slate-900 group-hover:text-indigo-700 transition-colors cursor-pointer mb-1">
+                                    ${safeName}
+                                </h3>
+                                <div data-company-id="${safeId}" class="js-open-company-card inline-flex items-center gap-1.5 text-xs mb-2.5 cursor-pointer hover:opacity-80" title="Ver ou enviar avaliação">
+                                    <span class="flex items-center gap-0.5 text-[11px]">${renderStarsHtml(ratingStats.average)}</span>
+                                    <span class="font-bold text-slate-700">${ratingStats.average.toFixed(1).replace('.', ',')}</span>
+                                    <span class="text-slate-400">(${ratingStats.count > 0 ? ratingStats.count + (ratingStats.count === 1 ? ' avaliação' : ' avaliações') : 'Seja o 1º a avaliar'})</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-3 flex items-start gap-1.5">
+                                    <i class="fa-solid fa-location-dot text-indigo-600 mt-0.5 shrink-0"></i>
+                                    <span>${safeAddress}</span>
+                                </p>
+                                <p class="text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                                    ${safeDesc}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center gap-2">
+                            <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl text-center shadow-2xs transition-colors flex items-center justify-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                            </a>
+                            <button type="button" data-company-id="${safeId}" class="js-open-company-card py-2.5 px-3.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-xl transition-colors">
+                                Ver Página
+                            </button>
+                            ${isAdminLoggedIn ? `
+                                <button type="button" onclick="openAdminCompanyModal('${safeId}')" class="py-2.5 px-3 bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold rounded-xl transition-colors" title="Edição Rápida">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            grid.querySelectorAll('.js-open-company-card').forEach(el => {
+                el.addEventListener('click', () => {
+                    openCompanyProfile(el.getAttribute('data-company-id'));
+                });
+            });
+        }
+
+        function resetFilters() {
+            selectedCategory = 'Todas';
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) searchInput.value = '';
+            renderVitrine();
+        }
+
+        // ==================== PÁGINA EXCLUSIVA DA EMPRESA ====================
+        function openCompanyProfile(companyId, pushHash = true, focusReviewForm = false) {
+            const company = companies.find(c => String(c.id) === String(companyId));
+            if (!company) {
+                showToast('Empresa não encontrada.', 'error');
+                navigateTo('vitrine');
+                return;
+            }
+
+            currentViewingCompanyId = company.id;
+
+            ['vitrine', 'planos', 'cadastro', 'admin'].forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.add('hidden');
+            });
+
+            const profileView = document.getElementById('view-empresa');
+            if (profileView) profileView.classList.remove('hidden');
+
+            if (pushHash) {
+                try {
+                    const targetHash = focusReviewForm
+                        ? `#empresa/${encodeURIComponent(company.id)}/avaliar`
+                        : `#empresa/${encodeURIComponent(company.id)}`;
+                    history.replaceState(null, '', targetHash);
+                } catch (e) {}
+            }
+
+            updateCompanyPageSEO(company);
+
+            const allowVideo = canCompanyGenerateVideo(company.id);
+            const allowNfcQr = canAccessNfcQrCode(company.id);
+
+            const headerActionsEl = document.getElementById('company-header-actions');
+            if (headerActionsEl) {
+                headerActionsEl.innerHTML = `
+                    <button type="button" onclick="copyCompanyShareUrl()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-4 py-2 rounded-xl transition-colors">
+                        <i class="fa-solid fa-link"></i> Copiar Link da Página
+                    </button>
+                    <button type="button" onclick="shareCompanyOnWhatsApp()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl shadow-2xs transition-colors">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Compartilhar
+                    </button>
+                    ${allowVideo ? `
+                        <button type="button" onclick="openPromoVideoModal('${escapeHtml(company.id)}')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 px-4 py-2 rounded-xl shadow-2xs transition-colors">
+                            <i class="fa-solid fa-film"></i> Gerar Vídeo Reels/Status
+                        </button>
+                    ` : ''}
+                `;
+            }
+
+            const safeName = escapeHtml(company.name);
+            const safeCategory = escapeHtml(company.category);
+            const safeAddress = escapeHtml(company.address || 'Fernandópolis - SP');
+            const safeDesc = escapeHtml(company.description);
+            const safeImg = sanitizeSafeUrl(company.image);
+            const waPhone = sanitizePhone(company.whatsapp);
+            const waText = encodeURIComponent(`Olá ${company.name}! Vi sua página no ConectaLocal Guia Comercial e gostaria de mais informações.`);
+            const externalLink = sanitizeExternalLink(company.link);
+            const mapQuery = encodeURIComponent(company.address || 'Fernandópolis - SP');
+            const shareUrl = getCompanyShareUrl(company.id);
+
+            const ratingStats = getCompanyRatingStats(company);
+            const companyReviews = Array.isArray(company.reviews) ? company.reviews : [];
+            const reviewsListHtml = companyReviews.length === 0
+                ? `<div class="p-5 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">Ainda não há avaliações escritas para esta empresa. Seja o primeiro a avaliar no Guia ConectaLocal!</div>`
+                : companyReviews.map(rev => `
+                    <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-full bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shadow-2xs">
+                                    ${escapeHtml(String(rev.author || 'C').charAt(0).toUpperCase())}
+                                </span>
+                                <div>
+                                    <span class="font-bold text-xs text-slate-900 block">${escapeHtml(rev.author)}</span>
+                                    <span class="text-[10px] text-emerald-700 font-semibold"><i class="fa-solid fa-circle-check mr-0.5"></i> Avaliou no Guia ConectaLocal</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[11px] flex items-center gap-0.5">${renderStarsHtml(rev.rating)}</span>
+                                <span class="text-[10px] text-slate-400">${escapeHtml(rev.date || '')}</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed mt-1">${escapeHtml(rev.comment)}</p>
+                    </div>
+                `).join('');
+
+            const starCounts = [5, 4, 3, 2, 1].map(starVal => {
+                const total = companyReviews.filter(r => Math.round(Number(r.rating) || 0) === starVal).length;
+                const pct = ratingStats.count > 0 ? Math.round((total / ratingStats.count) * 100) : (starVal === 5 ? 100 : 0);
+                return { starVal, total, pct };
+            });
+
+            const container = document.getElementById('company-profile-container');
+            if (!container) return;
+
+            container.innerHTML = `
+                <div class="relative h-64 sm:h-80 bg-slate-900">
+                    <img src="${safeImg}" onerror="this.src='${FALLBACK_COMPANY_IMAGE}'" alt="${safeName}" class="w-full h-full object-cover opacity-85">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6 text-white">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold">${safeCategory}</span>
+                            ${company.featured ? '<span class="px-3 py-1 rounded-full bg-amber-400 text-amber-950 text-xs font-extrabold"><i class="fa-solid fa-star mr-1"></i> Empresa Verificada</span>' : ''}
+                            <span class="px-3 py-1 rounded-full bg-slate-900/80 border border-white/15 text-white text-xs font-extrabold flex items-center gap-1.5">
+                                <i class="fa-solid fa-star text-amber-400"></i>
+                                <span>${ratingStats.average.toFixed(1).replace('.', ',')}</span>
+                                <span class="text-slate-300 font-medium">(${ratingStats.count} ${ratingStats.count === 1 ? 'avaliação' : 'avaliações'})</span>
+                            </span>
+                        </div>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">${safeName}</h1>
+                        <p class="text-xs sm:text-sm text-slate-200 mt-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-emerald-400"></i> ${safeAddress}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 mb-2">Sobre a Empresa & Serviços</h2>
+                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line">${safeDesc}</p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" class="flex-1 py-4 px-5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 text-sm">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> Falar no WhatsApp Agora
+                            </a>
+                            ${externalLink ? `
+                                <a href="${escapeHtml(externalLink)}" target="_blank" rel="noopener noreferrer" class="py-4 px-5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl transition-colors flex items-center justify-center gap-2 text-sm">
+                                    <i class="fa-solid fa-globe"></i> Instagram / Site
+                                </a>
+                            ` : ''}
+                        </div>
+
+                        <!-- SEÇÃO DE AVALIAÇÕES DOS CLIENTES (ESTILO GOOGLE) -->
+                        <div id="company-reviews-section" class="pt-6 border-t border-slate-200 space-y-5">
+                            <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <div>
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold uppercase mb-1">
+                                            <i class="fa-solid fa-shield-check"></i> Avaliações Verificadas • Guia ConectaLocal
+                                        </span>
+                                        <h3 class="text-base font-extrabold text-slate-900">Avaliações dos Clientes</h3>
+                                        <p class="text-xs text-slate-500">Nota média baseada em avaliações reais no Guia ConectaLocal</p>
+                                    </div>
+                                    <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 px-4 py-2.5 rounded-2xl">
+                                        <span class="text-3xl font-black text-slate-900">${ratingStats.average.toFixed(1).replace('.', ',')}</span>
+                                        <div>
+                                            <div class="text-amber-400 text-xs leading-none mb-1">${renderStarsHtml(ratingStats.average)}</div>
+                                            <span class="text-[11px] font-bold text-slate-600">${ratingStats.count} ${ratingStats.count === 1 ? 'avaliação' : 'avaliações'}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Barras de Distribuição Estilo Google (5 a 1 estrela) -->
+                                <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                                    ${starCounts.map(row => `
+                                        <div class="flex items-center gap-2.5 text-[11px]">
+                                            <span class="w-4 font-bold text-slate-700 text-right">${row.starVal}</span>
+                                            <i class="fa-solid fa-star text-amber-400 text-[10px]"></i>
+                                            <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                                                <div class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width: ${row.pct}%"></div>
+                                            </div>
+                                            <span class="w-10 text-right font-semibold text-slate-500">${row.total}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Formulário para Nova Avaliação -->
+                            <form id="company-review-form" onsubmit="handleSubmitCompanyReview(event, '${escapeHtml(company.id)}')" class="bg-slate-50 border-2 ${focusReviewForm ? 'border-indigo-500 ring-4 ring-indigo-500/15' : 'border-slate-200'} rounded-2xl p-4 space-y-3">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <span class="text-xs font-extrabold text-slate-800 uppercase">Deixe sua avaliação para ${safeName}</span>
+                                    <div id="review-star-selector" class="flex items-center gap-1.5">
+                                        ${[1, 2, 3, 4, 5].map(star => `
+                                            <button type="button" onclick="selectReviewRating(${star})" data-star="${star}" class="review-star-btn text-xl text-amber-400 hover:scale-110 transition-transform focus:outline-none" title="${star} estrela${star > 1 ? 's' : ''}">
+                                                <i class="fa-solid fa-star"></i>
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                <input type="hidden" id="review-rating-value" value="5">
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <input type="text" id="review-author-name" required maxlength="50" placeholder="Seu nome *" class="sm:col-span-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                                    <input type="text" id="review-comment-text" required maxlength="240" placeholder="Conte como foi seu atendimento *" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                                </div>
+                                <div class="flex justify-end">
+                                    <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shadow-2xs transition-colors">
+                                        <i class="fa-solid fa-paper-plane mr-1"></i> Publicar Avaliação
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Lista de Comentários -->
+                            <div class="space-y-3">
+                                ${reviewsListHtml}
+                            </div>
+                        </div>
+
+                        <!-- Mapa de Localização -->
+                        <div class="pt-4">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-map-location-dot text-indigo-600"></i> Localização no Mapa
+                                </h3>
+                                <a href="https://www.google.com/maps/search/?api=1&query=${mapQuery}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-indigo-600 hover:underline">
+                                    Abrir no Google Maps / Traçar Rota →
+                                </a>
+                            </div>
+                            <div class="rounded-2xl overflow-hidden border border-slate-200 h-60 bg-slate-100">
+                                <iframe
+                                    title="Mapa de ${safeName}"
+                                    width="100%"
+                                    height="100%"
+                                    style="border:0"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    src="https://maps.google.com/maps?q=${mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Lateral -->
+                    <div class="lg:col-span-5 space-y-4">
+                        ${allowNfcQr ? `
+                            <!-- CARTÃO NFC & QR CODE (SOMENTE EMPRESA CADASTRADA & ADMIN) -->
+                            <div class="bg-slate-900 text-white rounded-2xl p-5 border border-slate-800 shadow-sm space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+                                        <i class="fa-solid fa-wifi rotate-90"></i> Cartão NFC & QR Code
+                                    </span>
+                                    <span class="text-[10px] font-bold text-slate-400">Exclusivo</span>
+                                </div>
+                                <h4 class="text-sm font-extrabold">Cartão Oficial de Avaliações</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">Acesse o cartão com <strong>NFC e QR Code</strong> vinculado ao <strong>Guia ConectaLocal Fernandópolis</strong> para seus clientes avaliarem na hora.</p>
+                                <button type="button" onclick="openNfcQrModal('${escapeHtml(company.id)}')" class="w-full py-2.5 px-3 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-qrcode"></i> Gerar / Ver Cartão NFC & QR Code
+                                </button>
+                            </div>
+                        ` : ''}
+
+                        <div class="bg-indigo-50/70 rounded-2xl p-5 border border-indigo-200 space-y-3">
+                            <span class="block text-xs font-extrabold text-indigo-900 uppercase">
+                                <i class="fa-solid fa-share-nodes mr-1"></i> Link Exclusivo desta Página
+                            </span>
+                            <p class="text-xs text-indigo-800">Compartilhe este cartão digital com seus clientes e amigos:</p>
+                            <input type="text" readonly value="${escapeHtml(shareUrl)}" class="w-full px-3 py-2 rounded-xl bg-white border border-indigo-200 text-[11px] font-mono text-slate-600 outline-none">
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="copyCompanyShareUrl()" class="py-2.5 px-3 bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold rounded-xl text-xs transition-colors">
+                                    Copiar Link
+                                </button>
+                                <button type="button" onclick="shareCompanyOnWhatsApp()" class="py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs transition-colors">
+                                    Enviar no Whats
+                                </button>
+                            </div>
+                        </div>
+
+                        ${allowVideo ? `
+                            <!-- GERADOR DE VÍDEO (SOMENTE EMPRESA CADASTRADA & ADMIN) -->
+                            <div class="bg-gradient-to-br from-violet-600 to-fuchsia-600 rounded-2xl p-5 text-white shadow-sm space-y-2.5">
+                                <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase bg-white/20 px-2.5 py-0.5 rounded-full">
+                                    <i class="fa-solid fa-film"></i> Divulgação em Vídeo
+                                </span>
+                                <h4 class="text-sm font-extrabold">Vídeo Automático para Redes Sociais</h4>
+                                <p class="text-xs text-violet-100">Gere um vídeo vertical animado com a foto, endereço e WhatsApp desta empresa para postar no Instagram Reels, TikTok ou Status.</p>
+                                <button type="button" onclick="openPromoVideoModal('${escapeHtml(company.id)}')" class="w-full py-2.5 px-3 bg-white hover:bg-violet-50 text-violet-700 font-extrabold rounded-xl text-xs transition-colors shadow-2xs">
+                                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Criar Vídeo Agora
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+
+            if (focusReviewForm) {
+                setTimeout(() => {
+                    const revSection = document.getElementById('company-reviews-section');
+                    if (revSection) revSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    const nameInput = document.getElementById('review-author-name');
+                    if (nameInput) nameInput.focus();
+                }, 150);
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function openCompanyPage(companyId) {
+            openCompanyProfile(companyId, true);
+        }
+
+        function getCompanyShareUrl(companyId, forReview = false) {
+            const origin = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+                ? (window.location.origin + window.location.pathname)
+                : `${SITE_BASE_URL}/`;
+            const suffix = forReview ? '/avaliar' : '';
+            return `${origin}#empresa/${encodeURIComponent(companyId)}${suffix}`;
+        }
+
+        function copyCompanyShareUrl() {
+            if (!currentViewingCompanyId) return;
+            const url = getCompanyShareUrl(currentViewingCompanyId);
+            copyTextFallback(url);
+            showToast('Link exclusivo da empresa copiado!');
+        }
+
+        function shareCompanyOnWhatsApp() {
+            if (!currentViewingCompanyId) return;
+            const comp = companies.find(c => String(c.id) === String(currentViewingCompanyId));
+            const url = getCompanyShareUrl(currentViewingCompanyId);
+            const msg = encodeURIComponent(`Confira a página de *${comp ? comp.name : 'nossa empresa'}* no Guia ConectaLocal:\n${url}`);
+            window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // ==================== MONETIZAÇÃO: ADSENSE & AFILIADOS ====================
+        function renderAdSenseSlots() {
+            const topSlot = document.getElementById('adsense-slot-top');
+            const midSlot = document.getElementById('adsense-slot-middle');
+
+            if (topSlot) {
+                if (adsenseConfig.top && adsenseConfig.top.trim()) {
+                    topSlot.innerHTML = adsenseConfig.top;
+                } else {
+                    topSlot.innerHTML = `
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-1">Publicidade • Google AdSense (728x90)</span>
+                        <p class="text-xs text-slate-500">Espaço reservado para anúncios automáticos do Google AdSense.</p>
+                    `;
+                }
+            }
+
+            if (midSlot) {
+                if (adsenseConfig.middle && adsenseConfig.middle.trim()) {
+                    midSlot.innerHTML = adsenseConfig.middle;
+                } else {
+                    midSlot.innerHTML = `
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-1">Publicidade • Google AdSense (Banner Intermediário)</span>
+                        <p class="text-xs text-slate-500">Espaço reservado para monetização automática.</p>
+                    `;
+                }
+            }
+        }
+
+        // ==================== CARTÃO NFC & QR CODE DE AVALIAÇÃO ====================
+        let activeNfcCompanyId = null;
+
+        function openNfcQrModal(companyId) {
+            if (!canAccessNfcQrCode(companyId)) {
+                showToast('Acesso restrito: apenas a empresa cadastrada ou o administrador pode gerar Cartão NFC e QR Code.', 'error');
+                return;
+            }
+            const comp = companies.find(c => String(c.id) === String(companyId));
+            if (!comp) {
+                showToast('Empresa não encontrada.', 'error');
+                return;
+            }
+            activeNfcCompanyId = comp.id;
+
+            const reviewUrl = getCompanyShareUrl(comp.id, true);
+            document.getElementById('nfc-card-company-name').textContent = comp.name;
+            document.getElementById('nfc-card-company-cat').textContent = `${comp.category} • Fernandópolis - SP`;
+            document.getElementById('nfc-tag-url-input').value = reviewUrl;
+
+            const qrBox = document.getElementById('nfc-card-qrcode-box');
+            if (qrBox) {
+                qrBox.innerHTML = '';
+                if (typeof QRCode !== 'undefined') {
+                    new QRCode(qrBox, {
+                        text: reviewUrl,
+                        width: 152,
+                        height: 152,
+                        colorDark: '#0f172a',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                }
+            }
+
+            document.getElementById('nfc-qrcode-modal').classList.remove('hidden');
+        }
+
+        function closeNfcQrModal() {
+            document.getElementById('nfc-qrcode-modal').classList.add('hidden');
+        }
+
+        function copyNfcReviewLink() {
+            const input = document.getElementById('nfc-tag-url-input');
+            if (!input) return;
+            copyTextFallback(input.value);
+            showToast('Link oficial de avaliação NFC copiado!');
+        }
+
+        function openNfcDirectReviewTest() {
+            if (!activeNfcCompanyId) return;
+            const targetId = activeNfcCompanyId;
+            closeNfcQrModal();
+            openCompanyProfile(targetId, true, true);
+        }
+
+        function downloadNfcCardPng() {
+            const comp = companies.find(c => String(c.id) === String(activeNfcCompanyId));
+            const qrSource = document.querySelector('#nfc-card-qrcode-box canvas') || document.querySelector('#nfc-card-qrcode-box img');
+            if (!comp || !qrSource) {
+                showToast('Não foi possível gerar a imagem do cartão.', 'error');
+                return;
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 640;
+            canvas.height = 920;
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, activePalette.hero || '#0f172a');
+            grad.addColorStop(1, activePalette.primary || '#4f46e5');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#a5b4fc';
+            ctx.font = '800 20px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('CARTÃO NFC & QR CODE • CONECTALOCAL FERNANDÓPOLIS', 320, 74);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 36px Inter, sans-serif';
+            ctx.fillText(comp.name.slice(0, 28), 320, 145);
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '600 22px Inter, sans-serif';
+            ctx.fillText(`${comp.category} • Fernandópolis - SP`, 320, 185);
+
+            ctx.fillStyle = '#ffffff';
+            drawRoundedRect(ctx, 130, 235, 380, 420, 32);
+            ctx.fill();
+
+            ctx.drawImage(qrSource, 165, 265, 310, 310);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '800 20px Inter, sans-serif';
+            ctx.fillText('APROXIME O CELULAR OU ESCANEIE', 320, 622);
+
+            ctx.fillStyle = '#facc15';
+            ctx.font = '900 34px Inter, sans-serif';
+            ctx.fillText('★ ★ ★ ★ ★', 320, 725);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 25px Inter, sans-serif';
+            ctx.fillText('Avalie nossa empresa no', 320, 775);
+            ctx.fillText('Guia ConectaLocal Fernandópolis!', 320, 812);
+
+            const link = document.createElement('a');
+            link.download = `cartao-nfc-qrcode-${comp.id}.png`;
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Arte do Cartão NFC & QR Code baixada!');
+        }
+
+        function setAffiliateFilter(platform) {
+            selectedAffiliateFilter = platform;
+            document.querySelectorAll('.aff-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-slate-900', 'ring-2', 'ring-white');
+                if (btn.id === `aff-filter-${platform}`) {
+                    btn.classList.add('bg-white', 'text-slate-900', 'ring-2', 'ring-white');
+                }
+            });
+            renderAffiliateOffers();
+        }
+
+        function renderAffiliateOffers() {
+            const grid = document.getElementById('affiliate-offers-grid');
+            if (!grid) return;
+
+            const list = selectedAffiliateFilter === 'Todas'
+                ? affiliateOffers
+                : affiliateOffers.filter(o => o.platform === selectedAffiliateFilter);
+
+            if (list.length === 0) {
+                grid.innerHTML = '<p class="text-xs text-slate-300 col-span-full text-center py-6">Nenhuma oferta cadastrada nesta categoria no momento.</p>';
+                return;
+            }
+
+            grid.innerHTML = list.map(offer => {
+                let badgeClass = 'bg-orange-500 text-white';
+                if (offer.platform === 'Mercado Livre') badgeClass = 'bg-yellow-400 text-slate-950';
+                if (offer.platform === 'Lomadee') badgeClass = 'bg-sky-500 text-white';
+                const safeHref = sanitizeExternalLink(offer.url) || 'https://shopee.com.br';
+
+                return `
+                    <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl overflow-hidden flex flex-col justify-between hover:bg-white/15 transition-all">
+                        <div>
+                            <div class="relative h-40 bg-slate-800">
+                                <img src="${sanitizeSafeUrl(offer.image)}" alt="${escapeHtml(offer.title)}" onerror="this.src='${FALLBACK_COMPANY_IMAGE}'" class="w-full h-full object-cover">
+                                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass}">
+                                    ${escapeHtml(offer.platform)}
+                                </span>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-sm font-bold text-white line-clamp-2 mb-2">${escapeHtml(offer.title)}</h3>
+                                <p class="text-lg font-extrabold text-emerald-300">${escapeHtml(offer.price)}</p>
+                            </div>
+                        </div>
+                        <div class="px-4 pb-4">
+                            <a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="block w-full py-2.5 px-3 bg-white hover:bg-amber-300 text-slate-950 font-extrabold text-xs rounded-xl text-center transition-colors">
+                                Ver Oferta na Loja →
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== CHECKOUT PIX + QR CODE DINÂMICO ====================
+        function crc16CCITT(str) {
+            let crc = 0xFFFF;
+            for (let i = 0; i < str.length; i++) {
+                crc ^= str.charCodeAt(i) << 8;
+                for (let j = 0; j < 8; j++) {
+                    if ((crc & 0x8000) !== 0) {
+                        crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+                    } else {
+                        crc = (crc << 1) & 0xFFFF;
+                    }
+                }
+            }
+            return crc.toString(16).toUpperCase().padStart(4, '0');
+        }
+
+        function formatEMVField(id, value) {
+            const len = String(value.length).padStart(2, '0');
+            return `${id}${len}${value}`;
+        }
+
+        function generatePixPayload(rawKey, amount) {
+            const cleanDigits = String(rawKey || '17997472315').replace(/\D/g, '');
+            const formattedKey = (cleanDigits.length === 11 && !String(rawKey).includes('@'))
+                ? `+55${cleanDigits}`
+                : String(rawKey || '17997472315').trim();
+
+            const merchantAccountInfo =
+                formatEMVField('00', 'br.gov.bcb.pix') +
+                formatEMVField('01', formattedKey);
+
+            const amountStr = Number(amount || 0).toFixed(2);
+            const additionalData = formatEMVField('05', 'CONECTALOCAL');
+
+            const payloadWithoutCRC =
+                formatEMVField('00', '01') +
+                formatEMVField('26', merchantAccountInfo) +
+                formatEMVField('52', '0000') +
+                formatEMVField('53', '986') +
+                formatEMVField('54', amountStr) +
+                formatEMVField('58', 'BR') +
+                formatEMVField('59', 'CONECTALOCAL GUIA') +
+                formatEMVField('60', 'FERNANDOPOLIS') +
+                formatEMVField('62', additionalData) +
+                '6304';
+
+            return payloadWithoutCRC + crc16CCITT(payloadWithoutCRC);
+        }
+
+        function openCheckoutModal(planName, price, featured) {
+            pendingCheckout = { plan: planName, price: Number(price), featured: Boolean(featured) };
+
+            document.getElementById('modal-plan-title').textContent = planName;
+            document.getElementById('modal-plan-price').textContent = formatBRL(price);
+            document.getElementById('pix-amount-label').textContent = formatBRL(price);
+            document.getElementById('checkout-pix-key-display').textContent = pixReceiverKey;
+
+            const pixCode = generatePixPayload(pixReceiverKey, price);
+            document.getElementById('pix-copy-code').value = pixCode;
+
+            const qrContainer = document.getElementById('pix-qrcode-canvas');
+            if (qrContainer) {
+                qrContainer.innerHTML = '';
+                if (typeof QRCode !== 'undefined' && pixCode) {
+                    try {
+                        new QRCode(qrContainer, {
+                            text: pixCode,
+                            width: 126,
+                            height: 126,
+                            colorDark: '#0f172a',
+                            colorLight: '#ffffff',
+                            correctLevel: QRCode.CorrectLevel.M
+                        });
+                    } catch (e) {}
+                }
+            }
+
+            const receiptMsg = encodeURIComponent(`Olá! Acabei de fazer o PIX de ${formatBRL(price)} referente ao plano *${planName}* no guiaconectalocal.com.br. Segue o comprovante:`);
+            document.getElementById('pix-receipt-whatsapp').href = `https://wa.me/${sanitizePhone(pixReceiverKey)}?text=${receiptMsg}`;
+
+            switchPaymentMethod('pix');
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function switchPaymentMethod(method) {
+            const pixBox = document.getElementById('payment-pix-box');
+            const cardBox = document.getElementById('payment-card-box');
+            const tabPix = document.getElementById('tab-pix');
+            const tabCard = document.getElementById('tab-card');
+
+            if (method === 'pix') {
+                pixBox.classList.remove('hidden');
+                cardBox.classList.add('hidden');
+                tabPix.className = 'py-2.5 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-bold text-xs flex items-center justify-center gap-2';
+                tabCard.className = 'py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 font-bold text-xs flex items-center justify-center gap-2';
+            } else {
+                pixBox.classList.add('hidden');
+                cardBox.classList.remove('hidden');
+                tabCard.className = 'py-2.5 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-bold text-xs flex items-center justify-center gap-2';
+                tabPix.className = 'py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 font-bold text-xs flex items-center justify-center gap-2';
+            }
+        }
+
+        function copyPixCode() {
+            const code = document.getElementById('pix-copy-code').value;
+            copyTextFallback(code);
+            showToast('Código PIX Copia e Cola copiado!');
+        }
+
+        async function confirmPaymentAndUnlock() {
+            const token = 'PAY-' + Math.floor(100000 + Math.random() * 900000);
+            paymentSession = {
+                unlocked: true,
+                plan: pendingCheckout.plan,
+                price: pendingCheckout.price,
+                featured: pendingCheckout.featured,
+                token: token
+            };
+            await savePaymentSession();
+            closeCheckoutModal();
+            updateUnlockedBadge();
+            showToast('Pagamento confirmado! Formulário de cadastro liberado.');
+            navigateTo('cadastro');
+        }
+
+        function updateUnlockedBadge() {
+            const badge = document.getElementById('badge-unlocked');
+            if (!badge) return;
+            badge.classList.toggle('hidden', !paymentSession.unlocked);
+        }
+
+        // ==================== CADASTRO DE EMPRESA ====================
+        function syncCadastroViewState() {
+            const lockedBox = document.getElementById('cadastro-locked');
+            const unlockedBox = document.getElementById('cadastro-unlocked');
+            if (!lockedBox || !unlockedBox) return;
+
+            if (paymentSession.unlocked) {
+                lockedBox.classList.add('hidden');
+                unlockedBox.classList.remove('hidden');
+                document.getElementById('active-plan-label').textContent = paymentSession.plan || 'Plano Ativo';
+                document.getElementById('active-token-label').textContent = paymentSession.token || 'PAY-ATIVO';
+                const badgeFeat = document.getElementById('preview-badge-featured');
+                if (badgeFeat) badgeFeat.classList.toggle('hidden', !paymentSession.featured);
+            } else {
+                lockedBox.classList.remove('hidden');
+                unlockedBox.classList.add('hidden');
+            }
+        }
+
+        async function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const uploadLabel = document.getElementById('comp-upload-label');
+            isUploadingImage = true;
+            if (uploadLabel) uploadLabel.textContent = 'Otimizando foto...';
+
+            try {
+                const compressedUrl = await compressImageToDataURL(file, 640, 0.72);
+                document.getElementById('preview-img').src = compressedUrl;
+                document.getElementById('comp-image-url').value = compressedUrl;
+                showToast('Imagem otimizada e pronta para salvar!');
+            } catch (err) {
+                showToast('Não foi possível processar esta imagem. Tente outra.', 'error');
+            } finally {
+                isUploadingImage = false;
+                if (uploadLabel) uploadLabel.textContent = 'Enviar Foto do Dispositivo';
+            }
+        }
+
+        function handleImageUrlInput() {
+            const url = sanitizeSafeUrl(document.getElementById('comp-image-url').value.trim(), '');
+            if (url) document.getElementById('preview-img').src = url;
+        }
+
+        function updateLivePreview() {
+            const name = document.getElementById('comp-name').value.trim() || 'Nome da sua Empresa';
+            const cat = document.getElementById('comp-category').value || 'Alimentação';
+            const addr = document.getElementById('comp-address').value.trim() || 'Endereço / Bairro';
+            const desc = document.getElementById('comp-desc').value.trim() || 'A descrição dos seus serviços aparecerá aqui para atrair novos clientes todos os dias.';
+
+            document.getElementById('preview-name').textContent = name;
+            document.getElementById('preview-category').textContent = cat;
+            document.getElementById('preview-address').innerHTML = `<i class="fa-solid fa-location-dot text-indigo-500"></i> ${escapeHtml(addr)}`;
+            document.getElementById('preview-desc').textContent = desc;
+        }
+
+        async function handleCompanySubmit(event) {
+            event.preventDefault();
+            try {
+                if (isUploadingImage) {
+                    showToast('Aguarde 1 segundo enquanto a foto termina de carregar...', 'error');
+                    return;
+                }
+                if (!paymentSession.unlocked) {
+                    showToast('Conclua o pagamento antes de enviar o cadastro.', 'error');
+                    return;
+                }
+
+                const nameVal = (document.getElementById('comp-name')?.value || '').trim();
+                if (!nameVal) {
+                    showToast('Preencha o nome da empresa.', 'error');
+                    return;
+                }
+
+                const newComp = {
+                    id: 'comp-' + Date.now(),
+                    name: nameVal,
+                    category: document.getElementById('comp-category')?.value || 'Alimentação',
+                    whatsapp: sanitizePhone(document.getElementById('comp-whatsapp')?.value || ''),
+                    address: (document.getElementById('comp-address')?.value || '').trim(),
+                    description: (document.getElementById('comp-desc')?.value || '').trim(),
+                    image: sanitizeSafeUrl(document.getElementById('comp-image-url')?.value || ''),
+                    link: sanitizeExternalLink(document.getElementById('comp-link')?.value || ''),
+                    plan: paymentSession.plan || 'Plano Mensal',
+                    price: paymentSession.price || 29.90,
+                    featured: Boolean(paymentSession.featured),
+                    status: 'approved',
+                    createdAt: new Date().toISOString().split('T')[0],
+                    reviews: []
+                };
+
+                companies.unshift(newComp);
+                await registerOwnedCompany(newComp.id);
+                await saveCompanies();
+
+                paymentSession = { unlocked: false, plan: '', price: 0, featured: false, token: '' };
+                await savePaymentSession();
+                updateUnlockedBadge();
+                document.getElementById('company-form').reset();
+                showToast('Empresa cadastrada! Seu Cartão NFC & QR Code e Gerador de Vídeos estão liberados para sua empresa.');
+                openCompanyProfile(newComp.id, true, false);
+                setTimeout(() => openNfcQrModal(newComp.id), 350);
+            } catch (err) {
+                showToast('Erro ao salvar empresa: ' + (err?.message || 'verifique os campos.'), 'error');
+            }
+        }
+
+        // ==================== PAINEL ADMINISTRATIVO ====================
+        async function handleAdminLogin(event) {
+            event.preventDefault();
+            const lockoutMsg = document.getElementById('admin-lockout-msg');
+            const now = Date.now();
+
+            if (adminLockoutUntil > now) {
+                const secs = Math.ceil((adminLockoutUntil - now) / 1000);
+                if (lockoutMsg) {
+                    lockoutMsg.textContent = `Muitas tentativas incorretas. Aguarde ${secs} segundos.`;
+                    lockoutMsg.classList.remove('hidden');
+                }
+                return;
+            }
+
+            const typedPass = (document.getElementById('admin-pin-input').value || '').trim();
+            if (!typedPass) {
+                showToast('Digite a senha de administrador.', 'error');
+                return;
+            }
+
+            const savedHash = localStorage.getItem(STORAGE_KEY_ADMIN_HASH);
+            let isValid = false;
+
+            if (savedHash) {
+                if (savedHash.startsWith('sha256:') || savedHash.startsWith('plain:')) {
+                    const typedHash = await hashPasswordSHA256(typedPass);
+                    isValid = typedHash === savedHash;
+                } else {
+                    isValid = typedPass === getAdminPassword();
+                }
+            } else {
+                isValid = typedPass === getAdminPassword();
+            }
+
+            if (isValid) {
+                failedAdminAttempts = 0;
+                adminLockoutUntil = 0;
+                if (lockoutMsg) lockoutMsg.classList.add('hidden');
+                isAdminLoggedIn = true;
+                document.getElementById('admin-pin-input').value = '';
+                updateAdminStorageBanner();
+                renderAdminView();
+                showToast('Bem-vindo ao Painel do Criador!');
+            } else {
+                failedAdminAttempts++;
+                if (failedAdminAttempts >= 5) {
+                    adminLockoutUntil = Date.now() + 30000;
+                    failedAdminAttempts = 0;
+                }
+                showToast('Senha incorreta. Verifique e tente novamente.', 'error');
+            }
+        }
+
+        function resetAdminPasswordToDefault() {
+            localStorage.removeItem(STORAGE_KEY_ADMIN_HASH);
+            localStorage.removeItem(STORAGE_KEY_ADMIN_PASS);
+            failedAdminAttempts = 0;
+            adminLockoutUntil = 0;
+            updateAdminLoginHint();
+            showToast('Senha restaurada para o padrão: Admin@2026');
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            renderAdminView();
+            navigateTo('vitrine');
+        }
+
+        async function handleUpdateAdminPassword(event) {
+            event.preventDefault();
+            const newPass = (document.getElementById('new-admin-password').value || '').trim();
+            const confirmPass = (document.getElementById('confirm-admin-password').value || '').trim();
+
+            if (newPass.length < 8 || newPass.length > 32) {
+                showToast('A senha deve ter entre 8 e 32 dígitos.', 'error');
+                return;
+            }
+            if (!/[A-Za-z]/.test(newPass) || !/[0-9]/.test(newPass)) {
+                showToast('Inclua pelo menos uma letra e um número na senha.', 'error');
+                return;
+            }
+            if (newPass !== confirmPass) {
+                showToast('As senhas digitadas não coincidem.', 'error');
+                return;
+            }
+
+            const hashed = await hashPasswordSHA256(newPass);
+            localStorage.setItem(STORAGE_KEY_ADMIN_HASH, hashed);
+            localStorage.setItem(STORAGE_KEY_ADMIN_PASS, newPass);
+
+            document.getElementById('new-admin-password').value = '';
+            document.getElementById('confirm-admin-password').value = '';
+            evaluateAdminPasswordStrength();
+            updateAdminLoginHint();
+            showToast('Nova senha salva com sucesso!');
+        }
+
+        async function handleUpdatePixKey(event) {
+            event.preventDefault();
+            const newKey = document.getElementById('admin-pix-key-input').value.trim();
+            if (!newKey) return;
+            pixReceiverKey = newKey;
+            await dbSetItem(STORAGE_KEY_PIX_KEY, pixReceiverKey);
+            hasUnsavedHtmlChanges = true;
+            updateAdminStorageBanner();
+            showToast('Chave PIX recebedora atualizada com sucesso!');
+        }
+
+        function renderAdminView() {
+            const loginBox = document.getElementById('admin-login-box');
+            const dashboard = document.getElementById('admin-dashboard');
+            if (!loginBox || !dashboard) return;
+
+            if (!isAdminLoggedIn) {
+                loginBox.classList.remove('hidden');
+                dashboard.classList.add('hidden');
+                return;
+            }
+
+            loginBox.classList.add('hidden');
+            dashboard.classList.remove('hidden');
+            applyInstagramHandleUI();
+            applyThemePaletteToDOM(activePalette);
+            updateAdminStorageBanner();
+
+            document.getElementById('admin-pix-key-input').value = pixReceiverKey;
+            document.getElementById('adsense-code-top').value = adsenseConfig.top || '';
+            document.getElementById('adsense-code-middle').value = adsenseConfig.middle || '';
+
+            const approvedCount = companies.filter(c => c.status === 'approved').length;
+            const pendingCount = companies.filter(c => c.status === 'pending').length;
+            const totalRevenue = companies.reduce((acc, c) => acc + Number(c.price || 0), 0);
+
+            document.getElementById('stat-total').textContent = companies.length;
+            document.getElementById('stat-approved').textContent = approvedCount;
+            document.getElementById('stat-pending').textContent = pendingCount;
+            document.getElementById('stat-revenue').textContent = formatBRL(totalRevenue);
+
+            const searchFilter = (document.getElementById('admin-search-companies')?.value || '').trim().toLowerCase();
+            const filteredCompanies = companies.filter(c =>
+                !searchFilter ||
+                c.name.toLowerCase().includes(searchFilter) ||
+                c.category.toLowerCase().includes(searchFilter)
+            );
+
+            const listEl = document.getElementById('admin-companies-list');
+            if (listEl) {
+                if (filteredCompanies.length === 0) {
+                    listEl.innerHTML = '<p class="p-6 text-center text-xs text-slate-500">Nenhuma empresa encontrada.</p>';
+                } else {
+                    listEl.innerHTML = filteredCompanies.map(c => {
+                        const rStats = getCompanyRatingStats(c);
+                        return `
+                            <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <img src="${sanitizeSafeUrl(c.image)}" alt="${escapeHtml(c.name)}" onerror="this.src='${FALLBACK_COMPANY_IMAGE}'" class="w-14 h-14 rounded-2xl object-cover border border-slate-200 shrink-0">
+                                    <div class="min-w-0">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(c.name)}</h4>
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.status === 'approved' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+                                                ${c.status === 'approved' ? 'Publicado' : 'Pendente'}
+                                            </span>
+                                            ${c.featured ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-amber-950">Destaque</span>' : ''}
+                                        </div>
+                                        <p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(c.category)} • ${escapeHtml(c.plan)} (${formatBRL(c.price)}) • ⭐ ${rStats.average.toFixed(1).replace('.', ',')} (${rStats.count})</p>
+                                        <p class="text-[11px] text-slate-400 truncate">${escapeHtml(c.address || '')}</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" onclick="openNfcQrModal('${escapeHtml(c.id)}')" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-xl text-xs" title="Cartão NFC e QR Code de Avaliação">
+                                        <i class="fa-solid fa-qrcode mr-1"></i> Cartão NFC/QR
+                                    </button>
+                                    <button type="button" onclick="openPromoVideoModal('${escapeHtml(c.id)}')" class="px-3 py-1.5 bg-fuchsia-50 hover:bg-fuchsia-100 text-fuchsia-700 font-bold rounded-xl text-xs">
+                                        <i class="fa-solid fa-film mr-1"></i> Vídeo
+                                    </button>
+                                    <button type="button" onclick="openCompanyProfile('${escapeHtml(c.id)}')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">
+                                        Ver Página
+                                    </button>
+                                    <button type="button" onclick="openAdminCompanyModal('${escapeHtml(c.id)}')" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-xl text-xs">
+                                        <i class="fa-solid fa-pen-to-square mr-1"></i> Editar
+                                    </button>
+                                    <button type="button" onclick="toggleCompanyStatus('${escapeHtml(c.id)}')" class="px-3 py-1.5 ${c.status === 'approved' ? 'bg-amber-50 text-amber-700 hover:bg-amber-100' : 'bg-emerald-600 text-white hover:bg-emerald-700'} font-bold rounded-xl text-xs">
+                                        ${c.status === 'approved' ? 'Pausar' : 'Aprovar'}
+                                    </button>
+                                    <button type="button" id="btn-del-comp-${escapeHtml(c.id)}" onclick="requestDeleteCompany('${escapeHtml(c.id)}')" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold rounded-xl text-xs transition-all" title="Excluir Empresa">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            renderAdminCrmTable();
+            renderAdminAffiliatesList();
+        }
+
+        function renderAdminCrmTable() {
+            const tbody = document.getElementById('admin-crm-tbody');
+            if (!tbody) return;
+
+            const statusFilter = document.getElementById('crm-status-filter')?.value || 'Todos';
+            const searchFilter = (document.getElementById('admin-search-companies')?.value || '').trim().toLowerCase();
+
+            const rows = companies.filter(c => {
+                const crmStatus = c.crmStatus || 'Novo Contato';
+                const matchStatus = statusFilter === 'Todos' || crmStatus === statusFilter;
+                const matchSearch = !searchFilter ||
+                    c.name.toLowerCase().includes(searchFilter) ||
+                    (c.whatsapp || '').toLowerCase().includes(searchFilter) ||
+                    (c.crmNotes || '').toLowerCase().includes(searchFilter);
+                return matchStatus && matchSearch;
+            });
+
+            if (rows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="py-6 px-4 text-center text-slate-500">Nenhuma empresa encontrada no CRM com este filtro.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = rows.map(c => {
+                const crmStatus = c.crmStatus || 'Novo Contato';
+                const crmNotes = c.crmNotes || '';
+                const phoneDisplay = String(c.whatsapp || '').replace(/^55/, '');
+                return `
+                    <tr class="hover:bg-slate-50/70 align-top">
+                        <td class="py-3.5 px-4">
+                            <div class="font-extrabold text-slate-900">${escapeHtml(c.name)}</div>
+                            <div class="text-[11px] text-slate-500">${escapeHtml(c.category)}</div>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <div class="font-mono font-bold text-slate-800">${escapeHtml(phoneDisplay)}</div>
+                            <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-bold">${escapeHtml(c.plan || 'Plano')}</span>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <select onchange="updateCompanyCrmField('${escapeHtml(c.id)}', 'crmStatus', this.value)" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 outline-none">
+                                <option value="Novo Contato" ${crmStatus === 'Novo Contato' ? 'selected' : ''}>Novo Contato</option>
+                                <option value="Em Negociação" ${crmStatus === 'Em Negociação' ? 'selected' : ''}>Em Negociação</option>
+                                <option value="Ativo / Renovação" ${crmStatus === 'Ativo / Renovação' ? 'selected' : ''}>Ativo / Renovação</option>
+                                <option value="Retornar Depois" ${crmStatus === 'Retornar Depois' ? 'selected' : ''}>Retornar Depois</option>
+                            </select>
+                        </td>
+                        <td class="py-3.5 px-4 min-w-[200px]">
+                            <input type="text" value="${escapeHtml(crmNotes)}" onchange="updateCompanyCrmField('${escapeHtml(c.id)}', 'crmNotes', this.value)" placeholder="Ex: Falar com gestor sobre destaque..." class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">
+                            <button type="button" onclick="contactCompanyFromCrm('${escapeHtml(c.id)}')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-2xs transition-colors">
+                                <i class="fa-brands fa-whatsapp mr-1"></i> Chamar
+                            </button>
+                            <button type="button" onclick="openAdminCompanyModal('${escapeHtml(c.id)}')" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs" title="Editar Empresa">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function updateCompanyCrmField(companyId, field, value) {
+            const comp = companies.find(c => String(c.id) === String(companyId));
+            if (!comp) return;
+            comp[field] = value;
+            await saveCompanies();
+            showToast('CRM atualizado e sincronizado!');
+        }
+
+        function contactCompanyFromCrm(companyId) {
+            const comp = companies.find(c => String(c.id) === String(companyId));
+            if (!comp) return;
+            const templateKey = document.getElementById('crm-template-select')?.value || 'apresentacao';
+            const link = getCompanyShareUrl(comp.id);
+            let msg = '';
+
+            if (templateKey === 'nfc_avaliacoes') {
+                msg = `Olá *${comp.name}*! Tudo bem? Aqui é do *Guia ConectaLocal Fernandópolis*. Preparamos seu *Cartão NFC & QR Code de Avaliação* para seus clientes avaliarem direto na sua página: ${link}`;
+            } else if (templateKey === 'renovacao') {
+                msg = `Olá *${comp.name}*! Seu anúncio no *Guia ConectaLocal* está ativo (${link}). Podemos gerar um vídeo promocional 9:16 exclusivo para o seu Instagram/Status e garantir seu destaque!`;
+            } else {
+                msg = `Olá *${comp.name}*! Tudo bem? Sou do *Guia ConectaLocal Fernandópolis* (${SITE_BASE_URL}). Sua página já está no ar aqui: ${link} — vamos conversar sobre como atrair ainda mais clientes locais?`;
+            }
+
+            window.open(`https://wa.me/${sanitizePhone(comp.whatsapp)}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        let pendingDeleteCompanyId = null;
+        let pendingDeleteTimer = null;
+
+        function requestDeleteCompany(id) {
+            if (pendingDeleteCompanyId === id) {
+                clearTimeout(pendingDeleteTimer);
+                pendingDeleteCompanyId = null;
+                deleteCompany(id);
+                return;
+            }
+            pendingDeleteCompanyId = id;
+            const btn = document.getElementById(`btn-del-comp-${id}`);
+            if (btn) {
+                btn.className = 'px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white font-extrabold rounded-xl text-xs transition-all';
+                btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1"></i> Confirmar';
+            }
+            clearTimeout(pendingDeleteTimer);
+            pendingDeleteTimer = setTimeout(() => {
+                if (pendingDeleteCompanyId === id) {
+                    pendingDeleteCompanyId = null;
+                    renderAdminView();
+                }
+            }, 4000);
+        }
+
+        async function toggleCompanyStatus(id) {
+            const comp = companies.find(c => String(c.id) === String(id));
+            if (!comp) return;
+            comp.status = comp.status === 'approved' ? 'pending' : 'approved';
+            await saveCompanies();
+            renderAdminView();
+            showToast(comp.status === 'approved' ? 'Empresa publicada na vitrine!' : 'Anúncio pausado.');
+        }
+
+        async function deleteCompany(id) {
+            companies = companies.filter(c => String(c.id) !== String(id));
+            await saveCompanies();
+            renderAdminView();
+            showToast('Empresa excluída!');
+        }
+
+        // ==================== MODAL ADMIN: CADASTRAR / EDITAR EMPRESA ====================
+        function openAdminCompanyModal(companyId = null) {
+            const modal = document.getElementById('admin-company-modal');
+            const titleEl = document.getElementById('admin-modal-company-title');
+            const form = document.getElementById('admin-company-form');
+            if (!modal || !form) return;
+
+            form.reset();
+            isUploadingImage = false;
+            document.getElementById('admin-edit-comp-id').value = '';
+            document.getElementById('admin-comp-img-preview').src = FALLBACK_COMPANY_IMAGE;
+
+            if (companyId) {
+                const comp = companies.find(c => String(c.id) === String(companyId));
+                if (comp) {
+                    titleEl.textContent = 'Editar Empresa Cadastrada';
+                    document.getElementById('admin-edit-comp-id').value = comp.id;
+                    document.getElementById('admin-comp-name').value = comp.name;
+                    document.getElementById('admin-comp-category').value = comp.category;
+                    document.getElementById('admin-comp-whatsapp').value = comp.whatsapp;
+                    document.getElementById('admin-comp-address').value = comp.address || '';
+                    document.getElementById('admin-comp-image-url').value = comp.image || '';
+                    document.getElementById('admin-comp-img-preview').src = sanitizeSafeUrl(comp.image);
+                    document.getElementById('admin-comp-desc').value = comp.description;
+                    document.getElementById('admin-comp-plan').value = comp.plan || 'Cortesia Admin';
+                    document.getElementById('admin-comp-status').value = comp.status || 'approved';
+                    document.getElementById('admin-comp-featured').value = comp.featured ? 'true' : 'false';
+                    document.getElementById('admin-comp-link').value = comp.link || '';
+                }
+            } else {
+                titleEl.textContent = 'Cadastrar Nova Empresa';
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeAdminCompanyModal() {
+            document.getElementById('admin-company-modal').classList.add('hidden');
+        }
+
+        async function handleAdminImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const uploadLabel = document.getElementById('admin-upload-label');
+            const submitBtn = document.getElementById('admin-save-comp-submit-btn');
+            isUploadingImage = true;
+            if (uploadLabel) uploadLabel.textContent = 'Otimizando imagem...';
+            if (submitBtn) submitBtn.disabled = true;
+
+            try {
+                const compressedUrl = await compressImageToDataURL(file, 640, 0.72);
+                document.getElementById('admin-comp-img-preview').src = compressedUrl;
+                document.getElementById('admin-comp-image-url').value = compressedUrl;
+                showToast('Imagem otimizada e pronta!');
+            } catch (err) {
+                showToast('Não foi possível ler esta imagem.', 'error');
+            } finally {
+                isUploadingImage = false;
+                if (uploadLabel) uploadLabel.textContent = 'Selecionar Arquivo de Imagem';
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        }
+
+        function handleAdminImageUrlChange() {
+            const url = sanitizeSafeUrl(document.getElementById('admin-comp-image-url').value.trim(), '');
+            if (url) document.getElementById('admin-comp-img-preview').src = url;
+        }
+
+        async function handleAdminSaveCompany(event) {
+            event.preventDefault();
+            if (isUploadingImage) {
+                showToast('Aguarde a imagem terminar de carregar.', 'error');
+                return;
+            }
+
+            const editId = (document.getElementById('admin-edit-comp-id')?.value || '').trim();
+            const nameVal = (document.getElementById('admin-comp-name')?.value || '').trim();
+            if (!nameVal) {
+                showToast('Digite o nome da empresa.', 'error');
+                return;
+            }
+
+            const plan = document.getElementById('admin-comp-plan')?.value || 'Cortesia Admin';
+            let price = 0;
+            if (plan === 'Plano Mensal') price = 29.90;
+            if (plan === 'Destaque Pro') price = 59.90;
+            if (plan === 'Trimestral VIP') price = 149.90;
+
+            const payload = {
+                name: nameVal,
+                category: document.getElementById('admin-comp-category')?.value || 'Alimentação',
+                whatsapp: sanitizePhone(document.getElementById('admin-comp-whatsapp')?.value || ''),
+                address: (document.getElementById('admin-comp-address')?.value || '').trim(),
+                image: sanitizeSafeUrl(document.getElementById('admin-comp-image-url')?.value || ''),
+                description: (document.getElementById('admin-comp-desc')?.value || '').trim(),
+                plan: plan,
+                price: price,
+                status: document.getElementById('admin-comp-status')?.value || 'approved',
+                featured: document.getElementById('admin-comp-featured')?.value === 'true',
+                link: sanitizeExternalLink(document.getElementById('admin-comp-link')?.value || '')
+            };
+
+            if (editId) {
+                const idx = companies.findIndex(c => String(c.id) === String(editId));
+                if (idx !== -1) {
+                    companies[idx] = { ...companies[idx], ...payload };
+                } else {
+                    companies.unshift({ id: editId, ...payload, createdAt: new Date().toISOString().split('T')[0], reviews: [] });
+                }
+            } else {
+                companies.unshift({
+                    id: 'comp-' + Date.now(),
+                    ...payload,
+                    createdAt: new Date().toISOString().split('T')[0],
+                    reviews: []
+                });
+            }
+
+            await saveCompanies();
+            closeAdminCompanyModal();
+            renderAdminView();
+            showToast(editId ? 'Dados da empresa atualizados!' : 'Nova empresa cadastrada!');
+        }
+
+        // ==================== ADMIN: AFILIADOS & ADSENSE ====================
+        function renderAdminAffiliatesList() {
+            const container = document.getElementById('admin-affiliates-list');
+            if (!container) return;
+
+            if (affiliateOffers.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">Nenhuma oferta cadastrada.</p>';
+                return;
+            }
+
+            container.innerHTML = affiliateOffers.map(offer => `
+                <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="${sanitizeSafeUrl(offer.image)}" alt="${escapeHtml(offer.title)}" class="w-10 h-10 rounded-lg object-cover shrink-0">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-extrabold uppercase text-indigo-600">${escapeHtml(offer.platform)} • ${escapeHtml(offer.price)}</span>
+                            <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(offer.title)}</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="deleteAffiliateOffer('${escapeHtml(offer.id)}')" class="p-2 text-rose-600 hover:bg-rose-100 rounded-lg text-xs shrink-0">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        async function handleAddAffiliateOffer(event) {
+            event.preventDefault();
+            const newOffer = {
+                id: 'aff-' + Date.now(),
+                platform: document.getElementById('aff-platform').value,
+                price: document.getElementById('aff-price').value.trim(),
+                title: document.getElementById('aff-title').value.trim(),
+                image: sanitizeSafeUrl(document.getElementById('aff-image').value.trim()),
+                url: sanitizeExternalLink(document.getElementById('aff-url').value.trim()) || 'https://shopee.com.br'
+            };
+
+            affiliateOffers.unshift(newOffer);
+            await saveAffiliates();
+            event.target.reset();
+            renderAdminAffiliatesList();
+            renderAffiliateOffers();
+            showToast('Oferta afiliada adicionada à vitrine!');
+        }
+
+        async function deleteAffiliateOffer(id) {
+            affiliateOffers = affiliateOffers.filter(o => String(o.id) !== String(id));
+            await saveAffiliates();
+            renderAdminAffiliatesList();
+            renderAffiliateOffers();
+            showToast('Oferta removida.');
+        }
+
+        async function handleSaveAdSense(event) {
+            event.preventDefault();
+            adsenseConfig = {
+                top: document.getElementById('adsense-code-top').value,
+                middle: document.getElementById('adsense-code-middle').value
+            };
+            await dbSetItem(STORAGE_KEY_ADSENSE, adsenseConfig);
+            renderAdSenseSlots();
+            showToast('Códigos do Google AdSense salvos!');
+        }
+
+        async function clearAdSense() {
+            adsenseConfig = { top: '', middle: '' };
+            await dbSetItem(STORAGE_KEY_ADSENSE, adsenseConfig);
+            document.getElementById('adsense-code-top').value = '';
+            document.getElementById('adsense-code-middle').value = '';
+            renderAdSenseSlots();
+            showToast('Blocos AdSense restaurados.');
+        }
+
+        let pendingResetDemo = false;
+        let pendingResetDemoTimer = null;
+
+        function requestResetDemoData() {
+            const btn = document.getElementById('btn-reset-demo-data');
+            if (pendingResetDemo) {
+                clearTimeout(pendingResetDemoTimer);
+                pendingResetDemo = false;
+                if (btn) {
+                    btn.className = 'px-4 py-2.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors';
+                    btn.textContent = 'Restaurar Demo';
+                }
+                resetDemoData();
+                return;
+            }
+            pendingResetDemo = true;
+            if (btn) {
+                btn.className = 'px-4 py-2.5 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-xl transition-colors';
+                btn.textContent = 'Confirmar Restauração?';
+            }
+            clearTimeout(pendingResetDemoTimer);
+            pendingResetDemoTimer = setTimeout(() => {
+                pendingResetDemo = false;
+                if (btn) {
+                    btn.className = 'px-4 py-2.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors';
+                    btn.textContent = 'Restaurar Demo';
+                }
+            }, 4000);
+        }
+
+        async function resetDemoData() {
+            companies = [...DEFAULT_COMPANIES];
+            affiliateOffers = [...DEFAULT_AFFILIATES];
+            await saveCompanies();
+            await saveAffiliates();
+            renderAdminView();
+            showToast('Dados de demonstração restaurados!');
+        }
+
+        // ==================== GERADOR DE VÍDEO PROMOCIONAL ====================
+        let promoVideoCompany = null;
+        let promoVideoLoadedImg = null;
+        let promoVideoObjectUrlToRevoke = null;
+        let promoVideoAnimId = null;
+        let promoMediaRecorder = null;
+        let promoRecordedBlobUrl = null;
+        let promoRecordedBlob = null;
+
+        async function loadSafeCanvasImage(url) {
+            if (!url) return null;
+            if (promoVideoObjectUrlToRevoke) {
+                URL.revokeObjectURL(promoVideoObjectUrlToRevoke);
+                promoVideoObjectUrlToRevoke = null;
+            }
+            if (url.startsWith('data:')) {
+                return new Promise(resolve => {
+                    const img = new Image();
+                    img.onload = () => resolve(img);
+                    img.onerror = () => resolve(null);
+                    img.src = url;
+                });
+            }
+            try {
+                const resp = await fetch(url, { mode: 'cors' });
+                if (!resp.ok) return null;
+                const blob = await resp.blob();
+                const objUrl = URL.createObjectURL(blob);
+                promoVideoObjectUrlToRevoke = objUrl;
+                return await new Promise(resolve => {
+                    const img = new Image();
+                    img.onload = () => resolve(img);
+                    img.onerror = () => resolve(null);
+                    img.src = objUrl;
+                });
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function openPromoVideoModal(companyId) {
+            if (!canCompanyGenerateVideo(companyId)) {
+                showToast('Acesso restrito: apenas empresas cadastradas ou o administrador podem gerar vídeos.', 'error');
+                return;
+            }
+            const comp = companies.find(c => String(c.id) === String(companyId));
+            if (!comp) {
+                showToast('Selecione uma empresa para gerar o vídeo.', 'error');
+                return;
+            }
+
+            promoVideoCompany = comp;
+            promoVideoLoadedImg = null;
+            promoRecordedBlob = null;
+            stopPromoVideoProcesses();
+
+            if (promoRecordedBlobUrl) {
+                URL.revokeObjectURL(promoRecordedBlobUrl);
+                promoRecordedBlobUrl = null;
+            }
+
+            document.getElementById('video-modal-subtitle').textContent = `Vídeo vertical 9:16 personalizado para ${comp.name}.`;
+            document.getElementById('video-progress-bar').style.width = '0%';
+            document.getElementById('video-status-text').textContent = 'Pronto! Clique em "Gerar Vídeo Promocional" para gravar.';
+            document.getElementById('video-recording-badge').classList.add('hidden');
+            document.getElementById('video-share-actions').classList.add('hidden');
+
+            const startBtn = document.getElementById('btn-start-video-render');
+            startBtn.disabled = false;
+            startBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+
+            document.getElementById('promo-video-modal').classList.remove('hidden');
+            drawPromoVideoFrame(0.35);
+
+            promoVideoLoadedImg = await loadSafeCanvasImage(comp.image);
+            drawPromoVideoFrame(0.35);
+        }
+
+        function closePromoVideoModal() {
+            stopPromoVideoProcesses();
+            if (promoVideoObjectUrlToRevoke) {
+                URL.revokeObjectURL(promoVideoObjectUrlToRevoke);
+                promoVideoObjectUrlToRevoke = null;
+            }
+            document.getElementById('promo-video-modal').classList.add('hidden');
+        }
+
+        function stopPromoVideoProcesses() {
+            if (promoVideoAnimId) {
+                cancelAnimationFrame(promoVideoAnimId);
+                promoVideoAnimId = null;
+            }
+            if (promoMediaRecorder && promoMediaRecorder.state !== 'inactive') {
+                try {
+                    promoMediaRecorder.stop();
+                } catch (e) {}
+            }
+        }
+
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        function drawPromoVideoFrame(progress) {
+            const canvas = document.getElementById('promo-video-canvas');
+            if (!canvas || !promoVideoCompany) return;
+            const ctx = canvas.getContext('2d');
+            const W = canvas.width;
+            const H = canvas.height;
+            const comp = promoVideoCompany;
+            const ig = normalizeInstagramHandle(instagramHandle);
+
+            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            bgGrad.addColorStop(0, activePalette.hero || '#0f172a');
+            bgGrad.addColorStop(0.55, activePalette.primary || '#1e1b4b');
+            bgGrad.addColorStop(1, activePalette.secondary || '#311042');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+            drawRoundedRect(ctx, 40, 42, W - 80, 46, 23);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 16px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`CONECTALOCAL • ${ig.toUpperCase()}`, W / 2, 71);
+
+            const cardX = 40;
+            const cardY = 112;
+            const cardW = W - 80;
+            const cardH = 380;
+
+            ctx.save();
+            drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 28);
+            ctx.clip();
+
+            if (promoVideoLoadedImg) {
+                const zoom = 1 + progress * 0.15;
+                const iw = promoVideoLoadedImg.width;
+                const ih = promoVideoLoadedImg.height;
+                const scale = Math.max(cardW / iw, cardH / ih) * zoom;
+                const dw = iw * scale;
+                const dh = ih * scale;
+                ctx.drawImage(promoVideoLoadedImg, cardX + (cardW - dw) / 2, cardY + (cardH - dh) / 2, dw, dh);
+            } else {
+                ctx.fillStyle = activePalette.primary || '#4f46e5';
+                ctx.fillRect(cardX, cardY, cardW, cardH);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '800 56px Inter, sans-serif';
+                ctx.fillText(comp.name.slice(0, 2).toUpperCase(), W / 2, cardY + cardH / 2 + 18);
+            }
+            ctx.restore();
+
+            ctx.fillStyle = '#facc15';
+            drawRoundedRect(ctx, 64, 520, 220, 36, 18);
+            ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '800 15px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(comp.category.toUpperCase(), 174, 543);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 32px Inter, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(comp.name.slice(0, 26), 64, 600);
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '500 18px Inter, sans-serif';
+            const rawDesc = comp.description || '';
+            ctx.fillText(rawDesc.slice(0, 44), 64, 642);
+            if (rawDesc.length > 44) {
+                ctx.fillText(rawDesc.slice(44, 88) + (rawDesc.length > 88 ? '...' : ''), 64, 670);
+            }
+
+            ctx.fillStyle = '#a5b4fc';
+            ctx.font = '600 17px Inter, sans-serif';
+            ctx.fillText('📍 ' + (comp.address || 'Fernandópolis - SP').slice(0, 38), 64, 725);
+
+            ctx.fillStyle = activePalette.accent || '#10b981';
+            drawRoundedRect(ctx, 48, 770, W - 96, 78, 22);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 22px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            const cleanWa = String(comp.whatsapp || '').replace(/^55/, '');
+            ctx.fillText(`CHAME NO WHATS: ${cleanWa}`, W / 2, 817);
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '600 15px Inter, sans-serif';
+            ctx.fillText(`guiaconectalocal.com.br • ${ig}`, W / 2, 900);
+        }
+
+        function startPromoVideoRecording() {
+            const canvas = document.getElementById('promo-video-canvas');
+            if (!canvas || !promoVideoCompany) return;
+
+            if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+                showToast('Seu navegador não suporta gravação de vídeo direto.', 'error');
+                return;
+            }
+
+            stopPromoVideoProcesses();
+            if (promoRecordedBlobUrl) {
+                URL.revokeObjectURL(promoRecordedBlobUrl);
+                promoRecordedBlobUrl = null;
+            }
+
+            const startBtn = document.getElementById('btn-start-video-render');
+            const badge = document.getElementById('video-recording-badge');
+            const secEl = document.getElementById('video-progress-sec');
+            const barEl = document.getElementById('video-progress-bar');
+            const statusEl = document.getElementById('video-status-text');
+            const shareBox = document.getElementById('video-share-actions');
+
+            startBtn.disabled = true;
+            startBtn.classList.add('opacity-60', 'cursor-not-allowed');
+            badge.classList.remove('hidden');
+            shareBox.classList.add('hidden');
+            statusEl.textContent = 'Renderizando vídeo de 20 segundos em alta definição...';
+
+            const stream = canvas.captureStream(30);
+            const mimeCandidates = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+            const selectedMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+
+            const chunks = [];
+            try {
+                promoMediaRecorder = selectedMime ? new MediaRecorder(stream, { mimeType: selectedMime }) : new MediaRecorder(stream);
+            } catch (e) {
+                promoMediaRecorder = new MediaRecorder(stream);
+            }
+
+            promoMediaRecorder.ondataavailable = (ev) => {
+                if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+            };
+
+            promoMediaRecorder.onstop = () => {
+                const finalType = promoMediaRecorder.mimeType || 'video/webm';
+                const ext = finalType.includes('mp4') ? 'mp4' : 'webm';
+                const blob = new Blob(chunks, { type: finalType });
+                promoRecordedBlob = blob;
+                promoRecordedBlobUrl = URL.createObjectURL(blob);
+
+                const safeSlug = promoVideoCompany.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                const dlBtn = document.getElementById('btn-download-promo-video');
+                dlBtn.href = promoRecordedBlobUrl;
+                dlBtn.download = `${safeSlug}-conectalocal.${ext}`;
+
+                badge.classList.add('hidden');
+                barEl.style.width = '100%';
+                statusEl.textContent = 'Vídeo pronto! Clique abaixo para baixar no dispositivo.';
+                shareBox.classList.remove('hidden');
+                startBtn.disabled = false;
+                startBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+                showToast('Vídeo promocional gerado com sucesso!');
+            };
+
+            const durationMs = 20000;
+            const startTime = performance.now();
+            promoMediaRecorder.start(200);
+
+            function renderLoop(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / durationMs, 1);
+
+                drawPromoVideoFrame(progress);
+
+                const sec = Math.min(20, Math.floor((elapsed / 1000) + 0.1));
+                secEl.textContent = String(sec);
+                barEl.style.width = `${Math.round(progress * 100)}%`;
+
+                if (progress < 1) {
+                    promoVideoAnimId = requestAnimationFrame(renderLoop);
+                } else {
+                    if (promoMediaRecorder && promoMediaRecorder.state !== 'inactive') {
+                        promoMediaRecorder.stop();
+                    }
+                }
+            }
+
+            promoVideoAnimId = requestAnimationFrame(renderLoop);
+        }
+
+        // ==================== GERADOR DE VÍDEO PARA DIVULGAR O GUIA (ADMIN) ====================
+        let guideVideoAnimId = null;
+        let guideMediaRecorder = null;
+        let guideRecordedBlobUrl = null;
+
+        function openGuidePromoVideoModal() {
+            stopGuideVideoProcesses();
+            if (guideRecordedBlobUrl) {
+                URL.revokeObjectURL(guideRecordedBlobUrl);
+                guideRecordedBlobUrl = null;
+            }
+            document.getElementById('guide-video-progress-bar').style.width = '0%';
+            document.getElementById('guide-video-status-text').textContent = 'Prévia pronta. Clique em Gravar Vídeo (20s).';
+            document.getElementById('guide-video-recording-badge').classList.add('hidden');
+            document.getElementById('guide-video-share-actions').classList.add('hidden');
+            const startBtn = document.getElementById('btn-start-guide-video');
+            if (startBtn) {
+                startBtn.disabled = false;
+                startBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+            }
+            document.getElementById('guide-video-modal').classList.remove('hidden');
+            drawGuideVideoFrame(0.35);
+        }
+
+        function closeGuidePromoVideoModal() {
+            stopGuideVideoProcesses();
+            document.getElementById('guide-video-modal').classList.add('hidden');
+        }
+
+        function stopGuideVideoProcesses() {
+            if (guideVideoAnimId) {
+                cancelAnimationFrame(guideVideoAnimId);
+                guideVideoAnimId = null;
+            }
+            if (guideMediaRecorder && guideMediaRecorder.state !== 'inactive') {
+                try { guideMediaRecorder.stop(); } catch (e) {}
+            }
+        }
+
+        function wrapCanvasLines(ctx, text, maxWidth) {
+            const words = String(text || '').split(/\s+/);
+            const lines = [];
+            let current = '';
+            for (const w of words) {
+                const test = current ? (current + ' ' + w) : w;
+                if (ctx.measureText(test).width > maxWidth && current) {
+                    lines.push(current);
+                    current = w;
+                } else {
+                    current = test;
+                }
+            }
+            if (current) lines.push(current);
+            return lines;
+        }
+
+        function drawGuideVideoFrame(progress) {
+            const canvas = document.getElementById('guide-video-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const W = canvas.width;
+            const H = canvas.height;
+            const ig = normalizeInstagramHandle(instagramHandle);
+
+            const mode = document.getElementById('guide-video-mode')?.value || 'lojistas';
+            const headline = (document.getElementById('guide-video-headline')?.value || 'Sua empresa no topo de Fernandópolis!').trim();
+            const subline = (document.getElementById('guide-video-subline')?.value || 'WhatsApp direto, Cartão NFC/QR e avaliações reais').trim();
+            const ctaText = (document.getElementById('guide-video-cta')?.value || 'ACESSE: guiaconectalocal.com.br').trim();
+
+            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            bgGrad.addColorStop(0, activePalette.hero || '#0f172a');
+            bgGrad.addColorStop(0.55, activePalette.primary || '#4f46e5');
+            bgGrad.addColorStop(1, activePalette.secondary || '#7c3aed');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Círculos animados de fundo
+            const pulse = Math.sin(progress * Math.PI * 4) * 18;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+            ctx.beginPath();
+            ctx.arc(W * 0.85, 160 + pulse, 150, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(W * 0.15, H - 180 - pulse, 170, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Selo Topo
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+            drawRoundedRect(ctx, 42, 44, W - 84, 48, 24);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '800 16px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`GUIA CONECTALOCAL • FERNANDÓPOLIS & REGIÃO`, W / 2, 74);
+
+            // Tag de Objetivo
+            let tagLabel = 'PARA EMPRESAS & AUTÔNOMOS';
+            if (mode === 'moradores') tagLabel = 'GUIA OFICIAL DA CIDADE';
+            if (mode === 'achadinhos') tagLabel = 'GUIA LOCAL + ACHADINHOS';
+
+            ctx.fillStyle = '#facc15';
+            drawRoundedRect(ctx, (W - 310) / 2, 125, 310, 38, 19);
+            ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '900 15px Inter, sans-serif';
+            ctx.fillText(tagLabel, W / 2, 149);
+
+            // Título Principal
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 40px Inter, sans-serif';
+            const titleLines = wrapCanvasLines(ctx, headline, W - 84).slice(0, 3);
+            titleLines.forEach((line, i) => {
+                ctx.fillText(line, W / 2, 225 + i * 50);
+            });
+
+            // Subtítulo
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '600 20px Inter, sans-serif';
+            const subLines = wrapCanvasLines(ctx, subline, W - 90).slice(0, 2);
+            subLines.forEach((line, i) => {
+                ctx.fillText(line, W / 2, 395 + i * 30);
+            });
+
+            // Cartões de Benefícios Animados
+            const cards = mode === 'moradores'
+                ? [
+                    { icon: '🔍', title: 'Encontre Empresas Verificadas', desc: 'Comércio, saúde, delivery e serviços' },
+                    { icon: '💬', title: 'Direto no WhatsApp', desc: 'Sem intermediários ou taxas extras' },
+                    { icon: '⭐', title: 'Avaliações & Mapa na Hora', desc: 'Veja notas reais e trace sua rota' }
+                ]
+                : [
+                    { icon: '🚀', title: 'Página Exclusiva no Google', desc: 'Sua empresa encontrada todos os dias' },
+                    { icon: '📲', title: 'Cartão NFC & QR Code Oficial', desc: 'Avaliações verificadas no balcão' },
+                    { icon: '🎬', title: 'Vídeo Pronto para Reels/Status', desc: 'Divulgação profissional automática' }
+                ];
+
+            cards.forEach((item, idx) => {
+                const y = 475 + idx * 102;
+                const slideOffset = Math.max(0, (1 - Math.min(1, progress * 3 - idx * 0.25)) * 40);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.13)';
+                drawRoundedRect(ctx, 44 + slideOffset, y, W - 88, 86, 22);
+                ctx.fill();
+
+                ctx.textAlign = 'left';
+                ctx.font = '32px Inter, sans-serif';
+                ctx.fillText(item.icon, 68 + slideOffset, y + 54);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '800 20px Inter, sans-serif';
+                ctx.fillText(item.title, 122 + slideOffset, y + 38);
+
+                ctx.fillStyle = '#cbd5e1';
+                ctx.font = '500 15px Inter, sans-serif';
+                ctx.fillText(item.desc, 122 + slideOffset, y + 64);
+            });
+
+            // Botão CTA
+            const btnScale = 1 + Math.sin(progress * Math.PI * 6) * 0.025;
+            ctx.save();
+            ctx.translate(W / 2, 835);
+            ctx.scale(btnScale, btnScale);
+            ctx.fillStyle = activePalette.accent || '#10b981';
+            drawRoundedRect(ctx, -(W - 88) / 2, -38, W - 88, 76, 22);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 20px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(ctaText.slice(0, 32), 0, 7);
+            ctx.restore();
+
+            // Rodapé Instagram
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '700 16px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`Siga ${ig} • ${companies.filter(c => c.status === 'approved').length}+ Empresas Ativas`, W / 2, 916);
+        }
+
+        function startGuideVideoRecording() {
+            const canvas = document.getElementById('guide-video-canvas');
+            if (!canvas) return;
+
+            if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+                showToast('Seu navegador não suporta gravação de vídeo direto.', 'error');
+                return;
+            }
+
+            stopGuideVideoProcesses();
+            if (guideRecordedBlobUrl) {
+                URL.revokeObjectURL(guideRecordedBlobUrl);
+                guideRecordedBlobUrl = null;
+            }
+
+            const startBtn = document.getElementById('btn-start-guide-video');
+            const badge = document.getElementById('guide-video-recording-badge');
+            const secEl = document.getElementById('guide-video-progress-sec');
+            const barEl = document.getElementById('guide-video-progress-bar');
+            const statusEl = document.getElementById('guide-video-status-text');
+            const shareBox = document.getElementById('guide-video-share-actions');
+
+            startBtn.disabled = true;
+            startBtn.classList.add('opacity-60', 'cursor-not-allowed');
+            badge.classList.remove('hidden');
+            shareBox.classList.add('hidden');
+            statusEl.textContent = 'Gravando vídeo promocional do guia (20s)...';
+
+            const stream = canvas.captureStream(30);
+            const mimeCandidates = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+            const selectedMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+
+            const chunks = [];
+            try {
+                guideMediaRecorder = selectedMime ? new MediaRecorder(stream, { mimeType: selectedMime }) : new MediaRecorder(stream);
+            } catch (e) {
+                guideMediaRecorder = new MediaRecorder(stream);
+            }
+
+            guideMediaRecorder.ondataavailable = (ev) => {
+                if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+            };
+
+            guideMediaRecorder.onstop = () => {
+                const finalType = guideMediaRecorder.mimeType || 'video/webm';
+                const ext = finalType.includes('mp4') ? 'mp4' : 'webm';
+                const blob = new Blob(chunks, { type: finalType });
+                guideRecordedBlobUrl = URL.createObjectURL(blob);
+
+                const dlBtn = document.getElementById('btn-download-guide-video');
+                dlBtn.href = guideRecordedBlobUrl;
+                dlBtn.download = `divulgar-guia-conectalocal.${ext}`;
+
+                badge.classList.add('hidden');
+                barEl.style.width = '100%';
+                statusEl.textContent = 'Vídeo do Guia pronto! Baixe ou copie a legenda abaixo.';
+                shareBox.classList.remove('hidden');
+                startBtn.disabled = false;
+                startBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+                showToast('Vídeo de divulgação do Guia gerado!');
+            };
+
+            const durationMs = 20000;
+            const startTime = performance.now();
+            guideMediaRecorder.start(200);
+
+            function loop(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / durationMs, 1);
+                drawGuideVideoFrame(progress);
+
+                secEl.textContent = String(Math.min(20, Math.floor((elapsed / 1000) + 0.1)));
+                barEl.style.width = `${Math.round(progress * 100)}%`;
+
+                if (progress < 1) {
+                    guideVideoAnimId = requestAnimationFrame(loop);
+                } else if (guideMediaRecorder && guideMediaRecorder.state !== 'inactive') {
+                    guideMediaRecorder.stop();
+                }
+            }
+
+            guideVideoAnimId = requestAnimationFrame(loop);
+        }
+
+        function copyGuideVideoCaption() {
+            const ig = normalizeInstagramHandle(instagramHandle);
+            const headline = (document.getElementById('guide-video-headline')?.value || '').trim();
+            const caption = `${headline}\n\n📍 Encontre empresas verificadas, fale direto no WhatsApp e veja avaliações reais em Fernandópolis e região!\n\n👉 Acesse agora: ${SITE_BASE_URL}\n📲 Siga: ${ig}\n\n#Fernandopolis #ConectaLocal #GuiaComercial #ComercioLocal #NoroestePaulista`;
+            copyTextFallback(caption);
+            showToast('Legenda copiada para colar no Reels, TikTok ou Status!');
+        }
+
+        // ==================== INICIALIZAÇÃO ====================
+        window.addEventListener('DOMContentLoaded', async () => {
+            window.__conectaTabId = 'tab-' + Math.random().toString(36).slice(2, 9);
+            await loadAllData();
+            updateUnlockedBadge();
+
+            if (!handleUrlHashRouting()) {
+                renderLogoMarquee();
+                renderVitrine();
+                renderAffiliateOffers();
+                renderAdSenseSlots();
+                updateDefaultCatalogSEO();
+            }
+
+            window.addEventListener('hashchange', handleUrlHashRouting);
+            initRealtimeCloudSync();
+        });
+    </script>
+</body>
+</html>
