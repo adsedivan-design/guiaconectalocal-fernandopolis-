@@ -4,7 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="seo-page-title">ConectaLocal — Guia Comercial, Empresas e Serviços em Fernandópolis e Região</title>
+    <!-- Favicon da aba do navegador (ao lado do nome do site) -->
     <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M32 14c-8.837 0-16 6.895-16 15.4 0 11.2 16 20.6 16 20.6s16-9.4 16-20.6C48 20.895 40.837 14 32 14zm0 21a5.6 5.6 0 1 1 0-11.2A5.6 5.6 0 0 1 32 35z' fill='%23ffffff'/%3E%3C/svg%3E">
+    <link id="apple-dynamic-favicon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M32 14c-8.837 0-16 6.895-16 15.4 0 11.2 16 20.6 16 20.6s16-9.4 16-20.6C48 20.895 40.837 14 32 14zm0 21a5.6 5.6 0 1 1 0-11.2A5.6 5.6 0 0 1 32 35z' fill='%23ffffff'/%3E%3C/svg%3E">
+
+    <!-- SEO Meta Tags -->
+    <meta id="seo-meta-description" name="description" content="Encontre as melhores empresas, comércios, restaurantes, assistência técnica, saúde e prestadores de serviços em Fernandópolis e região. Fale direto no WhatsApp ou cadastre sua empresa!">
+    <meta name="keywords" content="guia comercial, empresas em Fernandópolis, serviços locais, telefone WhatsApp empresas, delivery Fernandópolis, comércio local">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="ConectaLocal Guia Comercial">
+    <meta name="geo.region" content="BR-SP">
+    <meta name="geo.placename" content="Fernandópolis">
+    <meta name="lomadee" content="2324685" />
+    <meta name="google-adsense-account" content="ca-pub-2254392300715189">
+    <link id="seo-canonical-url" rel="canonical" href="https://guiaconectalocal.com.br/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="ConectaLocal Guia Comercial">
+    <meta id="seo-og-title" property="og:title" content="ConectaLocal — Guia Comercial & Serviços em Fernandópolis">
+    <meta id="seo-og-description" property="og:description" content="Descubra empresas verificadas, veja avaliações, localização no mapa e chame direto no WhatsApp sem intermediários.">
+    <meta id="seo-og-image" property="og:image" content="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80">
+    <meta id="seo-og-url" property="og:url" content="https://guiaconectalocal.com.br/">
+
+    <!-- JSON-LD -->
+    <script id="seo-schema-jsonld" type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "ConectaLocal Guia Comercial",
+      "url": "https://guiaconectalocal.com.br/",
+      "description": "Guia comercial e marketplace de serviços locais com contato direto via WhatsApp.",
+      "inLanguage": "pt-BR"
+    }
+    </script>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -28,47 +62,32 @@
             --brand-accent: #10b981;
             --brand-hero-bg: #0f172a;
         }
-
         body {
             font-family: 'Inter', sans-serif;
             background-color: #f8fafc;
             color: #0f172a;
-            overflow-x: hidden;
         }
-
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        .fade-in {
-            animation: fadeIn 0.25s ease-in-out;
-        }
-
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .fade-in { animation: fadeIn 0.25s ease-in-out; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
         @keyframes marqueeScroll {
             0% { transform: translateX(0%); }
             100% { transform: translateX(-50%); }
         }
-
         .animate-marquee {
             display: flex;
             width: max-content;
             animation: marqueeScroll 32s linear infinite;
         }
-
         .animate-marquee:hover {
             animation-play-state: paused;
         }
 
-        /* Variáveis dinâmicas da paleta de cores */
+        /* Variáveis Dinâmicas da Paleta de Cores */
         .bg-indigo-600 { background-color: var(--brand-primary) !important; }
         .hover\:bg-indigo-700:hover,
         .hover\:bg-indigo-600:hover { background-color: var(--brand-primary-dark) !important; }
@@ -78,11 +97,9 @@
         .border-indigo-500 { border-color: var(--brand-primary) !important; }
         .bg-indigo-50 { background-color: color-mix(in srgb, var(--brand-primary) 10%, #ffffff) !important; }
         .bg-indigo-100 { background-color: color-mix(in srgb, var(--brand-primary) 16%, #ffffff) !important; }
-
         .brand-gradient-pill {
             background-image: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary)) !important;
         }
-
         .brand-hero-surface {
             background: radial-gradient(circle at top right, color-mix(in srgb, var(--brand-primary) 42%, transparent), transparent 55%),
                         radial-gradient(circle at bottom left, color-mix(in srgb, var(--brand-accent) 24%, transparent), transparent 55%),
@@ -133,13 +150,13 @@
             <!-- Menu Secundário Mobile -->
             <div class="flex md:hidden items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar">
                 <button type="button" onclick="navigateTo('vitrine')" id="mob-vitrine" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700">
-                    Explorar Empresas
+                    Explorar
                 </button>
                 <button type="button" onclick="navigateTo('planos')" id="mob-planos" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100">
-                    Anunciar Empresa
+                    Planos & Anunciar
                 </button>
                 <button type="button" onclick="navigateTo('cadastro')" id="mob-cadastro" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100">
-                    Cadastrar Anúncio
+                    Cadastrar Página
                 </button>
             </div>
         </div>
@@ -151,12 +168,12 @@
         <!-- 1. VIEW: VITRINE PÚBLICA -->
         <section id="view-vitrine" class="fade-in">
 
-            <!-- Faixa Animada Contínua com Empresas Parceiras -->
+            <!-- SLIDE CONTÍNUO COM LOGOTIPOS DAS EMPRESAS -->
             <div class="bg-white border-b border-slate-200 py-3.5 overflow-hidden relative">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-2 flex items-center justify-between">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        Empresas Parceiras em Destaque • Fernandópolis e Região
+                        Empresas Parceiras em Destaque
                     </span>
                 </div>
                 <div class="relative w-full overflow-hidden">
@@ -181,7 +198,7 @@
                     <div class="bg-white p-2 rounded-2xl shadow-xl max-w-2xl mx-auto flex flex-col sm:flex-row gap-2">
                         <div class="flex-1 flex items-center px-3 gap-2.5 text-slate-700">
                             <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
-                            <input type="text" id="search-input" oninput="renderVitrine()" placeholder="Busque por nome, categoria ou bairro em Fernandópolis..." class="w-full py-2.5 text-sm sm:text-base focus:outline-none bg-transparent placeholder-slate-400">
+                            <input type="text" id="search-input" onkeyup="renderVitrine()" placeholder="Ex: Pizzaria, Celular, Dentista, Reforma..." class="w-full py-2.5 text-sm sm:text-base focus:outline-none bg-transparent placeholder-slate-400">
                         </div>
                         <button type="button" onclick="renderVitrine()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm sm:text-base shadow-sm">
                             Buscar Agora
@@ -189,6 +206,11 @@
                     </div>
                 </div>
             </header>
+
+            <!-- ESPAÇO ADSENSE TOPO -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+                <div id="adsense-slot-top" class="bg-white border border-dashed border-slate-300 rounded-2xl p-4 text-center relative overflow-hidden"></div>
+            </div>
 
             <!-- Filtros e Grid de Empresas -->
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -214,15 +236,20 @@
                     </button>
                 </div>
 
+                <!-- ESPAÇO ADSENSE INTERMEDIÁRIO -->
+                <div class="my-12">
+                    <div id="adsense-slot-middle" class="bg-white border border-dashed border-slate-300 rounded-2xl p-4 text-center relative overflow-hidden"></div>
+                </div>
+
                 <!-- VITRINE DE AFILIADOS -->
-                <div class="mt-14 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-3xl p-6 sm:p-8 text-white shadow-lg border border-slate-700/60">
+                <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-3xl p-6 sm:p-8 text-white shadow-lg border border-slate-700/60">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-700/80">
                         <div>
                             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold mb-2">
                                 <i class="fa-solid fa-fire"></i> Achadinhos & Ofertas Parceiras
                             </div>
-                            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Achadinhos & Ofertas Parceiras</h2>
-                            <p class="text-slate-300 text-xs sm:text-sm mt-1">Ofertas selecionadas na Shopee, Mercado Livre e lojas parceiras Lomadee.</p>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Promoções Selecionadas para Você</h2>
+                            <p class="text-slate-300 text-xs sm:text-sm mt-1">Ofertas oficiais verificadas na Shopee, Mercado Livre e lojas parceiras Lomadee.</p>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
@@ -246,7 +273,7 @@
             </div>
         </section>
 
-        <!-- 1.5 VIEW: PÁGINA EXCLUSIVA DA EMPRESA (VISITANTE: SEM GERADOR DE VÍDEO OU CARTÃO NFC/QR) -->
+        <!-- 1.5 VIEW: PÁGINA EXCLUSIVA DA EMPRESA (COM AVALIAÇÕES + MAPA) -->
         <section id="view-empresa" class="hidden fade-in py-8 sm:py-12 px-4 max-w-5xl mx-auto">
             <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <button type="button" onclick="navigateTo('vitrine')" class="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-indigo-600 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-2xs transition-colors">
@@ -270,11 +297,11 @@
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider">Para Empresas e Autônomos</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-3">Divulgue sua página e receba clientes todos os dias</h2>
-                <p class="text-slate-600 text-sm sm:text-base">Escolha um plano abaixo. Assim que o pagamento for confirmado, o formulário de cadastro com foto e prévia ao vivo é liberado automaticamente.</p>
+                <p class="text-slate-600 text-sm sm:text-base">Escolha um plano abaixo. Assim que o pagamento for confirmado, o formulário de cadastro com foto e link direto é liberado automaticamente.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-                <!-- Plano Mensal -->
+                <!-- Plano Básico -->
                 <div class="bg-white rounded-3xl border border-slate-200 p-7 flex flex-col justify-between shadow-2xs hover:shadow-md transition-shadow">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -298,7 +325,7 @@
                     </button>
                 </div>
 
-                <!-- Destaque Pro -->
+                <!-- Plano Destaque -->
                 <div class="bg-white rounded-3xl border-2 border-indigo-600 p-7 flex flex-col justify-between shadow-xl relative">
                     <div class="brand-gradient-pill absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-bold px-4 py-1 rounded-full shadow-sm">
                         MAIS ESCOLHIDO
@@ -316,7 +343,7 @@
                         <ul class="space-y-3 text-sm text-slate-700 mb-8">
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-600"></i> <strong>Topo da página inicial</strong></li>
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-600"></i> <strong>Selo "Empresa Destaque"</strong></li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-600"></i> Faixa animada de parceiros</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-600"></i> Logo no carrossel animado</li>
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-600"></i> Avaliações ConectaLocal + WhatsApp</li>
                         </ul>
                     </div>
@@ -325,7 +352,7 @@
                     </button>
                 </div>
 
-                <!-- Trimestral VIP -->
+                <!-- Plano Trimestral -->
                 <div class="bg-white rounded-3xl border border-slate-200 p-7 flex flex-col justify-between shadow-2xs hover:shadow-md transition-shadow">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -359,7 +386,7 @@
                 </div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">Cadastro Exclusivo Pós-Pagamento</h2>
                 <p class="text-slate-600 max-w-lg mx-auto mb-8 text-sm sm:text-base">
-                    Para cadastrar sua empresa com foto, descrição e link de contato na vitrine, primeiro escolha um plano e conclua o pagamento via PIX. O formulário será liberado na hora!
+                    Para cadastrar sua empresa com foto, descrição e link de contato na vitrine, primeiro escolha um plano e conclua o pagamento. O formulário será liberado na hora!
                 </p>
                 <div class="flex flex-col sm:flex-row justify-center gap-3">
                     <button type="button" onclick="navigateTo('planos')" class="px-6 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-sm transition-colors">
@@ -399,7 +426,7 @@
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Categoria *</label>
                                 <select id="comp-category" required onchange="updateLivePreview()" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
-                                    <option value="Alimentação">Alimentação</option>
+                                    <option value="Alimentação">Alimentação & Delivery</option>
                                     <option value="Assistência Técnica">Assistência Técnica</option>
                                     <option value="Saúde & Estética">Saúde & Estética</option>
                                     <option value="Construção & Reformas">Construção & Reformas</option>
@@ -438,7 +465,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Link Instagram ou Site</label>
-                                <input type="text" id="comp-link" placeholder="https://www.instagram.com/conectalocalfernandopolis/" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                                <input type="url" id="comp-link" placeholder="https://www.instagram.com/conectalocalfernandopolis/" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                             </div>
                         </div>
 
@@ -450,7 +477,7 @@
                     <!-- Pré-visualização ao Vivo -->
                     <div class="lg:col-span-2">
                         <div class="sticky top-24">
-                            <span class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Prévia ao Vivo do Card</span>
+                            <span class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Prévia do seu Card na Vitrine</span>
                             <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-md">
                                 <div class="relative h-48 bg-slate-100">
                                     <img id="preview-img" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="Prévia da Empresa" class="w-full h-full object-cover">
@@ -490,20 +517,20 @@
                     <i class="fa-solid fa-user-shield"></i>
                 </div>
                 <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Acesso do Criador & Admin</h2>
-                <p id="admin-login-hint" class="text-sm text-slate-500 mb-6">Digite a senha de administrador (padrão: <strong>Admin@2026</strong>) para gerenciar o guia.</p>
+                <p id="admin-login-hint" class="text-sm text-slate-500 mb-6">Digite sua senha de administrador para gerenciar empresas, cores e configurações do guia.</p>
                 <form onsubmit="handleAdminLogin(event)" class="space-y-4">
                     <div class="relative">
-                        <input type="password" id="admin-pin-input" maxlength="32" autocomplete="current-password" placeholder="Digite a senha (Admin@2026)" class="w-full text-center tracking-wider text-base sm:text-lg font-bold py-3.5 px-11 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <input type="password" id="admin-pin-input" maxlength="32" autocomplete="current-password" placeholder="Digite sua senha de criador" class="w-full text-center tracking-wider text-base sm:text-lg font-bold py-3.5 px-11 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
                         <button type="button" onclick="togglePasswordVisibility('admin-pin-input', 'icon-toggle-login-pass')" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1" title="Mostrar ou ocultar senha">
                             <i id="icon-toggle-login-pass" class="fa-solid fa-eye"></i>
                         </button>
                     </div>
                     <p id="admin-lockout-msg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5"></p>
-                    <button type="submit" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl transition-colors">
+                    <button type="submit" id="admin-login-submit-btn" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl transition-colors">
                         Acessar Painel Completo
                     </button>
                     <button type="button" onclick="resetAdminPasswordToDefault()" class="w-full py-2 text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors">
-                        Restaurar senha padrão (Admin@2026)
+                        Esqueci a senha / Restaurar senha padrão
                     </button>
                 </form>
             </div>
@@ -514,29 +541,51 @@
                     <div>
                         <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase">Modo Criador & Administrador</span>
                         <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Gestão Completa do Guia Comercial</h2>
-                        <p class="text-sm text-slate-500">Gerencie empresas, cores, Cartão NFC/QR Code, Vídeo 9:16 e exportação HTML/JSON.</p>
+                        <p class="text-sm text-slate-500">Gerencie empresas, avaliações, paleta de cores, Instagram oficial, PIX e exportação do HTML.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5">
                         <button type="button" onclick="openGuidePromoVideoModal()" class="px-4 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 hover:opacity-95 rounded-xl shadow-2xs transition-all flex items-center gap-1.5">
                             <i class="fa-solid fa-video"></i> Vídeo Divulgar Guia
                         </button>
                         <button type="button" onclick="exportUpdatedHtmlFile()" class="px-4 py-2.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-2xs transition-colors flex items-center gap-1.5">
-                            <i class="fa-solid fa-file-export"></i> Baixar HTML
+                            <i class="fa-solid fa-file-export"></i> Baixar HTML Atualizado
+                        </button>
+                        <button type="button" onclick="openQuickCodeExportModal()" class="px-4 py-2.5 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-xl transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-code"></i> Copiar Lista para o Código
                         </button>
                         <button type="button" onclick="exportCompaniesBackupJson()" class="px-3.5 py-2.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors flex items-center gap-1.5">
-                            <i class="fa-solid fa-download"></i> Exportar JSON
+                            <i class="fa-solid fa-download"></i> Backup
                         </button>
                         <label class="px-3.5 py-2.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-upload"></i> Importar JSON
+                            <i class="fa-solid fa-upload"></i> Restaurar
                             <input type="file" accept=".json,application/json" onchange="importCompaniesBackupJson(event)" class="hidden">
                         </label>
                         <button type="button" onclick="openAdminCompanyModal()" class="px-4 py-2.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-2xs transition-colors flex items-center gap-1.5">
-                            <i class="fa-solid fa-plus"></i> Nova Empresa
+                            <i class="fa-solid fa-plus"></i> Cadastrar Nova Empresa
+                        </button>
+                        <button type="button" id="btn-reset-demo-data" onclick="requestResetDemoData()" class="px-4 py-2.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+                            Restaurar Demo
                         </button>
                         <button type="button" onclick="logoutAdmin()" class="px-4 py-2.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl transition-colors">
                             Sair
                         </button>
                     </div>
+                </div>
+
+                <!-- Banner de Status de Salvamento -->
+                <div id="admin-storage-banner" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div id="admin-storage-icon" class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <h4 id="admin-storage-title" class="text-xs sm:text-sm font-extrabold text-emerald-950">Empresas sincronizadas no navegador</h4>
+                            <p id="admin-storage-desc" class="text-xs text-emerald-800">Clique em "Salvar no Arquivo HTML" sempre que quiser publicar suas alterações.</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="exportUpdatedHtmlFile()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shrink-0 transition-colors">
+                        Salvar no Arquivo HTML
+                    </button>
                 </div>
 
                 <!-- Métricas Rápidas -->
@@ -559,7 +608,7 @@
                     </div>
                 </div>
 
-                <!-- PALETA DE CORES EM TEMPO REAL -->
+                <!-- PALETA DE CORES & IDENTIDADE VISUAL -->
                 <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-2xs space-y-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
                         <div class="flex items-center gap-3">
@@ -568,95 +617,212 @@
                             </div>
                             <div>
                                 <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-extrabold uppercase">Personalização Visual</span>
-                                <h3 class="text-lg font-extrabold text-slate-900">Paleta de Cores em Tempo Real</h3>
-                                <p class="text-xs text-slate-500">Escolha temas prontos ou ajuste as cores principais e veja a aplicação imediata.</p>
+                                <h3 class="text-lg font-extrabold text-slate-900">Paleta de Cores do Guia</h3>
+                                <p class="text-xs text-slate-500">Escolha um tema pronto ou personalize cada cor do site em tempo real.</p>
                             </div>
                         </div>
                         <button type="button" onclick="resetThemePaletteToDefault()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors self-start sm:self-auto">
-                            <i class="fa-solid fa-rotate-left mr-1"></i> Restaurar Padrão
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Restaurar Cores Padrão
                         </button>
                     </div>
 
-                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-                        <button type="button" onclick="applyThemePreset('indigo')" class="p-2.5 rounded-2xl border border-slate-200 hover:border-indigo-500 bg-slate-50/70 hover:bg-white text-left transition-all">
-                            <div class="flex items-center gap-1.5 mb-1.5">
-                                <span class="w-4 h-4 rounded-full bg-[#4f46e5]"></span>
-                                <span class="w-4 h-4 rounded-full bg-[#7c3aed]"></span>
-                                <span class="w-4 h-4 rounded-full bg-[#10b981]"></span>
-                            </div>
-                            <span class="block text-xs font-extrabold text-slate-800">Indigo Padrão</span>
-                        </button>
-                        <button type="button" onclick="applyThemePreset('emerald')" class="p-2.5 rounded-2xl border border-slate-200 hover:border-emerald-500 bg-slate-50/70 hover:bg-white text-left transition-all">
-                            <div class="flex items-center gap-1.5 mb-1.5">
-                                <span class="w-4 h-4 rounded-full bg-[#059669]"></span>
-                                <span class="w-4 h-4 rounded-full bg-[#0d9488]"></span>
-                                <span class="w-4 h-4 rounded-full bg-[#f59e0b]"></span>
-                            </div>
-                            <span class="block text-xs font-extrabold text-slate-800">Verde Esmeralda</span>
-                        </button>
-                        <button type="button" onclick="applyThemePreset('sunset')" class="p-2.5 rounded-2xl border border-slate-200 hover:border-orange-500 bg-slate-50/70 hover:bg-white text-left transition-all">
-                            <div class="flex items-center gap-1.5 mb-1.5">
-                                <span class="w-4 h-4 rounded-full bg-[#ea580c]"></span>
-                                <span class="w-4 h-4 rounded-full bg-[#e11d48]"></span>
-                                <span class="w-4 h-4 rounded-full bg-[#facc15]"></span>
-                            </div>
-                            <span class="block text-xs font-extrabold text-slate-800">Laranja Fogo</span>
-                        </button>
-                        <button type="button" onclick="applyThemePreset('royal')" class="p-2.5 rounded-2xl border border-slate-200 hover:border-blue-500 bg-slate-50/70 hover:bg-white text-left transition-all">
-                            <div class="flex items-center gap-1.5 mb-1.5">
-                                <span class="w-4 h-4 rounded-full bg-[#2563eb]"></span>
-                                <span class="w-4 h-4 rounded-full bg-[#0284c7]"></span>
-                                <span class="w-4 h-4 rounded-full bg-[#22c55e]"></span>
-                            </div>
-                            <span class="block text-xs font-extrabold text-slate-800">Azul Royal</span>
-                        </button>
-                        <button type="button" onclick="applyThemePreset('ruby')" class="p-2.5 rounded-2xl border border-slate-200 hover:border-rose-500 bg-slate-50/70 hover:bg-white text-left transition-all">
-                            <div class="flex items-center gap-1.5 mb-1.5">
-                                <span class="w-4 h-4 rounded-full bg-[#e11d48]"></span>
-                                <span class="w-4 h-4 rounded-full bg-[#9333ea]"></span>
-                                <span class="w-4 h-4 rounded-full bg-[#10b981]"></span>
-                            </div>
-                            <span class="block text-xs font-extrabold text-slate-800">Vermelho Rubi</span>
-                        </button>
-                        <button type="button" onclick="applyThemePreset('gold')" class="p-2.5 rounded-2xl border border-slate-200 hover:border-amber-500 bg-slate-50/70 hover:bg-white text-left transition-all">
-                            <div class="flex items-center gap-1.5 mb-1.5">
-                                <span class="w-4 h-4 rounded-full bg-[#d97706]"></span>
-                                <span class="w-4 h-4 rounded-full bg-[#b45309]"></span>
-                                <span class="w-4 h-4 rounded-full bg-[#10b981]"></span>
-                            </div>
-                            <span class="block text-xs font-extrabold text-slate-800">Dourado Luxo</span>
-                        </button>
+                    <!-- Temas Prontos -->
+                    <div>
+                        <span class="block text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-2.5">Temas Prontos (1 Clique)</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                            <button type="button" onclick="applyThemePreset('indigo')" class="p-2.5 rounded-2xl border border-slate-200 hover:border-indigo-500 bg-slate-50/70 hover:bg-white text-left transition-all">
+                                <div class="flex items-center gap-1.5 mb-1.5">
+                                    <span class="w-4 h-4 rounded-full bg-[#4f46e5]"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#7c3aed]"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#10b981]"></span>
+                                </div>
+                                <span class="block text-xs font-extrabold text-slate-800">Indigo Padrão</span>
+                            </button>
+                            <button type="button" onclick="applyThemePreset('emerald')" class="p-2.5 rounded-2xl border border-slate-200 hover:border-emerald-500 bg-slate-50/70 hover:bg-white text-left transition-all">
+                                <div class="flex items-center gap-1.5 mb-1.5">
+                                    <span class="w-4 h-4 rounded-full bg-[#059669]"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#0d9488]"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#f59e0b]"></span>
+                                </div>
+                                <span class="block text-xs font-extrabold text-slate-800">Verde Esmeralda</span>
+                            </button>
+                            <button type="button" onclick="applyThemePreset('sunset')" class="p-2.5 rounded-2xl border border-slate-200 hover:border-orange-500 bg-slate-50/70 hover:bg-white text-left transition-all">
+                                <div class="flex items-center gap-1.5 mb-1.5">
+                                    <span class="w-4 h-4 rounded-full bg-[#ea580c]"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#e11d48]"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#facc15]"></span>
+                                </div>
+                                <span class="block text-xs font-extrabold text-slate-800">Laranja Fogo</span>
+                            </button>
+                            <button type="button" onclick="applyThemePreset('royal')" class="p-2.5 rounded-2xl border border-slate-200 hover:border-blue-500 bg-slate-50/70 hover:bg-white text-left transition-all">
+                                <div class="flex items-center gap-1.5 mb-1.5">
+                                    <span class="w-4 h-4 rounded-full bg-[#2563eb]"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#0284c7]"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#22c55e]"></span>
+                                </div>
+                                <span class="block text-xs font-extrabold text-slate-800">Azul Royal</span>
+                            </button>
+                            <button type="button" onclick="applyThemePreset('ruby')" class="p-2.5 rounded-2xl border border-slate-200 hover:border-rose-500 bg-slate-50/70 hover:bg-white text-left transition-all">
+                                <div class="flex items-center gap-1.5 mb-1.5">
+                                    <span class="w-4 h-4 rounded-full bg-[#e11d48]"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#9333ea]"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#10b981]"></span>
+                                </div>
+                                <span class="block text-xs font-extrabold text-slate-800">Vermelho Rubi</span>
+                            </button>
+                            <button type="button" onclick="applyThemePreset('gold')" class="p-2.5 rounded-2xl border border-slate-200 hover:border-amber-500 bg-slate-50/70 hover:bg-white text-left transition-all">
+                                <div class="flex items-center gap-1.5 mb-1.5">
+                                    <span class="w-4 h-4 rounded-full bg-[#d97706]"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#b45309]"></span>
+                                    <span class="w-4 h-4 rounded-full bg-[#10b981]"></span>
+                                </div>
+                                <span class="block text-xs font-extrabold text-slate-800">Dourado Luxo</span>
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-                            <div>
-                                <label class="block text-xs font-extrabold text-slate-800">Cor Primária</label>
-                                <input type="text" id="palette-primary-hex" value="#4f46e5" maxlength="7" oninput="syncPaletteHexToPicker('primary', this.value)" class="mt-1 w-24 px-2 py-1 rounded-lg border border-slate-300 text-xs font-mono uppercase bg-white">
+                    <!-- Seletores Personalizados + Mini Prévia -->
+                    <form onsubmit="handleSaveCustomPalette(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pt-2">
+                        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                                <div>
+                                    <label class="block text-xs font-extrabold text-slate-800">Cor Primária (Botões)</label>
+                                    <input type="text" id="palette-primary-hex" value="#4f46e5" maxlength="7" oninput="syncPaletteHexToPicker('primary', this.value)" class="mt-1 w-24 px-2 py-1 rounded-lg border border-slate-300 text-xs font-mono uppercase bg-white">
+                                </div>
+                                <input type="color" id="palette-primary-picker" value="#4f46e5" oninput="syncPalettePickerToHex('primary', this.value)" class="w-12 h-12 rounded-xl border-0 cursor-pointer bg-transparent">
                             </div>
-                            <input type="color" id="palette-primary-picker" value="#4f46e5" oninput="syncPalettePickerToHex('primary', this.value)" class="w-11 h-11 rounded-xl border-0 cursor-pointer bg-transparent">
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-                            <div>
-                                <label class="block text-xs font-extrabold text-slate-800">Cor Secundária</label>
-                                <input type="text" id="palette-secondary-hex" value="#7c3aed" maxlength="7" oninput="syncPaletteHexToPicker('secondary', this.value)" class="mt-1 w-24 px-2 py-1 rounded-lg border border-slate-300 text-xs font-mono uppercase bg-white">
+
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                                <div>
+                                    <label class="block text-xs font-extrabold text-slate-800">Cor Secundária (Degradê)</label>
+                                    <input type="text" id="palette-secondary-hex" value="#7c3aed" maxlength="7" oninput="syncPaletteHexToPicker('secondary', this.value)" class="mt-1 w-24 px-2 py-1 rounded-lg border border-slate-300 text-xs font-mono uppercase bg-white">
+                                </div>
+                                <input type="color" id="palette-secondary-picker" value="#7c3aed" oninput="syncPalettePickerToHex('secondary', this.value)" class="w-12 h-12 rounded-xl border-0 cursor-pointer bg-transparent">
                             </div>
-                            <input type="color" id="palette-secondary-picker" value="#7c3aed" oninput="syncPalettePickerToHex('secondary', this.value)" class="w-11 h-11 rounded-xl border-0 cursor-pointer bg-transparent">
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-                            <div>
-                                <label class="block text-xs font-extrabold text-slate-800">Cor de Destaque</label>
-                                <input type="text" id="palette-accent-hex" value="#10b981" maxlength="7" oninput="syncPaletteHexToPicker('accent', this.value)" class="mt-1 w-24 px-2 py-1 rounded-lg border border-slate-300 text-xs font-mono uppercase bg-white">
+
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                                <div>
+                                    <label class="block text-xs font-extrabold text-slate-800">Cor de Destaque</label>
+                                    <input type="text" id="palette-accent-hex" value="#10b981" maxlength="7" oninput="syncPaletteHexToPicker('accent', this.value)" class="mt-1 w-24 px-2 py-1 rounded-lg border border-slate-300 text-xs font-mono uppercase bg-white">
+                                </div>
+                                <input type="color" id="palette-accent-picker" value="#10b981" oninput="syncPalettePickerToHex('accent', this.value)" class="w-12 h-12 rounded-xl border-0 cursor-pointer bg-transparent">
                             </div>
-                            <input type="color" id="palette-accent-picker" value="#10b981" oninput="syncPalettePickerToHex('accent', this.value)" class="w-11 h-11 rounded-xl border-0 cursor-pointer bg-transparent">
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-                            <div>
-                                <label class="block text-xs font-extrabold text-slate-800">Fundo Escuro</label>
-                                <input type="text" id="palette-hero-hex" value="#0f172a" maxlength="7" oninput="syncPaletteHexToPicker('hero', this.value)" class="mt-1 w-24 px-2 py-1 rounded-lg border border-slate-300 text-xs font-mono uppercase bg-white">
+
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                                <div>
+                                    <label class="block text-xs font-extrabold text-slate-800">Fundo Escuro / Banner</label>
+                                    <input type="text" id="palette-hero-hex" value="#0f172a" maxlength="7" oninput="syncPaletteHexToPicker('hero', this.value)" class="mt-1 w-24 px-2 py-1 rounded-lg border border-slate-300 text-xs font-mono uppercase bg-white">
+                                </div>
+                                <input type="color" id="palette-hero-picker" value="#0f172a" oninput="syncPalettePickerToHex('hero', this.value)" class="w-12 h-12 rounded-xl border-0 cursor-pointer bg-transparent">
                             </div>
-                            <input type="color" id="palette-hero-picker" value="#0f172a" oninput="syncPalettePickerToHex('hero', this.value)" class="w-11 h-11 rounded-xl border-0 cursor-pointer bg-transparent">
                         </div>
+
+                        <div class="lg:col-span-4 space-y-3">
+                            <div class="brand-hero-surface rounded-2xl p-4 text-white border border-slate-200 shadow-sm">
+                                <span class="brand-gradient-pill inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase mb-2">Prévia do Tema</span>
+                                <p class="text-sm font-extrabold">ConectaLocal Guia</p>
+                                <p class="text-[11px] text-slate-200 mt-0.5">Visual atualizado em tempo real em todas as telas.</p>
+                                <div class="mt-3 flex items-center gap-2">
+                                    <span class="bg-indigo-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">Botão Principal</span>
+                                    <span id="palette-preview-accent-pill" style="background-color: #10b981;" class="text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">Destaque</span>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl text-xs shadow-sm transition-colors">
+                                <i class="fa-solid fa-check mr-1.5"></i> Salvar Paleta de Cores
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Segurança do Criador, Conta PIX & Instagram Oficial -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Alterar Senha -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-2xs">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center">
+                                <i class="fa-solid fa-key"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-extrabold text-slate-900">Senha do Criador (SHA-256)</h3>
+                                <p class="text-xs text-slate-500">8 a 32 caracteres com letras e números.</p>
+                            </div>
+                        </div>
+                        <form onsubmit="handleUpdateAdminPassword(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Nova Senha *</label>
+                                <div class="relative">
+                                    <input type="password" id="new-admin-password" required minlength="8" maxlength="32" oninput="evaluateAdminPasswordStrength()" placeholder="Ex: Guia@2026#Admin" class="w-full pl-3.5 pr-9 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                                    <button type="button" onclick="togglePasswordVisibility('new-admin-password', 'icon-toggle-new-pass')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
+                                        <i id="icon-toggle-new-pass" class="fa-solid fa-eye text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Confirmar Nova Senha *</label>
+                                <div class="relative">
+                                    <input type="password" id="confirm-admin-password" required minlength="8" maxlength="32" placeholder="Repita a senha" class="w-full pl-3.5 pr-9 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                                    <button type="button" onclick="togglePasswordVisibility('confirm-admin-password', 'icon-toggle-confirm-pass')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
+                                        <i id="icon-toggle-confirm-pass" class="fa-solid fa-eye text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                                <div class="flex items-center justify-between text-[11px] mb-1">
+                                    <span class="font-semibold text-slate-500">Segurança:</span>
+                                    <span id="password-strength-label" class="font-extrabold text-slate-400">Aguardando</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                    <div id="password-strength-bar" class="h-full w-0 bg-slate-400 transition-all duration-300"></div>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs transition-colors">
+                                <i class="fa-solid fa-shield-halved mr-1.5"></i> Salvar Senha
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Conta PIX Recebedora -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-2xs">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
+                                <i class="fa-brands fa-pix"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-extrabold text-slate-900">Conta PIX Recebedora</h3>
+                                <p class="text-xs text-slate-500">Chave PIX exibida no checkout dos planos.</p>
+                            </div>
+                        </div>
+                        <form onsubmit="handleUpdatePixKey(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Chave PIX</label>
+                                <input type="text" id="admin-pix-key-input" required value="17997472315" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition-colors">
+                                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Atualizar Chave PIX
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Instagram Oficial do Guia -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-2xs">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white flex items-center justify-center">
+                                <i class="fa-brands fa-instagram text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-extrabold text-slate-900">Instagram Oficial do Guia</h3>
+                                <p class="text-xs text-slate-500">Atualiza o vídeo e as legendas automaticamente.</p>
+                            </div>
+                        </div>
+                        <form onsubmit="handleUpdateInstagramHandle(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Usuário (@)</label>
+                                <input type="text" id="admin-instagram-input" required value="@conectalocalfernandopolis" oninput="syncInstagramHandleFromInput(this.value)" placeholder="@conectalocalfernandopolis" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-pink-700 focus:ring-2 focus:ring-pink-500 outline-none">
+                            </div>
+                            <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-pink-600 to-purple-600 hover:opacity-95 text-white font-bold rounded-xl text-xs transition-all">
+                                <i class="fa-solid fa-check mr-1.5"></i> Salvar @ do Instagram
+                            </button>
+                        </form>
                     </div>
                 </div>
 
@@ -664,12 +830,137 @@
                 <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs">
                     <div class="px-6 py-4 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h3 class="font-bold text-slate-900 text-sm">Empresas Cadastradas (Aprovação, Edição, NFC/QR e Vídeo)</h3>
-                            <p class="text-[11px] text-slate-500">Geradores de Cartão NFC & QR Code e Vídeo 9:16 ficam disponíveis aqui para o administrador.</p>
+                            <h3 class="font-bold text-slate-900 text-sm">Todas as Empresas Cadastradas</h3>
+                            <p class="text-[11px] text-slate-500">Edite dados, veja avaliações, aprove cadastros, gere cartão NFC/QR ou vídeo 9:16.</p>
                         </div>
-                        <input type="text" id="admin-search-companies" oninput="renderAdminView()" placeholder="Filtrar empresa..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="admin-search-companies" onkeyup="renderAdminView()" placeholder="Filtrar empresa no painel..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <button type="button" onclick="openAdminCompanyModal()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shrink-0">
+                                + Nova Empresa
+                            </button>
+                        </div>
                     </div>
                     <div id="admin-companies-list" class="divide-y divide-slate-200"></div>
+                </div>
+
+                <!-- BANCO DE DADOS / CRM EXCLUSIVO DO ADMIN PARA CONTATO RÁPIDO -->
+                <div class="bg-white rounded-3xl border border-indigo-200 overflow-hidden shadow-sm">
+                    <div class="px-6 py-5 border-b border-indigo-100 bg-gradient-to-r from-indigo-50/80 via-white to-emerald-50/60 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-extrabold uppercase">Banco de Dados Privado • Somente Admin</span>
+                            <h3 class="text-lg font-extrabold text-slate-900 mt-1">CRM de Empresas & Contato Direto</h3>
+                            <p class="text-xs text-slate-500">Gerencie contatos, status de prospecção/renovação e dispare mensagens prontas no WhatsApp sem mexer no código.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="crm-status-filter" onchange="renderAdminCrmTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white text-slate-700 outline-none">
+                                <option value="Todos">Todos os Status CRM</option>
+                                <option value="Novo Contato">Novo Contato</option>
+                                <option value="Em Negociação">Em Negociação</option>
+                                <option value="Ativo / Renovação">Ativo / Renovação</option>
+                                <option value="Retornar Depois">Retornar Depois</option>
+                            </select>
+                            <select id="crm-template-select" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white text-slate-700 outline-none">
+                                <option value="apresentacao">Modelo: Convite / Destaque no Guia</option>
+                                <option value="nfc_avaliacoes">Modelo: Cartão NFC & Avaliações</option>
+                                <option value="renovacao">Modelo: Renovação / Vídeo Reels</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase text-slate-500">
+                                    <th class="py-3 px-4">Empresa / Categoria</th>
+                                    <th class="py-3 px-4">WhatsApp / Plano</th>
+                                    <th class="py-3 px-4">Status CRM</th>
+                                    <th class="py-3 px-4">Anotação Interna</th>
+                                    <th class="py-3 px-4 text-right">Contato & Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-crm-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- GESTÃO DE MONETIZAÇÃO -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Ofertas Afiliadas -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-2xs space-y-5">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase">Monetização de Produtos</span>
+                            <h3 class="text-lg font-extrabold text-slate-900 mt-1">Ofertas Shopee, Mercado Livre & Lomadee</h3>
+                            <p class="text-xs text-slate-500">Cadastre seus links de afiliado para exibir na vitrine de achadinhos.</p>
+                        </div>
+
+                        <form onsubmit="handleAddAffiliateOffer(event)" class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Plataforma *</label>
+                                    <select id="aff-platform" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white outline-none">
+                                        <option value="Shopee">Shopee</option>
+                                        <option value="Mercado Livre">Mercado Livre</option>
+                                        <option value="Lomadee">Lomadee</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Preço Promocional *</label>
+                                    <input type="text" id="aff-price" required placeholder="Ex: R$ 89,90" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Título do Produto / Oferta *</label>
+                                <input type="text" id="aff-title" required placeholder="Ex: Fone Bluetooth Sem Fio Pro" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs outline-none">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">URL da Imagem *</label>
+                                    <input type="url" id="aff-image" required placeholder="https://..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Seu Link de Afiliado *</label>
+                                    <input type="url" id="aff-url" required placeholder="https://shope.ee/..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs outline-none">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs transition-colors">
+                                <i class="fa-solid fa-plus mr-1"></i> Adicionar Oferta Afiliada
+                            </button>
+                        </form>
+
+                        <div class="space-y-2 max-h-64 overflow-y-auto pr-1" id="admin-affiliates-list"></div>
+                    </div>
+
+                    <!-- Google AdSense -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-2xs space-y-5">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-extrabold uppercase">Monetização por Exibição</span>
+                            <h3 class="text-lg font-extrabold text-slate-900 mt-1">Blocos de Anúncios Google AdSense</h3>
+                            <p class="text-xs text-slate-500">Cole os códigos HTML/Script gerados na sua conta do Google AdSense para ativar os banners automaticamente.</p>
+                        </div>
+
+                        <form onsubmit="handleSaveAdSense(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Banner Topo (Leaderboard abaixo do Hero)</label>
+                                <textarea id="adsense-code-top" rows="4" placeholder="Cole aqui o código <ins class='adsbygoogle' ...></ins> do Google AdSense..." class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono bg-slate-50 focus:bg-white outline-none"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Banner Intermediário (Entre Empresas e Ofertas)</label>
+                                <textarea id="adsense-code-middle" rows="4" placeholder="Cole aqui o segundo bloco de anúncio do Google AdSense..." class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono bg-slate-50 focus:bg-white outline-none"></textarea>
+                            </div>
+
+                            <div class="flex items-center gap-2.5">
+                                <button type="submit" class="flex-1 py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs transition-colors">
+                                    <i class="fa-solid fa-floppy-disk mr-1.5"></i> Salvar Códigos AdSense
+                                </button>
+                                <button type="button" onclick="clearAdSense()" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold rounded-xl text-xs transition-colors">
+                                    Limpar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
@@ -685,6 +976,7 @@
             <div class="mb-5">
                 <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase">Controle do Criador</span>
                 <h3 id="admin-modal-company-title" class="text-2xl font-extrabold text-slate-900 mt-1">Cadastrar Nova Empresa</h3>
+                <p class="text-xs text-slate-500">Preencha ou edite os dados completos da empresa. Alterações são salvas imediatamente.</p>
             </div>
 
             <form id="admin-company-form" onsubmit="handleAdminSaveCompany(event)" class="space-y-4">
@@ -698,7 +990,7 @@
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Categoria *</label>
                         <select id="admin-comp-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
-                            <option value="Alimentação">Alimentação</option>
+                            <option value="Alimentação">Alimentação & Delivery</option>
                             <option value="Assistência Técnica">Assistência Técnica</option>
                             <option value="Saúde & Estética">Saúde & Estética</option>
                             <option value="Construção & Reformas">Construção & Reformas</option>
@@ -711,7 +1003,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1">WhatsApp (com DDD) *</label>
-                        <input type="tel" id="admin-comp-whatsapp" required placeholder="Ex: 17997472315" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <input type="tel" id="admin-comp-whatsapp" required placeholder="Ex: 5517997472315" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Endereço / Localização *</label>
@@ -757,2089 +1049,4 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Destaque no Topo</label>
-                        <select id="admin-comp-featured" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white outline-none">
-                            <option value="true">Sim (Selo Destaque)</option>
-                            <option value="false">Não (Padrão)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Link Externo (Instagram ou Site)</label>
-                    <input type="text" id="admin-comp-link" placeholder="https://www.instagram.com/conectalocalfernandopolis/" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                </div>
-
-                <div class="pt-3 flex items-center justify-end gap-3 border-t border-slate-100">
-                    <button type="button" onclick="closeAdminCompanyModal()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs sm:text-sm">
-                        Cancelar
-                    </button>
-                    <button type="submit" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm text-xs sm:text-sm">
-                        <i class="fa-solid fa-check mr-1.5"></i> Salvar Empresa
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL CHECKOUT PIX ==================== -->
-    <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative fade-in max-h-[92vh] overflow-y-auto">
-            <button type="button" onclick="closeCheckoutModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div class="mb-5">
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-extrabold uppercase">Checkout PIX Instantâneo</span>
-                <h3 id="modal-plan-title" class="text-2xl font-extrabold text-slate-900 mt-1">Destaque Pro</h3>
-                <p class="text-xs text-slate-500">Valor do plano: <strong id="modal-plan-price" class="text-slate-900 text-sm">R$ 59,90</strong></p>
-            </div>
-
-            <div class="space-y-4">
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center text-center">
-                    <div id="pix-qrcode-canvas" class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs mb-2.5"></div>
-                    <p class="text-xs font-bold text-slate-800">Pague <span id="pix-amount-label" class="text-emerald-600">R$ 59,90</span> via PIX</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Chave PIX: <strong id="checkout-pix-key-display" class="font-mono text-slate-700">17997472315</strong></p>
-                </div>
-
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Código PIX Copia e Cola:</label>
-                    <div class="flex gap-2">
-                        <input type="text" id="pix-copy-code" readonly class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-[11px] font-mono text-slate-600 outline-none">
-                        <button type="button" onclick="copyPixCode()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs shrink-0">
-                            Copiar
-                        </button>
-                    </div>
-                </div>
-
-                <button type="button" onclick="confirmPaymentAndUnlock()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl text-xs sm:text-sm shadow-sm transition-colors">
-                    <i class="fa-solid fa-circle-check mr-1.5"></i> Confirmar PIX e Liberar Cadastro Agora
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL ADMIN: CARTÃO NFC & QR CODE ==================== -->
-    <div id="nfc-qrcode-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative fade-in max-h-[94vh] overflow-y-auto">
-            <button type="button" onclick="closeNfcQrModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div class="mb-4">
-                <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase">Ferramenta Admin • NFC & QR</span>
-                <h3 class="text-xl font-extrabold text-slate-900 mt-1">Cartão NFC & QR Code de Avaliação</h3>
-            </div>
-
-            <div class="brand-hero-surface rounded-3xl p-6 text-white shadow-xl border border-white/15 text-center space-y-4">
-                <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-indigo-200">
-                    <span><i class="fa-solid fa-wifi rotate-90 text-emerald-400 mr-1"></i> NFC ATIVO</span>
-                    <span>ConectaLocal Fernandópolis</span>
-                </div>
-                <div>
-                    <h4 id="nfc-card-company-name" class="text-lg sm:text-xl font-black tracking-tight">Nome da Empresa</h4>
-                    <p id="nfc-card-company-cat" class="text-xs text-indigo-200 mt-0.5">Categoria • Fernandópolis - SP</p>
-                </div>
-                <div class="bg-white p-3.5 rounded-2xl inline-flex flex-col items-center justify-center shadow-lg mx-auto">
-                    <div id="nfc-card-qrcode-box" class="w-40 h-40 flex items-center justify-center"></div>
-                    <span class="mt-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-800">Escaneie ou aproxime</span>
-                </div>
-                <p class="text-xs font-bold text-amber-300">★★★★★ Avalie no Guia ConectaLocal</p>
-            </div>
-
-            <div class="mt-4 bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
-                <label class="block text-[11px] font-extrabold text-slate-700 uppercase">Link de Avaliação:</label>
-                <div class="flex items-center gap-2">
-                    <input type="text" id="nfc-tag-url-input" readonly class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-[11px] font-mono text-slate-700 outline-none">
-                    <button type="button" onclick="copyNfcReviewLink()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shrink-0">
-                        Copiar
-                    </button>
-                </div>
-            </div>
-
-            <div class="mt-4">
-                <button type="button" onclick="downloadNfcCardPng()" class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow-sm transition-colors flex items-center justify-center gap-1.5">
-                    <i class="fa-solid fa-download"></i> Baixar Arte do Cartão (PNG)
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL ADMIN: GERADOR DE VÍDEO 9:16 POR EMPRESA ==================== -->
-    <div id="promo-video-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative fade-in max-h-[94vh] overflow-y-auto">
-            <button type="button" onclick="closePromoVideoModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div class="mb-4">
-                <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-700 text-[11px] font-extrabold uppercase">Ferramenta Admin • Canvas 9:16</span>
-                <h3 class="text-xl font-extrabold text-slate-900 mt-1">Vídeo Promocional da Empresa</h3>
-                <p id="video-modal-subtitle" class="text-xs text-slate-500">Renderização vertical 9:16 no canvas.</p>
-            </div>
-
-            <div class="flex flex-col items-center">
-                <div class="relative w-52 aspect-[9/16] bg-slate-900 rounded-2xl overflow-hidden shadow-lg border-2 border-slate-200">
-                    <canvas id="promo-video-canvas" width="540" height="960" class="w-full h-full object-contain"></canvas>
-                    <div id="video-recording-badge" class="hidden absolute top-3 left-3 bg-rose-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-white animate-ping"></span> GRAVANDO (<span id="video-progress-sec">0</span>/8s)
-                    </div>
-                </div>
-
-                <div class="w-full max-w-xs mt-4">
-                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                        <div id="video-progress-bar" class="h-full w-0 bg-gradient-to-r from-violet-600 to-fuchsia-600 transition-all duration-150"></div>
-                    </div>
-                    <p id="video-status-text" class="text-[11px] text-center text-slate-500 mt-1.5 font-medium">
-                        Clique abaixo para gravar o vídeo promocional no canvas.
-                    </p>
-                </div>
-
-                <div class="w-full mt-4 space-y-2.5">
-                    <button type="button" id="btn-start-video-render" onclick="startPromoVideoRecording()" class="w-full py-3.5 px-4 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-sm">
-                        <i class="fa-solid fa-clapperboard"></i> Gerar Vídeo Promocional (9:16)
-                    </button>
-
-                    <div id="video-share-actions" class="hidden">
-                        <a id="btn-download-promo-video" href="#" download="video-empresa.webm" class="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
-                            <i class="fa-solid fa-download"></i> Baixar Vídeo Gerado
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL ADMIN: VÍDEO PARA DIVULGAR O GUIA ==================== -->
-    <div id="guide-video-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl relative fade-in max-h-[94vh] overflow-y-auto">
-            <button type="button" onclick="closeGuidePromoVideoModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div class="mb-4">
-                <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase">Ferramenta Admin • Canvas 9:16</span>
-                <h3 class="text-xl font-extrabold text-slate-900 mt-1">Vídeo para Divulgar o Guia ConectaLocal</h3>
-            </div>
-
-            <div class="flex flex-col items-center">
-                <div class="relative w-52 aspect-[9/16] bg-slate-900 rounded-2xl overflow-hidden shadow-lg border-2 border-slate-200">
-                    <canvas id="guide-video-canvas" width="540" height="960" class="w-full h-full object-contain"></canvas>
-                    <div id="guide-video-recording-badge" class="hidden absolute top-3 left-3 bg-rose-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-white animate-ping"></span> GRAVANDO (<span id="guide-video-progress-sec">0</span>/8s)
-                    </div>
-                </div>
-
-                <div class="w-full max-w-xs mt-3">
-                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                        <div id="guide-video-progress-bar" class="h-full w-0 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 transition-all duration-150"></div>
-                    </div>
-                    <p id="guide-video-status-text" class="text-[11px] text-center text-slate-500 mt-1.5 font-medium">
-                        Prévia do guia pronta no canvas.
-                    </p>
-                </div>
-
-                <div class="w-full mt-4 space-y-2">
-                    <button type="button" id="btn-start-guide-video" onclick="startGuideVideoRecording()" class="w-full py-3 px-4 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 hover:opacity-95 text-white font-extrabold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
-                        <i class="fa-solid fa-clapperboard"></i> Gravar Vídeo de Divulgação do Guia
-                    </button>
-                    <div id="guide-video-share-actions" class="hidden">
-                        <a id="btn-download-guide-video" href="#" download="divulgar-guia-conectalocal.webm" class="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-download"></i> Baixar Vídeo do Guia
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== TOAST FLUTUANTE ==================== -->
-    <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 fade-in">
-        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
-        <p id="toast-message" class="text-sm font-medium">Ação concluída com sucesso!</p>
-    </div>
-
-    <!-- ==================== RODAPÉ ==================== -->
-    <footer class="bg-white border-t border-slate-200 py-8 px-4 mt-12">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="font-bold text-slate-800">ConectaLocal</span>
-                <span>© 2026 • guiaconectalocal.com.br • Fernandópolis e Região</span>
-            </div>
-            <div class="flex items-center gap-5">
-                <button type="button" onclick="navigateTo('vitrine')" class="hover:text-indigo-600">Explorar Empresas</button>
-                <button type="button" onclick="navigateTo('planos')" class="hover:text-indigo-600">Anunciar Empresa</button>
-                <button type="button" onclick="navigateTo('cadastro')" class="hover:text-indigo-600">Cadastrar Anúncio</button>
-                <button type="button" onclick="navigateTo('admin')" class="hover:text-indigo-600 font-semibold text-indigo-600">Admin</button>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // ==================== CONSTANTES E DADOS INICIAIS ====================
-        const SITE_BASE_URL = 'https://guiaconectalocal.com.br';
-        const STORAGE_KEY_COMPANIES = 'conectalocal_preview_companies_v1';
-        const STORAGE_KEY_PAYMENT = 'conectalocal_preview_payment_v1';
-        const STORAGE_KEY_AFFILIATES = 'conectalocal_preview_affiliates_v1';
-        const STORAGE_KEY_PALETTE = 'conectalocal_preview_palette_v1';
-        const DEFAULT_ADMIN_PIN = 'Admin@2026';
-        const FALLBACK_COMPANY_IMAGE = 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80';
-        const PIX_KEY = '17997472315';
-
-        const DEFAULT_PALETTE = {
-            primary: '#4f46e5',
-            secondary: '#7c3aed',
-            accent: '#10b981',
-            hero: '#0f172a'
-        };
-
-        const THEME_PRESETS = {
-            indigo: { primary: '#4f46e5', secondary: '#7c3aed', accent: '#10b981', hero: '#0f172a' },
-            emerald: { primary: '#059669', secondary: '#0d9488', accent: '#f59e0b', hero: '#064e3b' },
-            sunset: { primary: '#ea580c', secondary: '#e11d48', accent: '#facc15', hero: '#1e1b4b' },
-            royal: { primary: '#2563eb', secondary: '#0284c7', accent: '#22c55e', hero: '#0f172a' },
-            ruby: { primary: '#e11d48', secondary: '#9333ea', accent: '#10b981', hero: '#18181b' },
-            gold: { primary: '#d97706', secondary: '#b45309', accent: '#10b981', hero: '#111827' }
-        };
-
-        const DEFAULT_COMPANIES = [
-            {
-                id: 'comp-padaria-central',
-                name: 'Padaria Central & Café',
-                category: 'Alimentação',
-                whatsapp: '5517997472315',
-                address: 'Av. Brasil, 450 - Centro, Fernandópolis - SP',
-                description: 'Pães artesanais quentinhos a cada hora, café especial da região, salgados assados e encomendas para eventos.',
-                image: FALLBACK_COMPANY_IMAGE,
-                link: 'https://www.instagram.com/conectalocalfernandopolis/',
-                plan: 'Destaque Pro',
-                price: 59.90,
-                featured: true,
-                status: 'approved',
-                reviews: [
-                    {
-                        id: 'rev-101',
-                        author: 'Mariana Silva',
-                        rating: 5,
-                        comment: 'Café da manhã impecável e pão francês sempre quentinho no Centro de Fernandópolis.',
-                        date: '2026-11-18'
-                    },
-                    {
-                        id: 'rev-102',
-                        author: 'Rafael Oliveira',
-                        rating: 5,
-                        comment: 'Atendimento rápido no WhatsApp para encomenda de tortas.',
-                        date: '2026-11-25'
-                    }
-                ]
-            },
-            {
-                id: 'comp-clinica-sorriso',
-                name: 'Clínica Sorriso Vivo',
-                category: 'Saúde & Estética',
-                whatsapp: '5517997472315',
-                address: 'Rua São Paulo, 820 - Jardim América, Fernandópolis - SP',
-                description: 'Odontologia moderna, clareamento dental, estética facial e avaliação preventiva com agendamento rápido.',
-                image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80',
-                link: 'https://www.instagram.com/conectalocalfernandopolis/',
-                plan: 'Destaque Pro',
-                price: 59.90,
-                featured: true,
-                status: 'approved',
-                reviews: [
-                    {
-                        id: 'rev-103',
-                        author: 'Camila Ferreira',
-                        rating: 5,
-                        comment: 'Equipe super atenciosa, ambiente limpo e sem atrasos.',
-                        date: '2026-11-20'
-                    }
-                ]
-            },
-            {
-                id: 'comp-tecno-cel',
-                name: 'TecnoCell Fernandópolis',
-                category: 'Assistência Técnica',
-                whatsapp: '5517997472315',
-                address: 'Rua Brasil, 1340 - Centro, Fernandópolis - SP',
-                description: 'Troca de telas originais, baterias, reparo em placas de smartphones e notebooks com garantia.',
-                image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80',
-                link: '',
-                plan: 'Plano Mensal',
-                price: 29.90,
-                featured: false,
-                status: 'approved',
-                reviews: []
-            },
-            {
-                id: 'comp-obra-facil',
-                name: 'ObraFácil Acabamentos',
-                category: 'Construção & Reformas',
-                whatsapp: '5517997472315',
-                address: 'Av. dos Arnaldos, 910 - Coester, Fernandópolis - SP',
-                description: 'Porcelanatos, revestimentos, iluminação LED e reformas residenciais e comerciais em Fernandópolis e região.',
-                image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80',
-                link: '',
-                plan: 'Trimestral VIP',
-                price: 149.90,
-                featured: true,
-                status: 'approved',
-                reviews: []
-            }
-        ];
-
-        const DEFAULT_AFFILIATES = [
-            {
-                id: 'aff-1',
-                platform: 'Shopee',
-                price: 'R$ 69,90',
-                title: 'Fone de Ouvido Sem Fio Bluetooth TWS com Estojo',
-                image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80',
-                url: 'https://shopee.com.br'
-            },
-            {
-                id: 'aff-2',
-                platform: 'Mercado Livre',
-                price: 'R$ 139,00',
-                title: 'Smartwatch Relógio Inteligente Tela HD',
-                image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80',
-                url: 'https://mercadolivre.com.br'
-            },
-            {
-                id: 'aff-3',
-                platform: 'Lomadee',
-                price: 'R$ 249,90',
-                title: 'Air Fryer Elétrica Digital 4,5L Antiaderente',
-                image: 'https://images.unsplash.com/photo-1585238342024-78d387f4a707?auto=format&fit=crop&w=600&q=80',
-                url: 'https://www.lomadee.com'
-            },
-            {
-                id: 'aff-4',
-                platform: 'Shopee',
-                price: 'R$ 54,90',
-                title: 'Luminária LED articulada de Mesa Bivolt',
-                image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80',
-                url: 'https://shopee.com.br'
-            }
-        ];
-
-        // ==================== ESTADO GLOBAL ====================
-        let activePalette = { ...DEFAULT_PALETTE };
-        let companies = [];
-        let affiliateOffers = [];
-        let selectedCategory = 'Todas';
-        let selectedAffiliateFilter = 'Todas';
-        let currentViewingCompanyId = null;
-        let isAdminLoggedIn = false;
-        let isUploadingImage = false;
-        let paymentSession = { unlocked: false, plan: '', price: 0, featured: false, token: '' };
-        let pendingCheckout = { plan: 'Destaque Pro', price: 59.90, featured: true };
-
-        // ==================== UTILITÁRIOS ====================
-        function escapeHtml(str) {
-            if (str === null || str === undefined) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        function sanitizePhone(phone) {
-            const digits = String(phone || '').replace(/\D/g, '');
-            if (!digits) return '5517997472315';
-            if (digits.length === 10 || digits.length === 11) return '55' + digits;
-            return digits;
-        }
-
-        function sanitizeSafeUrl(url, fallback = FALLBACK_COMPANY_IMAGE) {
-            const raw = String(url || '').trim();
-            if (!raw) return fallback;
-            if (raw.startsWith('data:image/')) return raw;
-            if (/^https?:\/\//i.test(raw)) return raw;
-            return fallback;
-        }
-
-        function sanitizeExternalLink(url) {
-            const raw = String(url || '').trim();
-            if (!raw) return '';
-            if (/^https?:\/\//i.test(raw)) return raw;
-            if (/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(raw)) return 'https://' + raw;
-            return '';
-        }
-
-        function formatBRL(value) {
-            return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-        }
-
-        function showToast(message, type = 'success') {
-            const box = document.getElementById('toast-box');
-            const msgEl = document.getElementById('toast-message');
-            const iconEl = document.getElementById('toast-icon');
-            if (!box || !msgEl) return;
-
-            msgEl.textContent = message;
-            if (iconEl) {
-                iconEl.className = type === 'error'
-                    ? 'fa-solid fa-circle-exclamation text-rose-400 text-lg'
-                    : 'fa-solid fa-circle-check text-emerald-400 text-lg';
-            }
-            box.classList.remove('hidden');
-            clearTimeout(window._conectaToastTimer);
-            window._conectaToastTimer = setTimeout(() => {
-                box.classList.add('hidden');
-            }, 3400);
-        }
-
-        function copyTextFallback(text) {
-            const value = String(text || '');
-            if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
-                navigator.clipboard.writeText(value).catch(() => {});
-            }
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = value;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.focus();
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-            } catch (e) {}
-        }
-
-        function loadState() {
-            try {
-                const savedCompanies = JSON.parse(localStorage.getItem(STORAGE_KEY_COMPANIES));
-                companies = Array.isArray(savedCompanies) ? savedCompanies : [...DEFAULT_COMPANIES];
-            } catch (e) {
-                companies = [...DEFAULT_COMPANIES];
-            }
-
-            try {
-                const savedAffiliates = JSON.parse(localStorage.getItem(STORAGE_KEY_AFFILIATES));
-                affiliateOffers = Array.isArray(savedAffiliates) ? savedAffiliates : [...DEFAULT_AFFILIATES];
-            } catch (e) {
-                affiliateOffers = [...DEFAULT_AFFILIATES];
-            }
-
-            try {
-                const savedPayment = JSON.parse(localStorage.getItem(STORAGE_KEY_PAYMENT));
-                if (savedPayment && typeof savedPayment === 'object') {
-                    paymentSession = savedPayment;
-                }
-            } catch (e) {}
-
-            try {
-                const savedPalette = JSON.parse(localStorage.getItem(STORAGE_KEY_PALETTE));
-                applyThemePaletteToDOM(savedPalette || DEFAULT_PALETTE);
-            } catch (e) {
-                applyThemePaletteToDOM(DEFAULT_PALETTE);
-            }
-        }
-
-        function saveCompanies() {
-            try {
-                localStorage.setItem(STORAGE_KEY_COMPANIES, JSON.stringify(companies));
-            } catch (e) {}
-            renderLogoMarquee();
-            renderVitrine();
-        }
-
-        function savePaymentSession() {
-            try {
-                localStorage.setItem(STORAGE_KEY_PAYMENT, JSON.stringify(paymentSession));
-            } catch (e) {}
-        }
-
-        // ==================== PALETA DE CORES ====================
-        function applyThemePaletteToDOM(palette) {
-            activePalette = { ...DEFAULT_PALETTE, ...(palette || {}) };
-            const root = document.documentElement;
-            root.style.setProperty('--brand-primary', activePalette.primary);
-            root.style.setProperty('--brand-primary-dark', activePalette.primary);
-            root.style.setProperty('--brand-secondary', activePalette.secondary);
-            root.style.setProperty('--brand-accent', activePalette.accent);
-            root.style.setProperty('--brand-hero-bg', activePalette.hero);
-
-            const map = [
-                ['primary', activePalette.primary],
-                ['secondary', activePalette.secondary],
-                ['accent', activePalette.accent],
-                ['hero', activePalette.hero]
-            ];
-            map.forEach(([key, val]) => {
-                const hex = document.getElementById(`palette-${key}-hex`);
-                const picker = document.getElementById(`palette-${key}-picker`);
-                if (hex) hex.value = val;
-                if (picker) picker.value = val;
-            });
-
-            try {
-                localStorage.setItem(STORAGE_KEY_PALETTE, JSON.stringify(activePalette));
-            } catch (e) {}
-        }
-
-        function syncPaletteHexToPicker(channel, value) {
-            const clean = String(value || '').trim();
-            if (!/^#[0-9a-fA-F]{6}$/.test(clean)) return;
-            activePalette[channel] = clean;
-            applyThemePaletteToDOM(activePalette);
-        }
-
-        function syncPalettePickerToHex(channel, value) {
-            const clean = String(value || '').trim();
-            if (!/^#[0-9a-fA-F]{6}$/.test(clean)) return;
-            activePalette[channel] = clean;
-            applyThemePaletteToDOM(activePalette);
-        }
-
-        function applyThemePreset(presetKey) {
-            const preset = THEME_PRESETS[presetKey];
-            if (!preset) return;
-            applyThemePaletteToDOM(preset);
-            showToast('Paleta de cores aplicada em tempo real!');
-        }
-
-        function resetThemePaletteToDefault() {
-            applyThemePaletteToDOM(DEFAULT_PALETTE);
-            showToast('Paleta restaurada para o padrão.');
-        }
-
-        // ==================== COMPRESSÃO DE IMAGEM ====================
-        async function compressImageToDataURL(file, maxWidth = 640, quality = 0.72) {
-            if (window.createImageBitmap) {
-                try {
-                    const bitmap = await createImageBitmap(file);
-                    let w = bitmap.width;
-                    let h = bitmap.height;
-                    if (w > maxWidth) {
-                        h = Math.round((h * maxWidth) / w);
-                        w = maxWidth;
-                    }
-                    const canvas = document.createElement('canvas');
-                    canvas.width = w;
-                    canvas.height = h;
-                    const ctx = canvas.getContext('2d');
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillRect(0, 0, w, h);
-                    ctx.drawImage(bitmap, 0, 0, w, h);
-                    if (typeof bitmap.close === 'function') bitmap.close();
-                    return canvas.toDataURL('image/jpeg', quality);
-                } catch (e) {}
-            }
-
-            return new Promise((resolve, reject) => {
-                const url = URL.createObjectURL(file);
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    let w = img.width || 640;
-                    let h = img.height || 480;
-                    if (w > maxWidth) {
-                        h = Math.round((h * maxWidth) / w);
-                        w = maxWidth;
-                    }
-                    canvas.width = w;
-                    canvas.height = h;
-                    const ctx = canvas.getContext('2d');
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillRect(0, 0, w, h);
-                    ctx.drawImage(img, 0, 0, w, h);
-                    URL.revokeObjectURL(url);
-                    resolve(canvas.toDataURL('image/jpeg', quality));
-                };
-                img.onerror = (err) => {
-                    URL.revokeObjectURL(url);
-                    reject(err);
-                };
-                img.src = url;
-            });
-        }
-
-        // ==================== AVALIAÇÕES ====================
-        function getCompanyRatingStats(company) {
-            const list = Array.isArray(company?.reviews) ? company.reviews : [];
-            if (list.length === 0) return { average: 5.0, count: 0 };
-            const total = list.reduce((sum, item) => sum + Math.max(1, Math.min(5, Number(item.rating) || 5)), 0);
-            return { average: total / list.length, count: list.length };
-        }
-
-        function renderStarsHtml(rating) {
-            const rounded = Math.round(Number(rating) || 0);
-            let html = '';
-            for (let i = 1; i <= 5; i++) {
-                html += i <= rounded
-                    ? '<i class="fa-solid fa-star text-amber-400"></i>'
-                    : '<i class="fa-regular fa-star text-slate-300"></i>';
-            }
-            return html;
-        }
-
-        function selectReviewRating(stars) {
-            const input = document.getElementById('review-rating-value');
-            if (input) input.value = String(stars);
-            document.querySelectorAll('.review-star-btn').forEach(btn => {
-                const s = Number(btn.getAttribute('data-star'));
-                btn.classList.toggle('text-amber-400', s <= stars);
-                btn.classList.toggle('text-slate-300', s > stars);
-            });
-        }
-
-        function handleSubmitCompanyReview(event, companyId) {
-            event.preventDefault();
-            const company = companies.find(c => String(c.id) === String(companyId));
-            if (!company) return;
-
-            const author = (document.getElementById('review-author-name')?.value || '').trim();
-            const comment = (document.getElementById('review-comment-text')?.value || '').trim();
-            const rating = Math.max(1, Math.min(5, Number(document.getElementById('review-rating-value')?.value || 5)));
-
-            if (!author || !comment) {
-                showToast('Preencha seu nome e comentário para avaliar.', 'error');
-                return;
-            }
-
-            if (!Array.isArray(company.reviews)) company.reviews = [];
-            company.reviews.unshift({
-                id: 'rev-' + Date.now(),
-                author,
-                rating,
-                comment,
-                date: new Date().toISOString().slice(0, 10)
-            });
-
-            saveCompanies();
-            showToast('Avaliação publicada com sucesso!');
-            openCompanyProfile(companyId, false);
-        }
-
-        // ==================== NAVEGAÇÃO ====================
-        function navigateTo(viewName, companyId = null) {
-            ['vitrine', 'empresa', 'planos', 'cadastro', 'admin'].forEach(v => {
-                const el = document.getElementById(`view-${v}`);
-                if (el) el.classList.add('hidden');
-            });
-
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('bg-indigo-50', 'text-indigo-700');
-                btn.classList.add('text-slate-600');
-            });
-
-            document.querySelectorAll('.mob-btn').forEach(btn => {
-                btn.classList.remove('bg-indigo-50', 'text-indigo-700');
-                btn.classList.add('bg-slate-100', 'text-slate-600');
-            });
-
-            const activeNav = document.getElementById(`nav-${viewName}`);
-            if (activeNav) {
-                activeNav.classList.add('bg-indigo-50', 'text-indigo-700');
-                activeNav.classList.remove('text-slate-600');
-            }
-
-            const activeMob = document.getElementById(`mob-${viewName}`);
-            if (activeMob) {
-                activeMob.classList.add('bg-indigo-50', 'text-indigo-700');
-                activeMob.classList.remove('bg-slate-100', 'text-slate-600');
-            }
-
-            const targetView = document.getElementById(`view-${viewName}`);
-            if (targetView) targetView.classList.remove('hidden');
-
-            if (viewName === 'vitrine') {
-                currentViewingCompanyId = null;
-                if (window.location.hash === '#admin') {
-                    try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
-                }
-                renderLogoMarquee();
-                renderVitrine();
-                renderAffiliateOffers();
-            } else if (viewName === 'empresa' && companyId) {
-                openCompanyProfile(companyId, false);
-            } else if (viewName === 'cadastro') {
-                syncCadastroViewState();
-            } else if (viewName === 'admin') {
-                if (window.location.hash !== '#admin') {
-                    try { history.replaceState(null, '', '#admin'); } catch (e) {}
-                }
-                renderAdminView();
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function handleUrlHashRouting() {
-            const hash = window.location.hash || '';
-            if (hash === '#admin') {
-                navigateTo('admin');
-                return;
-            }
-            if (hash.startsWith('#empresa/')) {
-                const compId = decodeURIComponent(hash.replace('#empresa/', '').split('/')[0] || '');
-                if (companies.some(c => String(c.id) === String(compId))) {
-                    openCompanyProfile(compId, false);
-                }
-            }
-        }
-
-        // ==================== VITRINE & MARQUEE ====================
-        function renderLogoMarquee() {
-            const container = document.getElementById('companies-logo-marquee');
-            if (!container) return;
-
-            const approved = companies.filter(c => c.status === 'approved');
-            if (approved.length === 0) {
-                container.innerHTML = '<span class="text-xs text-slate-400 px-4">Nenhuma empresa ativa no momento.</span>';
-                return;
-            }
-
-            const loopItems = [...approved, ...approved, ...approved];
-            container.innerHTML = loopItems.map(comp => `
-                <button type="button" data-company-id="${escapeHtml(comp.id)}" class="js-open-company shrink-0 flex items-center gap-3 bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 rounded-2xl px-3.5 py-2 transition-all group">
-                    <img src="${sanitizeSafeUrl(comp.image)}" alt="${escapeHtml(comp.name)}" onerror="this.src='${FALLBACK_COMPANY_IMAGE}'" class="w-9 h-9 rounded-xl object-cover border border-slate-200">
-                    <div class="text-left">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-xs font-bold text-slate-800 group-hover:text-indigo-700">${escapeHtml(comp.name)}</span>
-                            ${comp.featured ? '<i class="fa-solid fa-star text-[10px] text-amber-500"></i>' : ''}
-                        </div>
-                        <span class="block text-[10px] text-slate-500">${escapeHtml(comp.category)}</span>
-                    </div>
-                </button>
-            `).join('');
-
-            container.querySelectorAll('.js-open-company').forEach(btn => {
-                btn.addEventListener('click', () => openCompanyProfile(btn.getAttribute('data-company-id')));
-            });
-        }
-
-        function renderVitrine() {
-            const approved = companies.filter(c => c.status === 'approved');
-            approved.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-
-            const categories = ['Todas', ...new Set(approved.map(c => c.category))];
-            const filtersEl = document.getElementById('category-filters');
-            if (filtersEl) {
-                filtersEl.innerHTML = categories.map(cat => {
-                    const active = selectedCategory === cat;
-                    return `
-                        <button type="button" data-category="${escapeHtml(cat)}" class="js-category-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all ${active ? 'bg-indigo-600 text-white shadow-2xs' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
-                            ${escapeHtml(cat)}
-                        </button>
-                    `;
-                }).join('');
-
-                filtersEl.querySelectorAll('.js-category-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        selectedCategory = btn.getAttribute('data-category') || 'Todas';
-                        renderVitrine();
-                    });
-                });
-            }
-
-            const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
-            const filtered = approved.filter(comp => {
-                const matchCategory = selectedCategory === 'Todas' || comp.category === selectedCategory;
-                const matchQuery = !query ||
-                    comp.name.toLowerCase().includes(query) ||
-                    comp.description.toLowerCase().includes(query) ||
-                    comp.category.toLowerCase().includes(query) ||
-                    (comp.address && comp.address.toLowerCase().includes(query));
-                return matchCategory && matchQuery;
-            });
-
-            const countEl = document.getElementById('results-count');
-            if (countEl) countEl.textContent = filtered.length;
-
-            const grid = document.getElementById('companies-grid');
-            const emptyState = document.getElementById('empty-state');
-            if (!grid || !emptyState) return;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            grid.innerHTML = filtered.map(c => {
-                const safeId = escapeHtml(c.id);
-                const safeName = escapeHtml(c.name);
-                const safeCategory = escapeHtml(c.category);
-                const safeAddress = escapeHtml(c.address || 'Fernandópolis - SP');
-                const safeDesc = escapeHtml(c.description);
-                const safeImg = sanitizeSafeUrl(c.image);
-                const waPhone = sanitizePhone(c.whatsapp);
-                const waText = encodeURIComponent(`Olá ${c.name}! Encontrei sua empresa no ConectaLocal Guia Comercial.`);
-                const stats = getCompanyRatingStats(c);
-
-                return `
-                    <article class="bg-white rounded-3xl border ${c.featured ? 'border-indigo-300 ring-2 ring-indigo-500/10' : 'border-slate-200'} overflow-hidden shadow-2xs hover:shadow-lg transition-all flex flex-col justify-between group">
-                        <div>
-                            <div class="relative h-48 bg-slate-100 overflow-hidden cursor-pointer js-open-company" data-company-id="${safeId}">
-                                <img src="${safeImg}" onerror="this.src='${FALLBACK_COMPANY_IMAGE}'" alt="${safeName}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                ${c.featured ? `
-                                    <span class="brand-gradient-pill absolute top-3 left-3 bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-[10px] font-extrabold px-3 py-1 rounded-full shadow-sm">
-                                        <i class="fa-solid fa-star text-amber-300 mr-1"></i> DESTAQUE
-                                    </span>
-                                ` : ''}
-                                <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-xs text-slate-900 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-2xs flex items-center gap-1">
-                                    <i class="fa-solid fa-star text-amber-400"></i>
-                                    <span>${stats.average.toFixed(1).replace('.', ',')}</span>
-                                    <span class="text-slate-400 font-semibold">(${stats.count})</span>
-                                </span>
-                                <span class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-xs text-white text-[11px] font-semibold px-3 py-1 rounded-lg">
-                                    ${safeCategory}
-                                </span>
-                            </div>
-
-                            <div class="p-5">
-                                <h3 data-company-id="${safeId}" class="js-open-company font-extrabold text-lg text-slate-900 group-hover:text-indigo-700 transition-colors cursor-pointer mb-1">
-                                    ${safeName}
-                                </h3>
-                                <div class="inline-flex items-center gap-1.5 text-xs mb-2.5">
-                                    <span class="flex items-center gap-0.5 text-[11px]">${renderStarsHtml(stats.average)}</span>
-                                    <span class="font-bold text-slate-700">${stats.average.toFixed(1).replace('.', ',')}</span>
-                                    <span class="text-slate-400">(${stats.count} ${stats.count === 1 ? 'avaliação' : 'avaliações'})</span>
-                                </div>
-                                <p class="text-xs text-slate-500 mb-3 flex items-start gap-1.5">
-                                    <i class="fa-solid fa-location-dot text-indigo-600 mt-0.5 shrink-0"></i>
-                                    <span>${safeAddress}</span>
-                                </p>
-                                <p class="text-sm text-slate-600 line-clamp-3 leading-relaxed">
-                                    ${safeDesc}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center gap-2">
-                            <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl text-center shadow-2xs transition-colors flex items-center justify-center gap-1.5">
-                                <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
-                            </a>
-                            <button type="button" data-company-id="${safeId}" class="js-open-company py-2.5 px-3.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-xl transition-colors">
-                                Ver Página
-                            </button>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-
-            grid.querySelectorAll('.js-open-company').forEach(el => {
-                el.addEventListener('click', () => openCompanyProfile(el.getAttribute('data-company-id')));
-            });
-        }
-
-        function resetFilters() {
-            selectedCategory = 'Todas';
-            const input = document.getElementById('search-input');
-            if (input) input.value = '';
-            renderVitrine();
-        }
-
-        // ==================== PÁGINA EXCLUSIVA DA EMPRESA ====================
-        function openCompanyProfile(companyId, pushHash = true) {
-            const company = companies.find(c => String(c.id) === String(companyId));
-            if (!company) {
-                showToast('Empresa não encontrada.', 'error');
-                navigateTo('vitrine');
-                return;
-            }
-
-            currentViewingCompanyId = company.id;
-
-            ['vitrine', 'planos', 'cadastro', 'admin'].forEach(v => {
-                const el = document.getElementById(`view-${v}`);
-                if (el) el.classList.add('hidden');
-            });
-
-            const profileView = document.getElementById('view-empresa');
-            if (profileView) profileView.classList.remove('hidden');
-
-            if (pushHash) {
-                try {
-                    history.replaceState(null, '', `#empresa/${encodeURIComponent(company.id)}`);
-                } catch (e) {}
-            }
-
-            const safeName = escapeHtml(company.name);
-            const safeCategory = escapeHtml(company.category);
-            const safeAddress = escapeHtml(company.address || 'Fernandópolis - SP');
-            const safeDesc = escapeHtml(company.description);
-            const safeImg = sanitizeSafeUrl(company.image);
-            const waPhone = sanitizePhone(company.whatsapp);
-            const waText = encodeURIComponent(`Olá ${company.name}! Vi sua página no ConectaLocal Guia Comercial.`);
-            const externalLink = sanitizeExternalLink(company.link);
-            const mapQuery = encodeURIComponent(company.address || 'Fernandópolis - SP');
-            const shareUrl = getCompanyShareUrl(company.id);
-            const stats = getCompanyRatingStats(company);
-            const reviews = Array.isArray(company.reviews) ? company.reviews : [];
-
-            const reviewsListHtml = reviews.length === 0
-                ? `<div class="p-5 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">Ainda não há avaliações para esta empresa. Seja o primeiro a avaliar!</div>`
-                : reviews.map(rev => `
-                    <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                        <div class="flex items-center justify-between gap-2 mb-1.5">
-                            <div class="flex items-center gap-2">
-                                <span class="w-8 h-8 rounded-full bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center">
-                                    ${escapeHtml(String(rev.author || 'C').charAt(0).toUpperCase())}
-                                </span>
-                                <div>
-                                    <span class="font-bold text-xs text-slate-900 block">${escapeHtml(rev.author)}</span>
-                                    <span class="text-[10px] text-emerald-700 font-semibold"><i class="fa-solid fa-circle-check mr-0.5"></i> Avaliação verificada</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-[11px] flex items-center gap-0.5">${renderStarsHtml(rev.rating)}</span>
-                                <span class="text-[10px] text-slate-400">${escapeHtml(rev.date || '')}</span>
-                            </div>
-                        </div>
-                        <p class="text-xs text-slate-600 leading-relaxed mt-1">${escapeHtml(rev.comment)}</p>
-                    </div>
-                `).join('');
-
-            // Visitantes públicos NÃO recebem gerador de vídeo ou gerador de cartão NFC/QR Code na página da empresa
-            const adminOnlyCardHtml = isAdminLoggedIn ? `
-                <div class="bg-slate-900 text-white rounded-2xl p-5 border border-slate-800 space-y-3">
-                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 text-[10px] font-extrabold uppercase">Ferramentas Admin</span>
-                    <h4 class="text-sm font-extrabold">Recursos Exclusivos do Criador</h4>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="openNfcQrModal('${escapeHtml(company.id)}')" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs">
-                            <i class="fa-solid fa-qrcode mr-1"></i> NFC & QR
-                        </button>
-                        <button type="button" onclick="openPromoVideoModal('${escapeHtml(company.id)}')" class="py-2.5 px-3 bg-fuchsia-600 hover:bg-fuchsia-700 text-white font-bold rounded-xl text-xs">
-                            <i class="fa-solid fa-film mr-1"></i> Vídeo 9:16
-                        </button>
-                    </div>
-                </div>
-            ` : '';
-
-            const container = document.getElementById('company-profile-container');
-            if (!container) return;
-
-            container.innerHTML = `
-                <div class="relative h-64 sm:h-80 bg-slate-900">
-                    <img src="${safeImg}" onerror="this.src='${FALLBACK_COMPANY_IMAGE}'" alt="${safeName}" class="w-full h-full object-cover opacity-85">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
-                    <div class="absolute bottom-6 left-6 right-6 text-white">
-                        <div class="flex flex-wrap items-center gap-2 mb-2">
-                            <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold">${safeCategory}</span>
-                            ${company.featured ? '<span class="px-3 py-1 rounded-full bg-amber-400 text-amber-950 text-xs font-extrabold"><i class="fa-solid fa-star mr-1"></i> Destaque</span>' : ''}
-                            <span class="px-3 py-1 rounded-full bg-slate-900/80 border border-white/15 text-white text-xs font-extrabold flex items-center gap-1.5">
-                                <i class="fa-solid fa-star text-amber-400"></i>
-                                <span>${stats.average.toFixed(1).replace('.', ',')}</span>
-                                <span class="text-slate-300 font-medium">(${stats.count})</span>
-                            </span>
-                        </div>
-                        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">${safeName}</h1>
-                        <p class="text-xs sm:text-sm text-slate-200 mt-1 flex items-center gap-1.5">
-                            <i class="fa-solid fa-location-dot text-emerald-400"></i> ${safeAddress}
-                        </p>
-                    </div>
-                </div>
-
-                <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    <div class="lg:col-span-7 space-y-6">
-                        <div>
-                            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 mb-2">Sobre a Empresa & Serviços</h2>
-                            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">${safeDesc}</p>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row gap-3">
-                            <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" class="flex-1 py-4 px-5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 text-sm">
-                                <i class="fa-brands fa-whatsapp text-xl"></i> Falar no WhatsApp Agora
-                            </a>
-                            ${externalLink ? `
-                                <a href="${escapeHtml(externalLink)}" target="_blank" rel="noopener noreferrer" class="py-4 px-5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl transition-colors flex items-center justify-center gap-2 text-sm">
-                                    <i class="fa-solid fa-globe"></i> Instagram / Site
-                                </a>
-                            ` : ''}
-                        </div>
-
-                        <!-- Avaliações dos Clientes -->
-                        <div class="pt-6 border-t border-slate-200 space-y-4">
-                            <div class="flex items-center justify-between gap-3">
-                                <div>
-                                    <h3 class="text-base font-extrabold text-slate-900">Avaliações dos Clientes</h3>
-                                    <p class="text-xs text-slate-500">Nota média ${stats.average.toFixed(1).replace('.', ',')} • ${stats.count} ${stats.count === 1 ? 'avaliação' : 'avaliações'}</p>
-                                </div>
-                                <div class="text-amber-400 text-sm">${renderStarsHtml(stats.average)}</div>
-                            </div>
-
-                            <form onsubmit="handleSubmitCompanyReview(event, '${escapeHtml(company.id)}')" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-extrabold text-slate-800 uppercase">Adicionar Avaliação</span>
-                                    <div class="flex items-center gap-1">
-                                        ${[1, 2, 3, 4, 5].map(star => `
-                                            <button type="button" onclick="selectReviewRating(${star})" data-star="${star}" class="review-star-btn text-lg text-amber-400 hover:scale-110 transition-transform">
-                                                <i class="fa-solid fa-star"></i>
-                                            </button>
-                                        `).join('')}
-                                    </div>
-                                </div>
-                                <input type="hidden" id="review-rating-value" value="5">
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                    <input type="text" id="review-author-name" required maxlength="50" placeholder="Seu nome *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:ring-2 focus:ring-indigo-500">
-                                    <input type="text" id="review-comment-text" required maxlength="240" placeholder="Escreva sua avaliação *" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:ring-2 focus:ring-indigo-500">
-                                </div>
-                                <div class="flex justify-end">
-                                    <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs">
-                                        Publicar Avaliação
-                                    </button>
-                                </div>
-                            </form>
-
-                            <div class="space-y-3">${reviewsListHtml}</div>
-                        </div>
-
-                        <!-- Mapa Incorporado -->
-                        <div class="pt-4">
-                            <div class="flex items-center justify-between mb-2.5">
-                                <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                                    <i class="fa-solid fa-map-location-dot text-indigo-600"></i> Localização no Mapa
-                                </h3>
-                                <a href="https://www.google.com/maps/search/?api=1&query=${mapQuery}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-indigo-600 hover:underline">
-                                    Abrir no Google Maps →
-                                </a>
-                            </div>
-                            <div class="rounded-2xl overflow-hidden border border-slate-200 h-60 bg-slate-100">
-                                <iframe
-                                    title="Mapa de ${safeName}"
-                                    width="100%"
-                                    height="100%"
-                                    style="border:0"
-                                    loading="lazy"
-                                    referrerpolicy="no-referrer-when-downgrade"
-                                    src="https://maps.google.com/maps?q=${mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed">
-                                </iframe>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Coluna Lateral -->
-                    <div class="lg:col-span-5 space-y-4">
-                        <div class="bg-indigo-50/70 rounded-2xl p-5 border border-indigo-200 space-y-3">
-                            <span class="block text-xs font-extrabold text-indigo-900 uppercase">
-                                <i class="fa-solid fa-share-nodes mr-1"></i> Compartilhar Página
-                            </span>
-                            <p class="text-xs text-indigo-800">Envie o link direto desta empresa para clientes e contatos:</p>
-                            <input type="text" readonly value="${escapeHtml(shareUrl)}" class="w-full px-3 py-2 rounded-xl bg-white border border-indigo-200 text-[11px] font-mono text-slate-600 outline-none">
-                            <div class="grid grid-cols-2 gap-2">
-                                <button type="button" onclick="copyCompanyShareUrl()" class="py-2.5 px-3 bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold rounded-xl text-xs transition-colors">
-                                    Copiar Link
-                                </button>
-                                <button type="button" onclick="shareCompanyOnWhatsApp()" class="py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs transition-colors">
-                                    Enviar no Whats
-                                </button>
-                            </div>
-                        </div>
-                        ${adminOnlyCardHtml}
-                    </div>
-                </div>
-            `;
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function getCompanyShareUrl(companyId) {
-            const origin = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
-                ? (window.location.origin + window.location.pathname)
-                : `${SITE_BASE_URL}/`;
-            return `${origin}#empresa/${encodeURIComponent(companyId)}`;
-        }
-
-        function copyCompanyShareUrl() {
-            if (!currentViewingCompanyId) return;
-            copyTextFallback(getCompanyShareUrl(currentViewingCompanyId));
-            showToast('Link exclusivo da empresa copiado!');
-        }
-
-        function shareCompanyOnWhatsApp() {
-            if (!currentViewingCompanyId) return;
-            const comp = companies.find(c => String(c.id) === String(currentViewingCompanyId));
-            const url = getCompanyShareUrl(currentViewingCompanyId);
-            const msg = encodeURIComponent(`Confira *${comp ? comp.name : 'esta empresa'}* no ConectaLocal:\n${url}`);
-            window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener,noreferrer');
-        }
-
-        // ==================== AFILIADOS ====================
-        function setAffiliateFilter(platform) {
-            selectedAffiliateFilter = platform;
-            document.querySelectorAll('.aff-filter-btn').forEach(btn => {
-                const isSelected = btn.id === `aff-filter-${platform}`;
-                btn.classList.toggle('bg-white', isSelected);
-                btn.classList.toggle('text-slate-900', isSelected);
-                btn.classList.toggle('ring-2', isSelected);
-                btn.classList.toggle('ring-white', isSelected);
-            });
-            renderAffiliateOffers();
-        }
-
-        function renderAffiliateOffers() {
-            const grid = document.getElementById('affiliate-offers-grid');
-            if (!grid) return;
-
-            const list = selectedAffiliateFilter === 'Todas'
-                ? affiliateOffers
-                : affiliateOffers.filter(item => item.platform === selectedAffiliateFilter);
-
-            if (list.length === 0) {
-                grid.innerHTML = '<p class="text-xs text-slate-300 col-span-full text-center py-6">Nenhuma oferta nesta plataforma no momento.</p>';
-                return;
-            }
-
-            grid.innerHTML = list.map(offer => {
-                let badgeClass = 'bg-orange-500 text-white';
-                if (offer.platform === 'Mercado Livre') badgeClass = 'bg-yellow-400 text-slate-950';
-                if (offer.platform === 'Lomadee') badgeClass = 'bg-sky-500 text-white';
-                const safeHref = sanitizeExternalLink(offer.url) || 'https://shopee.com.br';
-
-                return `
-                    <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl overflow-hidden flex flex-col justify-between hover:bg-white/15 transition-all">
-                        <div>
-                            <div class="relative h-40 bg-slate-800">
-                                <img src="${sanitizeSafeUrl(offer.image)}" alt="${escapeHtml(offer.title)}" onerror="this.src='${FALLBACK_COMPANY_IMAGE}'" class="w-full h-full object-cover">
-                                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeClass}">
-                                    ${escapeHtml(offer.platform)}
-                                </span>
-                            </div>
-                            <div class="p-4">
-                                <h3 class="text-sm font-bold text-white line-clamp-2 mb-2">${escapeHtml(offer.title)}</h3>
-                                <p class="text-lg font-extrabold text-emerald-300">${escapeHtml(offer.price)}</p>
-                            </div>
-                        </div>
-                        <div class="px-4 pb-4">
-                            <a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="block w-full py-2.5 px-3 bg-white hover:bg-amber-300 text-slate-950 font-extrabold text-xs rounded-xl text-center transition-colors">
-                                Ver Oferta →
-                            </a>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // ==================== CHECKOUT PIX + CADASTRO PÓS-PAGAMENTO ====================
-        function crc16CCITT(str) {
-            let crc = 0xFFFF;
-            for (let i = 0; i < str.length; i++) {
-                crc ^= str.charCodeAt(i) << 8;
-                for (let j = 0; j < 8; j++) {
-                    crc = ((crc & 0x8000) !== 0) ? (((crc << 1) ^ 0x1021) & 0xFFFF) : ((crc << 1) & 0xFFFF);
-                }
-            }
-            return crc.toString(16).toUpperCase().padStart(4, '0');
-        }
-
-        function formatEMV(id, value) {
-            return `${id}${String(value.length).padStart(2, '0')}${value}`;
-        }
-
-        function generatePixPayload(rawKey, amount) {
-            const digits = String(rawKey || PIX_KEY).replace(/\D/g, '');
-            const keyFmt = (digits.length === 11 && !String(rawKey).includes('@')) ? `+55${digits}` : String(rawKey || PIX_KEY).trim();
-            const merchantAccount = formatEMV('00', 'br.gov.bcb.pix') + formatEMV('01', keyFmt);
-            const payload =
-                formatEMV('00', '01') +
-                formatEMV('26', merchantAccount) +
-                formatEMV('52', '0000') +
-                formatEMV('53', '986') +
-                formatEMV('54', Number(amount || 0).toFixed(2)) +
-                formatEMV('58', 'BR') +
-                formatEMV('59', 'CONECTALOCAL GUIA') +
-                formatEMV('60', 'FERNANDOPOLIS') +
-                formatEMV('62', formatEMV('05', 'CONECTALOCAL')) +
-                '6304';
-            return payload + crc16CCITT(payload);
-        }
-
-        function openCheckoutModal(planName, price, featured) {
-            pendingCheckout = { plan: planName, price: Number(price), featured: Boolean(featured) };
-            document.getElementById('modal-plan-title').textContent = planName;
-            document.getElementById('modal-plan-price').textContent = formatBRL(price);
-            document.getElementById('pix-amount-label').textContent = formatBRL(price);
-            document.getElementById('checkout-pix-key-display').textContent = PIX_KEY;
-
-            const pixCode = generatePixPayload(PIX_KEY, price);
-            document.getElementById('pix-copy-code').value = pixCode;
-
-            const qrBox = document.getElementById('pix-qrcode-canvas');
-            if (qrBox) {
-                qrBox.innerHTML = '';
-                if (typeof QRCode !== 'undefined') {
-                    new QRCode(qrBox, {
-                        text: pixCode,
-                        width: 128,
-                        height: 128,
-                        colorDark: '#0f172a',
-                        colorLight: '#ffffff',
-                        correctLevel: QRCode.CorrectLevel.M
-                    });
-                }
-            }
-
-            document.getElementById('checkout-modal').classList.remove('hidden');
-        }
-
-        function closeCheckoutModal() {
-            document.getElementById('checkout-modal').classList.add('hidden');
-        }
-
-        function copyPixCode() {
-            copyTextFallback(document.getElementById('pix-copy-code').value);
-            showToast('Código PIX Copia e Cola copiado!');
-        }
-
-        function confirmPaymentAndUnlock() {
-            paymentSession = {
-                unlocked: true,
-                plan: pendingCheckout.plan,
-                price: pendingCheckout.price,
-                featured: pendingCheckout.featured,
-                token: 'PAY-' + Math.floor(100000 + Math.random() * 900000)
-            };
-            savePaymentSession();
-            closeCheckoutModal();
-            updateUnlockedBadge();
-            showToast('Pagamento confirmado! Formulário de cadastro liberado.');
-            navigateTo('cadastro');
-        }
-
-        function updateUnlockedBadge() {
-            const badge = document.getElementById('badge-unlocked');
-            if (badge) badge.classList.toggle('hidden', !paymentSession.unlocked);
-        }
-
-        function syncCadastroViewState() {
-            const locked = document.getElementById('cadastro-locked');
-            const unlocked = document.getElementById('cadastro-unlocked');
-            if (!locked || !unlocked) return;
-
-            if (paymentSession.unlocked) {
-                locked.classList.add('hidden');
-                unlocked.classList.remove('hidden');
-                document.getElementById('active-plan-label').textContent = paymentSession.plan || 'Plano Ativo';
-                document.getElementById('active-token-label').textContent = paymentSession.token || 'PAY-ATIVO';
-                const badgeFeat = document.getElementById('preview-badge-featured');
-                if (badgeFeat) badgeFeat.classList.toggle('hidden', !paymentSession.featured);
-                updateLivePreview();
-            } else {
-                locked.classList.remove('hidden');
-                unlocked.classList.add('hidden');
-            }
-        }
-
-        async function handleImageUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            isUploadingImage = true;
-            const label = document.getElementById('comp-upload-label');
-            if (label) label.textContent = 'Otimizando foto...';
-            try {
-                const url = await compressImageToDataURL(file, 640, 0.72);
-                document.getElementById('preview-img').src = url;
-                document.getElementById('comp-image-url').value = url;
-                showToast('Foto carregada na prévia!');
-            } catch (e) {
-                showToast('Erro ao processar a foto.', 'error');
-            } finally {
-                isUploadingImage = false;
-                if (label) label.textContent = 'Enviar Foto do Dispositivo';
-            }
-        }
-
-        function handleImageUrlInput() {
-            const url = sanitizeSafeUrl(document.getElementById('comp-image-url').value.trim(), '');
-            if (url) document.getElementById('preview-img').src = url;
-        }
-
-        function updateLivePreview() {
-            const name = (document.getElementById('comp-name')?.value || '').trim() || 'Nome da sua Empresa';
-            const cat = document.getElementById('comp-category')?.value || 'Alimentação';
-            const addr = (document.getElementById('comp-address')?.value || '').trim() || 'Endereço / Bairro';
-            const desc = (document.getElementById('comp-desc')?.value || '').trim() || 'A descrição dos seus serviços aparecerá aqui para atrair novos clientes todos os dias.';
-
-            document.getElementById('preview-name').textContent = name;
-            document.getElementById('preview-category').textContent = cat;
-            document.getElementById('preview-address').innerHTML = `<i class="fa-solid fa-location-dot text-indigo-500"></i> ${escapeHtml(addr)}`;
-            document.getElementById('preview-desc').textContent = desc;
-        }
-
-        function handleCompanySubmit(event) {
-            event.preventDefault();
-            if (isUploadingImage) {
-                showToast('Aguarde o envio da imagem concluir.', 'error');
-                return;
-            }
-            if (!paymentSession.unlocked) {
-                showToast('Conclua o pagamento antes de cadastrar.', 'error');
-                return;
-            }
-
-            const newComp = {
-                id: 'comp-' + Date.now(),
-                name: (document.getElementById('comp-name')?.value || '').trim(),
-                category: document.getElementById('comp-category')?.value || 'Alimentação',
-                whatsapp: sanitizePhone(document.getElementById('comp-whatsapp')?.value || ''),
-                address: (document.getElementById('comp-address')?.value || '').trim(),
-                description: (document.getElementById('comp-desc')?.value || '').trim(),
-                image: sanitizeSafeUrl(document.getElementById('comp-image-url')?.value || ''),
-                link: sanitizeExternalLink(document.getElementById('comp-link')?.value || ''),
-                plan: paymentSession.plan || 'Plano Mensal',
-                price: paymentSession.price || 29.90,
-                featured: Boolean(paymentSession.featured),
-                status: 'approved',
-                reviews: []
-            };
-
-            companies.unshift(newComp);
-            saveCompanies();
-
-            paymentSession = { unlocked: false, plan: '', price: 0, featured: false, token: '' };
-            savePaymentSession();
-            updateUnlockedBadge();
-            document.getElementById('company-form').reset();
-            document.getElementById('preview-img').src = FALLBACK_COMPANY_IMAGE;
-            updateLivePreview();
-            showToast('Anúncio publicado na vitrine com sucesso!');
-            openCompanyProfile(newComp.id, true);
-        }
-
-        // ==================== PAINEL ADMINISTRATIVO ====================
-        function handleAdminLogin(event) {
-            event.preventDefault();
-            const typed = (document.getElementById('admin-pin-input')?.value || '').trim();
-            if (typed === DEFAULT_ADMIN_PIN) {
-                isAdminLoggedIn = true;
-                document.getElementById('admin-pin-input').value = '';
-                renderAdminView();
-                showToast('Acesso ao Painel Administrativo liberado!');
-            } else {
-                showToast('Senha incorreta. Use Admin@2026.', 'error');
-            }
-        }
-
-        function resetAdminPasswordToDefault() {
-            const input = document.getElementById('admin-pin-input');
-            if (input) input.value = DEFAULT_ADMIN_PIN;
-            showToast('Senha padrão Admin@2026 preenchida.');
-        }
-
-        function togglePasswordVisibility(inputId, iconId) {
-            const input = document.getElementById(inputId);
-            const icon = document.getElementById(iconId);
-            if (!input || !icon) return;
-            const show = input.type === 'password';
-            input.type = show ? 'text' : 'password';
-            icon.classList.toggle('fa-eye', !show);
-            icon.classList.toggle('fa-eye-slash', show);
-        }
-
-        function logoutAdmin() {
-            isAdminLoggedIn = false;
-            renderAdminView();
-            navigateTo('vitrine');
-        }
-
-        function renderAdminView() {
-            const loginBox = document.getElementById('admin-login-box');
-            const dashboard = document.getElementById('admin-dashboard');
-            if (!loginBox || !dashboard) return;
-
-            if (!isAdminLoggedIn) {
-                loginBox.classList.remove('hidden');
-                dashboard.classList.add('hidden');
-                return;
-            }
-
-            loginBox.classList.add('hidden');
-            dashboard.classList.remove('hidden');
-            applyThemePaletteToDOM(activePalette);
-
-            const approvedCount = companies.filter(c => c.status === 'approved').length;
-            const pendingCount = companies.filter(c => c.status === 'pending').length;
-            const revenue = companies.reduce((sum, c) => sum + Number(c.price || 0), 0);
-
-            document.getElementById('stat-total').textContent = companies.length;
-            document.getElementById('stat-approved').textContent = approvedCount;
-            document.getElementById('stat-pending').textContent = pendingCount;
-            document.getElementById('stat-revenue').textContent = formatBRL(revenue);
-
-            const filter = (document.getElementById('admin-search-companies')?.value || '').trim().toLowerCase();
-            const list = companies.filter(c =>
-                !filter ||
-                c.name.toLowerCase().includes(filter) ||
-                c.category.toLowerCase().includes(filter)
-            );
-
-            const listEl = document.getElementById('admin-companies-list');
-            if (!listEl) return;
-
-            if (list.length === 0) {
-                listEl.innerHTML = '<p class="p-6 text-center text-xs text-slate-500">Nenhuma empresa encontrada.</p>';
-                return;
-            }
-
-            listEl.innerHTML = list.map(c => {
-                const stats = getCompanyRatingStats(c);
-                return `
-                    <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
-                        <div class="flex items-center gap-3.5 min-w-0">
-                            <img src="${sanitizeSafeUrl(c.image)}" alt="${escapeHtml(c.name)}" onerror="this.src='${FALLBACK_COMPANY_IMAGE}'" class="w-14 h-14 rounded-2xl object-cover border border-slate-200 shrink-0">
-                            <div class="min-w-0">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(c.name)}</h4>
-                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.status === 'approved' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
-                                        ${c.status === 'approved' ? 'Publicado' : 'Pendente'}
-                                    </span>
-                                    ${c.featured ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-amber-950">Destaque</span>' : ''}
-                                </div>
-                                <p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(c.category)} • ${escapeHtml(c.plan)} (${formatBRL(c.price)}) • ⭐ ${stats.average.toFixed(1).replace('.', ',')} (${stats.count})</p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="openNfcQrModal('${escapeHtml(c.id)}')" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-xl text-xs">
-                                <i class="fa-solid fa-qrcode mr-1"></i> NFC & QR
-                            </button>
-                            <button type="button" onclick="openPromoVideoModal('${escapeHtml(c.id)}')" class="px-3 py-1.5 bg-fuchsia-50 hover:bg-fuchsia-100 text-fuchsia-700 font-bold rounded-xl text-xs">
-                                <i class="fa-solid fa-film mr-1"></i> Vídeo 9:16
-                            </button>
-                            <button type="button" onclick="openAdminCompanyModal('${escapeHtml(c.id)}')" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-xl text-xs">
-                                <i class="fa-solid fa-pen-to-square mr-1"></i> Editar
-                            </button>
-                            <button type="button" onclick="toggleCompanyStatus('${escapeHtml(c.id)}')" class="px-3 py-1.5 ${c.status === 'approved' ? 'bg-amber-50 text-amber-700 hover:bg-amber-100' : 'bg-emerald-600 text-white hover:bg-emerald-700'} font-bold rounded-xl text-xs">
-                                ${c.status === 'approved' ? 'Pausar' : 'Aprovar'}
-                            </button>
-                            <button type="button" onclick="deleteCompany('${escapeHtml(c.id)}')" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold rounded-xl text-xs" title="Excluir">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function toggleCompanyStatus(id) {
-            const comp = companies.find(c => String(c.id) === String(id));
-            if (!comp) return;
-            comp.status = comp.status === 'approved' ? 'pending' : 'approved';
-            saveCompanies();
-            renderAdminView();
-            showToast(comp.status === 'approved' ? 'Empresa aprovada e publicada!' : 'Empresa pausada.');
-        }
-
-        function deleteCompany(id) {
-            companies = companies.filter(c => String(c.id) !== String(id));
-            saveCompanies();
-            renderAdminView();
-            showToast('Empresa removida.');
-        }
-
-        function openAdminCompanyModal(companyId = null) {
-            const modal = document.getElementById('admin-company-modal');
-            const titleEl = document.getElementById('admin-modal-company-title');
-            const form = document.getElementById('admin-company-form');
-            if (!modal || !form) return;
-
-            form.reset();
-            document.getElementById('admin-edit-comp-id').value = '';
-            document.getElementById('admin-comp-img-preview').src = FALLBACK_COMPANY_IMAGE;
-
-            if (companyId) {
-                const comp = companies.find(c => String(c.id) === String(companyId));
-                if (comp) {
-                    titleEl.textContent = 'Editar Empresa';
-                    document.getElementById('admin-edit-comp-id').value = comp.id;
-                    document.getElementById('admin-comp-name').value = comp.name;
-                    document.getElementById('admin-comp-category').value = comp.category;
-                    document.getElementById('admin-comp-whatsapp').value = comp.whatsapp;
-                    document.getElementById('admin-comp-address').value = comp.address || '';
-                    document.getElementById('admin-comp-image-url').value = comp.image || '';
-                    document.getElementById('admin-comp-img-preview').src = sanitizeSafeUrl(comp.image);
-                    document.getElementById('admin-comp-desc').value = comp.description;
-                    document.getElementById('admin-comp-plan').value = comp.plan || 'Cortesia Admin';
-                    document.getElementById('admin-comp-status').value = comp.status || 'approved';
-                    document.getElementById('admin-comp-featured').value = comp.featured ? 'true' : 'false';
-                    document.getElementById('admin-comp-link').value = comp.link || '';
-                }
-            } else {
-                titleEl.textContent = 'Cadastrar Nova Empresa';
-            }
-
-            modal.classList.remove('hidden');
-        }
-
-        function closeAdminCompanyModal() {
-            document.getElementById('admin-company-modal').classList.add('hidden');
-        }
-
-        async function handleAdminImageUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const label = document.getElementById('admin-upload-label');
-            if (label) label.textContent = 'Otimizando...';
-            try {
-                const url = await compressImageToDataURL(file, 640, 0.72);
-                document.getElementById('admin-comp-img-preview').src = url;
-                document.getElementById('admin-comp-image-url').value = url;
-                showToast('Imagem otimizada!');
-            } catch (e) {
-                showToast('Erro ao carregar imagem.', 'error');
-            } finally {
-                if (label) label.textContent = 'Selecionar Arquivo de Imagem';
-            }
-        }
-
-        function handleAdminImageUrlChange() {
-            const url = sanitizeSafeUrl(document.getElementById('admin-comp-image-url').value.trim(), '');
-            if (url) document.getElementById('admin-comp-img-preview').src = url;
-        }
-
-        function handleAdminSaveCompany(event) {
-            event.preventDefault();
-            const editId = (document.getElementById('admin-edit-comp-id')?.value || '').trim();
-            const plan = document.getElementById('admin-comp-plan')?.value || 'Cortesia Admin';
-            let price = 0;
-            if (plan === 'Plano Mensal') price = 29.90;
-            if (plan === 'Destaque Pro') price = 59.90;
-            if (plan === 'Trimestral VIP') price = 149.90;
-
-            const payload = {
-                name: (document.getElementById('admin-comp-name')?.value || '').trim(),
-                category: document.getElementById('admin-comp-category')?.value || 'Alimentação',
-                whatsapp: sanitizePhone(document.getElementById('admin-comp-whatsapp')?.value || ''),
-                address: (document.getElementById('admin-comp-address')?.value || '').trim(),
-                image: sanitizeSafeUrl(document.getElementById('admin-comp-image-url')?.value || ''),
-                description: (document.getElementById('admin-comp-desc')?.value || '').trim(),
-                plan,
-                price,
-                status: document.getElementById('admin-comp-status')?.value || 'approved',
-                featured: document.getElementById('admin-comp-featured')?.value === 'true',
-                link: sanitizeExternalLink(document.getElementById('admin-comp-link')?.value || '')
-            };
-
-            if (editId) {
-                const idx = companies.findIndex(c => String(c.id) === String(editId));
-                if (idx !== -1) {
-                    companies[idx] = { ...companies[idx], ...payload };
-                }
-            } else {
-                companies.unshift({
-                    id: 'comp-' + Date.now(),
-                    ...payload,
-                    reviews: []
-                });
-            }
-
-            saveCompanies();
-            closeAdminCompanyModal();
-            renderAdminView();
-            showToast(editId ? 'Empresa atualizada!' : 'Nova empresa cadastrada!');
-        }
-
-        // ==================== EXPORTAÇÃO HTML & JSON ====================
-        function exportCompaniesBackupJson() {
-            const payload = {
-                exportedAt: new Date().toISOString(),
-                activePalette,
-                companies,
-                affiliateOffers
-            };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `conectalocal-backup-${new Date().toISOString().slice(0, 10)}.json`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('Backup JSON exportado!');
-        }
-
-        function importCompaniesBackupJson(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const data = JSON.parse(reader.result);
-                    if (Array.isArray(data.companies)) {
-                        companies = data.companies;
-                        saveCompanies();
-                    }
-                    if (Array.isArray(data.affiliateOffers)) {
-                        affiliateOffers = data.affiliateOffers;
-                        localStorage.setItem(STORAGE_KEY_AFFILIATES, JSON.stringify(affiliateOffers));
-                        renderAffiliateOffers();
-                    }
-                    if (data.activePalette) {
-                        applyThemePaletteToDOM(data.activePalette);
-                    }
-                    renderAdminView();
-                    showToast('Dados importados do JSON com sucesso!');
-                } catch (e) {
-                    showToast('Arquivo JSON inválido.', 'error');
-                } finally {
-                    event.target.value = '';
-                }
-            };
-            reader.readAsText(file);
-        }
-
-        function exportUpdatedHtmlFile() {
-            try {
-                const clone = document.documentElement.cloneNode(true);
-                const scripts = clone.querySelectorAll('script');
-                scripts.forEach(sc => {
-                    if (sc.textContent && sc.textContent.includes('const DEFAULT_COMPANIES =')) {
-                        const serCompanies = JSON.stringify(companies, null, 4).replace(/<\/script>/gi, '<\\/script>');
-                        const serAffiliates = JSON.stringify(affiliateOffers, null, 4).replace(/<\/script>/gi, '<\\/script>');
-                        const serPalette = JSON.stringify(activePalette, null, 4).replace(/<\/script>/gi, '<\\/script>');
-                        sc.textContent = sc.textContent
-                            .replace(/const DEFAULT_COMPANIES = \[[\s\S]*?\];/, () => `const DEFAULT_COMPANIES = ${serCompanies};`)
-                            .replace(/const DEFAULT_AFFILIATES = \[[\s\S]*?\];/, () => `const DEFAULT_AFFILIATES = ${serAffiliates};`)
-                            .replace(/const DEFAULT_PALETTE = \{[\s\S]*?\};/, () => `const DEFAULT_PALETTE = ${serPalette};`);
-                    }
-                });
-
-                const html = '<!DOCTYPE html>\n' + clone.outerHTML;
-                const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'index.html';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast('HTML atualizado exportado!');
-            } catch (e) {
-                showToast('Não foi possível exportar o HTML.', 'error');
-            }
-        }
-
-        // ==================== ADMIN: CARTÃO NFC & QR CODE ====================
-        let activeNfcCompany = null;
-
-        function openNfcQrModal(companyId) {
-            if (!isAdminLoggedIn) {
-                showToast('Recurso exclusivo do administrador.', 'error');
-                return;
-            }
-            const comp = companies.find(c => String(c.id) === String(companyId));
-            if (!comp) return;
-            activeNfcCompany = comp;
-
-            const reviewUrl = getCompanyShareUrl(comp.id);
-            document.getElementById('nfc-card-company-name').textContent = comp.name;
-            document.getElementById('nfc-card-company-cat').textContent = `${comp.category} • Fernandópolis - SP`;
-            document.getElementById('nfc-tag-url-input').value = reviewUrl;
-
-            const qrBox = document.getElementById('nfc-card-qrcode-box');
-            if (qrBox) {
-                qrBox.innerHTML = '';
-                if (typeof QRCode !== 'undefined') {
-                    new QRCode(qrBox, {
-                        text: reviewUrl,
-                        width: 150,
-                        height: 150,
-                        colorDark: '#0f172a',
-                        colorLight: '#ffffff',
-                        correctLevel: QRCode.CorrectLevel.H
-                    });
-                }
-            }
-
-            document.getElementById('nfc-qrcode-modal').classList.remove('hidden');
-        }
-
-        function closeNfcQrModal() {
-            document.getElementById('nfc-qrcode-modal').classList.add('hidden');
-        }
-
-        function copyNfcReviewLink() {
-            copyTextFallback(document.getElementById('nfc-tag-url-input').value);
-            showToast('Link NFC & QR Code copiado!');
-        }
-
-        function downloadNfcCardPng() {
-            const qrEl = document.querySelector('#nfc-card-qrcode-box canvas') || document.querySelector('#nfc-card-qrcode-box img');
-            if (!activeNfcCompany || !qrEl) return;
-
-            const canvas = document.createElement('canvas');
-            canvas.width = 640;
-            canvas.height = 900;
-            const ctx = canvas.getContext('2d');
-
-            const grad = ctx.createLinearGradient(0, 0, 640, 900);
-            grad.addColorStop(0, activePalette.hero || '#0f172a');
-            grad.addColorStop(1, activePalette.primary || '#4f46e5');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, 640, 900);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '900 34px Inter, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText(activeNfcCompany.name.slice(0, 28), 320, 120);
-
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = '600 20px Inter, sans-serif';
-            ctx.fillText(`${activeNfcCompany.category} • Fernandópolis - SP`, 320, 160);
-
-            ctx.fillStyle = '#ffffff';
-            drawRoundedRect(ctx, 140, 210, 360, 410, 28);
-            ctx.fill();
-            ctx.drawImage(qrEl, 175, 245, 290, 290);
-
-            ctx.fillStyle = '#facc15';
-            ctx.font = '900 32px Inter, sans-serif';
-            ctx.fillText('★★★★★', 320, 710);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '800 24px Inter, sans-serif';
-            ctx.fillText('Avalie no Guia ConectaLocal', 320, 765);
-
-            const a = document.createElement('a');
-            a.download = `cartao-nfc-${activeNfcCompany.id}.png`;
-            a.href = canvas.toDataURL('image/png');
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            showToast('Imagem PNG do cartão NFC/QR baixada!');
-        }
-
-        // ==================== ADMIN: VÍDEOS 9:16 NO CANVAS ====================
-        function drawRoundedRect(ctx, x, y, w, h, r) {
-            ctx.beginPath();
-            ctx.moveTo(x + r, y);
-            ctx.arcTo(x + w, y, x + w, y + h, r);
-            ctx.arcTo(x + w, y + h, x, y + h, r);
-            ctx.arcTo(x, y + h, x, y, r);
-            ctx.arcTo(x, y, x + w, y, r);
-            ctx.closePath();
-        }
-
-        let promoCompany = null;
-        let promoCanvasImg = null;
-        let promoAnimId = null;
-        let promoRecorder = null;
-        let promoBlobUrl = null;
-
-        async function loadCanvasImg(url) {
-            if (!url) return null;
-            if (url.startsWith('data:')) {
-                return new Promise(res => {
-                    const img = new Image();
-                    img.onload = () => res(img);
-                    img.onerror = () => res(null);
-                    img.src = url;
-                });
-            }
-            try {
-                const r = await fetch(url, { mode: 'cors' });
-                if (!r.ok) return null;
-                const b = await r.blob();
-                const objUrl = URL.createObjectURL(b);
-                return await new Promise(res => {
-                    const img = new Image();
-                    img.onload = () => { URL.revokeObjectURL(objUrl); res(img); };
-                    img.onerror = () => { URL.revokeObjectURL(objUrl); res(null); };
-                    img.src = objUrl;
-                });
-            } catch (e) {
-                return null;
-            }
-        }
-
-        async function openPromoVideoModal(companyId) {
-            if (!isAdminLoggedIn) {
-                showToast('Recurso exclusivo do administrador.', 'error');
-                return;
-            }
-            const comp = companies.find(c => String(c.id) === String(companyId));
-            if (!comp) return;
-
-            promoCompany = comp;
-            promoCanvasImg = null;
-            stopPromoLoop();
-
-            document.getElementById('video-modal-subtitle').textContent = `Vídeo 9:16 para ${comp.name}`;
-            document.getElementById('video-progress-bar').style.width = '0%';
-            document.getElementById('video-recording-badge').classList.add('hidden');
-            document.getElementById('video-share-actions').classList.add('hidden');
-            document.getElementById('video-status-text').textContent = 'Pronto para gravar no canvas 9:16.';
-            document.getElementById('promo-video-modal').classList.remove('hidden');
-
-            drawPromoFrame(0.35);
-            promoCanvasImg = await loadCanvasImg(comp.image);
-            drawPromoFrame(0.35);
-        }
-
-        function closePromoVideoModal() {
-            stopPromoLoop();
-            document.getElementById('promo-video-modal').classList.add('hidden');
-        }
-
-        function stopPromoLoop() {
-            if (promoAnimId) cancelAnimationFrame(promoAnimId);
-            promoAnimId = null;
-            if (promoRecorder && promoRecorder.state !== 'inactive') {
-                try { promoRecorder.stop(); } catch (e) {}
-            }
-        }
-
-        function drawPromoFrame(progress) {
-            const canvas = document.getElementById('promo-video-canvas');
-            if (!canvas || !promoCompany) return;
-            const ctx = canvas.getContext('2d');
-            const W = canvas.width;
-            const H = canvas.height;
-
-            const grad = ctx.createLinearGradient(0, 0, W, H);
-            grad.addColorStop(0, activePalette.hero || '#0f172a');
-            grad.addColorStop(0.55, activePalette.primary || '#4f46e5');
-            grad.addColorStop(1, activePalette.secondary || '#7c3aed');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, W, H);
-
-            ctx.fillStyle = 'rgba(255,255,255,0.14)';
-            drawRoundedRect(ctx, 40, 44, W - 80, 46, 23);
-            ctx.fill();
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '800 16px Inter, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('CONECTALOCAL • FERNANDÓPOLIS', W / 2, 73);
-
-            ctx.save();
-            drawRoundedRect(ctx, 40, 114, W - 80, 380, 28);
-            ctx.clip();
-            if (promoCanvasImg) {
-                const zoom = 1 + progress * 0.12;
-                const scale = Math.max((W - 80) / promoCanvasImg.width, 380 / promoCanvasImg.height) * zoom;
-                const dw = promoCanvasImg.width * scale;
-                const dh = promoCanvasImg.height * scale;
-                ctx.drawImage(promoCanvasImg, 40 + ((W - 80) - dw) / 2, 114 + (380 - dh) / 2, dw, dh);
-            } else {
-                ctx.fillStyle = '#334155';
-                ctx.fillRect(40, 114, W - 80, 380);
-            }
-            ctx.restore();
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '800 32px Inter, sans-serif';
-            ctx.fillText(promoCompany.name.slice(0, 26), W / 2, 555);
-
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = '600 18px Inter, sans-serif';
-            ctx.fillText((promoCompany.address || 'Fernandópolis - SP').slice(0, 42), W / 2, 605);
-
-            ctx.fillStyle = activePalette.accent || '#10b981';
-            drawRoundedRect(ctx, 40, 810, W - 80, 76, 24);
-            ctx.fill();
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '800 20px Inter, sans-serif';
-            ctx.fillText(`WHATSAPP: ${String(promoCompany.whatsapp).replace(/^55/, '')}`, W / 2, 855);
-        }
-
-        function startPromoVideoRecording() {
-            const canvas = document.getElementById('promo-video-canvas');
-            if (!canvas || typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
-                showToast('Gravação no canvas não suportada neste navegador.', 'error');
-                return;
-            }
-            stopPromoLoop();
-            const badge = document.getElementById('video-recording-badge');
-            const secEl = document.getElementById('video-progress-sec');
-            const barEl = document.getElementById('video-progress-bar');
-            const statusEl = document.getElementById('video-status-text');
-            const actionsEl = document.getElementById('video-share-actions');
-            const dlBtn = document.getElementById('btn-download-promo-video');
-
-            badge.classList.remove('hidden');
-            actionsEl.classList.add('hidden');
-            statusEl.textContent = 'Gravando vídeo promocional...';
-
-            const stream = canvas.captureStream(30);
-            const chunks = [];
-            const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
-            promoRecorder = new MediaRecorder(stream, { mimeType: mime });
-            promoRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-            promoRecorder.onstop = () => {
-                badge.classList.add('hidden');
-                const blob = new Blob(chunks, { type: promoRecorder.mimeType || mime });
-                if (promoBlobUrl) URL.revokeObjectURL(promoBlobUrl);
-                promoBlobUrl = URL.createObjectURL(blob);
-                dlBtn.href = promoBlobUrl;
-                dlBtn.download = `video-${promoCompany.id}.webm`;
-                barEl.style.width = '100%';
-                statusEl.textContent = 'Vídeo gravado com sucesso!';
-                actionsEl.classList.remove('hidden');
-                showToast('Vídeo promocional pronto para download!');
-            };
-
-            promoRecorder.start();
-            const duration = 8000;
-            const start = performance.now();
-
-            function tick(now) {
-                const elapsed = now - start;
-                const p = Math.min(elapsed / duration, 1);
-                if (secEl) secEl.textContent = Math.min(Math.ceil(elapsed / 1000), 8);
-                if (barEl) barEl.style.width = `${(p * 100).toFixed(1)}%`;
-                drawPromoFrame(p);
-                if (p < 1) {
-                    promoAnimId = requestAnimationFrame(tick);
-                } else if (promoRecorder && promoRecorder.state !== 'inactive') {
-                    promoRecorder.stop();
-                }
-            }
-            promoAnimId = requestAnimationFrame(tick);
-        }
-
-        // Vídeo para divulgar o guia
-        let guideAnimId = null;
-        let guideRecorder = null;
-        let guideBlobUrl = null;
-
-        function openGuidePromoVideoModal() {
-            stopGuideLoop();
-            document.getElementById('guide-video-progress-bar').style.width = '0%';
-            document.getElementById('guide-video-recording-badge').classList.add('hidden');
-            document.getElementById('guide-video-share-actions').classList.add('hidden');
-            document.getElementById('guide-video-modal').classList.remove('hidden');
-            drawGuideFrame(0.35);
-        }
-
-        function closeGuidePromoVideoModal() {
-            stopGuideLoop();
-            document.getElementById('guide-video-modal').classList.add('hidden');
-        }
-
-        function stopGuideLoop() {
-            if (guideAnimId) cancelAnimationFrame(guideAnimId);
-            guideAnimId = null;
-            if (guideRecorder && guideRecorder.state !== 'inactive') {
-                try { guideRecorder.stop(); } catch (e) {}
-            }
-        }
-
-        function drawGuideFrame(progress) {
-            const canvas = document.getElementById('guide-video-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            const W = canvas.width;
-            const H = canvas.height;
-
-            const grad = ctx.createLinearGradient(0, 0, W, H);
-            grad.addColorStop(0, activePalette.hero || '#0f172a');
-            grad.addColorStop(0.5, activePalette.primary || '#4f46e5');
-            grad.addColorStop(1, activePalette.secondary || '#7c3aed');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, W, H);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '900 38px Inter, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('ConectaLocal', W / 2, 180);
-
-            ctx.fillStyle = '#e2e8f0';
-            ctx.font = '700 22px Inter, sans-serif';
-            ctx.fillText('Guia Comercial de Fernandópolis', W / 2, 225);
-
-            ctx.fillStyle = 'rgba(15,23,42,0.55)';
-            drawRoundedRect(ctx, 45, 340, W - 90, 260, 28);
-            ctx.fill();
-
-            ctx.fillStyle = '#facc15';
-            ctx.font = '900 32px Inter, sans-serif';
-            ctx.fillText(`+${companies.length} EMPRESAS`, W / 2, 420);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '700 20px Inter, sans-serif';
-            ctx.fillText('✓ WhatsApp Direto sem Complicação', W / 2, 480);
-            ctx.fillText('✓ Avaliações Reais & Mapa Local', W / 2, 525);
-            ctx.fillText('✓ Destaque para seu Negócio', W / 2, 570);
-
-            const pulse = 1 + Math.sin(progress * Math.PI * 6) * 0.025;
-            ctx.save();
-            ctx.translate(W / 2, 825);
-            ctx.scale(pulse, pulse);
-            ctx.fillStyle = activePalette.accent || '#10b981';
-            drawRoundedRect(ctx, -(W - 80) / 2, -38, W - 80, 76, 24);
-            ctx.fill();
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '900 20px Inter, sans-serif';
-            ctx.fillText('guiaconectalocal.com.br', 0, 7);
-            ctx.restore();
-        }
-
-        function startGuideVideoRecording() {
-            const canvas = document.getElementById('guide-video-canvas');
-            if (!canvas || typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
-                showToast('Gravação no canvas não suportada neste navegador.', 'error');
-                return;
-            }
-            stopGuideLoop();
-            const badge = document.getElementById('guide-video-recording-badge');
-            const secEl = document.getElementById('guide-video-progress-sec');
-            const barEl = document.getElementById('guide-video-progress-bar');
-            const statusEl = document.getElementById('guide-video-status-text');
-            const actionsEl = document.getElementById('guide-video-share-actions');
-            const dlBtn = document.getElementById('btn-download-guide-video');
-
-            badge.classList.remove('hidden');
-            actionsEl.classList.add('hidden');
-            statusEl.textContent = 'Gravando vídeo do guia...';
-
-            const stream = canvas.captureStream(30);
-            const chunks = [];
-            const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
-            guideRecorder = new MediaRecorder(stream, { mimeType: mime });
-            guideRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-            guideRecorder.onstop = () => {
-                badge.classList.add('hidden');
-                const blob = new Blob(chunks, { type: guideRecorder.mimeType || mime });
-                if (guideBlobUrl) URL.revokeObjectURL(guideBlobUrl);
-                guideBlobUrl = URL.createObjectURL(blob);
-                dlBtn.href = guideBlobUrl;
-                dlBtn.download = 'divulgar-guia-conectalocal.webm';
-                barEl.style.width = '100%';
-                statusEl.textContent = 'Vídeo do guia pronto!';
-                actionsEl.classList.remove('hidden');
-                showToast('Vídeo de divulgação do guia gerado!');
-            };
-
-            guideRecorder.start();
-            const duration = 8000;
-            const start = performance.now();
-
-            function tick(now) {
-                const elapsed = now - start;
-                const p = Math.min(elapsed / duration, 1);
-                if (secEl) secEl.textContent = Math.min(Math.ceil(elapsed / 1000), 8);
-                if (barEl) barEl.style.width = `${(p * 100).toFixed(1)}%`;
-                drawGuideFrame(p);
-                if (p < 1) {
-                    guideAnimId = requestAnimationFrame(tick);
-                } else if (guideRecorder && guideRecorder.state !== 'inactive') {
-                    guideRecorder.stop();
-                }
-            }
-            guideAnimId = requestAnimationFrame(tick);
-        }
-
-        // ==================== INICIALIZAÇÃO ====================
-        window.addEventListener('hashchange', handleUrlHashRouting);
-
-        window.onload = function () {
-            loadState();
-            updateUnlockedBadge();
-            renderLogoMarquee();
-            renderVitrine();
-            renderAffiliateOffers();
-            handleUrlHashRouting();
-        };
-    </script>
-</body>
-</html>
+                        <select id="admin-comp-featured" class="w-full px
