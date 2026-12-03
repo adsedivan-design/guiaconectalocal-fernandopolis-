@@ -15,6 +15,7 @@
     <meta name="geo.placename" content="Fernandópolis">
     <meta name="lomadee" content="2324685" />
     <meta name="google-adsense-account" content="ca-pub-2254392300715189">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2254392300715189" crossorigin="anonymous"></script>
     <link id="seo-canonical-url" rel="canonical" href="https://guiaconectalocal.com.br/">
 
     <meta property="og:type" content="website">
@@ -792,6 +793,41 @@
                     </form>
                 </div>
 
+                <!-- GOOGLE ADSENSE -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-2xs space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center shadow-sm">
+                                <i class="fa-solid fa-rectangle-ad text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase">Monetização</span>
+                                <h3 class="text-lg font-extrabold text-slate-900">Blocos de Anúncios Google AdSense</h3>
+                                <p class="text-xs text-slate-500">Cole os códigos HTML/INS do AdSense para exibir nos espaços superior e intermediário da vitrine.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="clearAdSense()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors self-start sm:self-auto">
+                            <i class="fa-solid fa-eraser mr-1"></i> Limpar Blocos
+                        </button>
+                    </div>
+
+                    <form onsubmit="handleSaveAdSense(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Bloco Superior (Topo da Vitrine)</label>
+                            <textarea id="adsense-code-top" rows="4" placeholder="Cole o código <ins class='adsbygoogle' ...></ins>" class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 font-mono text-xs focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Bloco Intermediário (Meio da Vitrine)</label>
+                            <textarea id="adsense-code-middle" rows="4" placeholder="Cole o código <ins class='adsbygoogle' ...></ins>" class="w-full p-3 rounded-xl border border-slate-300 bg-slate-50 font-mono text-xs focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                        </div>
+                        <div class="md:col-span-2 flex justify-end">
+                            <button type="submit" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl text-xs shadow-2xs transition-colors">
+                                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Salvar Códigos AdSense
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
                 <!-- Senha, Conta PIX & Instagram -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-2xs">
@@ -881,6 +917,106 @@
                     </div>
                 </div>
 
+                <!-- INTEGRAÇÃO FACEBOOK, INSTAGRAM, WHATSAPP E DISPAROS DE MENSAGEM -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-2xs space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-emerald-600 text-white flex items-center justify-center shadow-sm">
+                                <i class="fa-solid fa-share-nodes text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-extrabold uppercase">Canais & Campanha</span>
+                                <h3 class="text-lg font-extrabold text-slate-900">Integração Facebook, Instagram & Disparos WhatsApp</h3>
+                                <p class="text-xs text-slate-500">Configure os links oficiais do guia e dispare mensagens rápidas no WhatsApp para empresas ou contatos.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <a id="admin-preview-fb-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" onclick="return openExternalSafe(event, this.href)" class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold transition-colors">
+                                <i class="fa-brands fa-facebook mr-1"></i> Abrir Facebook
+                            </a>
+                            <a id="admin-preview-ig-link" href="https://www.instagram.com/conectalocalfernandopolis/" target="_blank" rel="noopener noreferrer" onclick="return openExternalSafe(event, this.href)" class="px-3 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 text-xs font-bold transition-colors">
+                                <i class="fa-brands fa-instagram mr-1"></i> Abrir Instagram
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Configuração dos Canais -->
+                        <form onsubmit="handleSaveSocialIntegrations(event)" class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">1. Conectar Página Facebook, Instagram & WhatsApp</h4>
+
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Link ou @ da Página do Facebook</label>
+                                <input type="text" id="admin-facebook-input" placeholder="https://www.facebook.com/suapagina" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Instagram Oficial (@)</label>
+                                <input type="text" id="admin-social-ig-input" placeholder="@conectalocalfernandopolis" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-pink-700 focus:ring-2 focus:ring-pink-500 outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">WhatsApp Oficial de Atendimento (com DDD)</label>
+                                <input type="text" id="admin-social-wa-input" placeholder="Ex: 17997472315" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold text-emerald-700 focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Saudação Padrão de Disparo</label>
+                                <input type="text" id="admin-wa-default-greeting" placeholder="Olá! Tudo bem? Sou do Guia ConectaLocal Fernandópolis." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-indigo-500 outline-none">
+                            </div>
+
+                            <button type="submit" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl text-xs shadow-2xs transition-colors">
+                                <i class="fa-solid fa-plug mr-1.5"></i> Salvar Integrações Sociais
+                            </button>
+                        </form>
+
+                        <!-- Disparador de Mensagem no WhatsApp -->
+                        <div class="lg:col-span-7 bg-emerald-50/50 border border-emerald-200 rounded-2xl p-4 sm:p-5 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-950">2. Disparar Mensagem no WhatsApp</h4>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" onclick="applyWhatsAppBroadcastTemplate('convite')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-200 text-[11px] font-bold text-emerald-800">
+                                        Modelo Convite
+                                    </button>
+                                    <button type="button" onclick="applyWhatsAppBroadcastTemplate('destaque')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-100 border border-indigo-200 text-[11px] font-bold text-indigo-800">
+                                        Modelo Destaque
+                                    </button>
+                                    <button type="button" onclick="applyWhatsAppBroadcastTemplate('social')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-pink-100 border border-pink-200 text-[11px] font-bold text-pink-800">
+                                        Modelo Redes Sociais
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Selecionar Empresa Cadastrada</label>
+                                    <select id="wa-broadcast-company-select" onchange="onSelectBroadcastCompany(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none">
+                                        <option value="">-- Número manual ou escolher empresa --</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Número WhatsApp Destino (com DDD) *</label>
+                                    <input type="tel" id="wa-broadcast-phone" placeholder="Ex: 17997472315" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Mensagem para Disparo *</label>
+                                <textarea id="wa-broadcast-message" rows="4" placeholder="Digite a mensagem que será enviada no WhatsApp..." class="w-full p-3.5 rounded-xl border border-slate-300 bg-white text-xs leading-relaxed outline-none"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                                <button type="button" onclick="dispatchWhatsAppMessageNow()" class="flex-1 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl text-xs shadow-sm transition-colors flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Disparar Mensagem no WhatsApp
+                                </button>
+                                <button type="button" onclick="copyWhatsAppBroadcastMessage()" class="py-3 px-4 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-regular fa-copy"></i> Copiar Texto
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Lista de Empresas -->
                 <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs">
                     <div class="px-6 py-4 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -888,20 +1024,17 @@
                             <h3 class="font-bold text-slate-900 text-sm">Todas as Empresas Cadastradas</h3>
                             <p class="text-[11px] text-slate-500">Edite dados, veja avaliações, aprove cadastros, gere cartão NFC/QR (Admin) ou vídeo/flyer.</p>
                         </div>
-                        <div class="flex items-center gap-2">
-                        <button type="button" onclick="quickPreviewAdminStudio()" class="hidden sm:inline-flex items-center gap-1.5 bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-xs font-bold px-3 py-2.5 rounded-xl transition-all" title="Abrir prévia rápida do painel e flyer do guia">
-                            <i class="fa-solid fa-eye"></i>
-                            <span>Prévia Flyer/Admin</span>
-                        </button>
-                        <button type="button" onclick="navigateTo('planos')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition-all flex items-center gap-1.5">
-                            <i class="fa-solid fa-plus"></i>
-                            <span>Divulgar</span>
-                        </button>
+                        <div class="relative w-full sm:w-64">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="admin-search-companies" oninput="renderAdminView()" placeholder="Buscar empresa no painel..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-300 bg-white text-xs outline-none">
+                        </div>
                     </div>
+                    <div id="admin-companies-list" class="divide-y divide-slate-100"></div>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
+
+    </main>
 
     <!-- ==================== MODAL GERADOR DE VÍDEO PARA DIVULGAR O GUIA ==================== -->
     <div id="guide-video-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
@@ -1028,23 +1161,53 @@
     </div>
 
     <!-- ==================== RODAPÉ ==================== -->
-    <footer class="bg-white border-t border-slate-200 py-8 px-4 mt-12">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="font-bold text-slate-800">ConectaLocal</span>
-                <span>© 2026 • guiaconectalocal.com.br</span>
-                <a id="footer-ig-link" href="https://www.instagram.com/conectalocalfernandopolis/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" onclick="return openExternalSafe(event, this.href)" class="inline-flex items-center gap-1 font-bold text-pink-600 hover:text-pink-700 hover:underline">
-                    <i class="fa-brands fa-instagram"></i>
-                    <span id="footer-ig-handle">@conectalocalfernandopolis</span>
-                </a>
+    <footer id="site-footer" style="display: block !important; visibility: visible !important; opacity: 1 !important;" class="w-full bg-white border-t border-slate-200 py-10 px-4 mt-14 relative z-20">
+        <div class="max-w-7xl mx-auto space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-slate-100 text-xs text-slate-600">
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="brand-gradient-pill w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white text-sm shadow-2xs">
+                            <i class="fa-solid fa-store"></i>
+                        </span>
+                        <span class="font-extrabold text-base text-slate-900">Conecta<span class="text-indigo-600">Local</span></span>
+                    </div>
+                    <p class="leading-relaxed text-slate-500">
+                        Guia comercial e serviços locais em <strong>Fernandópolis e região</strong>. Conectando clientes, avaliações reais e empresas direto no WhatsApp.
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-extrabold uppercase tracking-wider text-[11px] text-slate-400">Navegação Rápida</h4>
+                    <div class="flex flex-wrap gap-x-4 gap-y-2 font-semibold text-slate-600">
+                        <button type="button" onclick="navigateTo('vitrine')" class="hover:text-indigo-600 transition-colors">Explorar Vitrine</button>
+                        <button type="button" onclick="navigateTo('planos')" class="hover:text-indigo-600 transition-colors">Anunciar Empresa</button>
+                    </div>
+                </div>
+
+                <div class="space-y-2 md:text-right">
+                    <h4 class="font-extrabold uppercase tracking-wider text-[11px] text-slate-400">Redes & Compartilhamento</h4>
+                    <div class="flex flex-wrap md:justify-end items-center gap-3">
+                        <a id="footer-ig-link" href="https://www.instagram.com/conectalocalfernandopolis/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" onclick="return openExternalSafe(event, this.href)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 font-bold transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span id="footer-ig-handle">@conectalocalfernandopolis</span>
+                        </a>
+                        <button type="button" onclick="copyCurrentPageLink()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold transition-colors" title="Copiar link atual">
+                            <i class="fa-solid fa-link"></i> Copiar Link
+                        </button>
+                    </div>
+                </div>
             </div>
-            <div class="flex items-center gap-5">
-                <button type="button" onclick="navigateTo('vitrine')" class="hover:text-indigo-600">Vitrine</button>
-                <button type="button" onclick="navigateTo('planos')" class="hover:text-indigo-600">Anunciar Empresa</button>
-                <button type="button" onclick="navigateTo('cadastro')" class="hover:text-indigo-600">Cadastrar Página</button>
-                <button type="button" onclick="copyCurrentPageLink()" class="hover:text-indigo-600 font-semibold text-indigo-600" title="Copiar link atual">
-                    <i class="fa-solid fa-link mr-1"></i> Link
-                </button>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-slate-800">ConectaLocal</span>
+                    <span>© 2026 • guiaconectalocal.com.br</span>
+                    <span class="hidden sm:inline">•</span>
+                    <span>Fernandópolis — SP</span>
+                </div>
+                <div class="text-[11px] text-slate-400">
+                    Todos os direitos reservados
+                </div>
             </div>
         </div>
     </footer>
@@ -1064,17 +1227,18 @@
         const STORAGE_KEY_2FA_CONFIG = 'conectalocal_admin_2fa_config_v1';
         const STORAGE_KEY_PIX_KEY = 'conectalocal_pix_receiver_v2';
         const STORAGE_KEY_IG_HANDLE = 'conectalocal_instagram_handle_v2';
+        const STORAGE_KEY_SOCIAL_INTEGRATION = 'conectalocal_social_integration_v1';
         const STORAGE_KEY_PALETTE = 'conectalocal_theme_palette_v1';
         const DEFAULT_ADMIN_PIN = 'Admin@2026';
         const DEFAULT_IG_HANDLE = '@conectalocalfernandopolis';
         const DEFAULT_IG_URL = 'https://www.instagram.com/conectalocalfernandopolis/';
         const FALLBACK_COMPANY_IMAGE = 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80';
 
-        const DEFAULT_PALETTE = {
-            primary: '#4f46e5',
-            secondary: '#7c3aed',
-            accent: '#10b981',
-            hero: '#0f172a'
+        const DEFAULT_SOCIAL_INTEGRATION = {
+            facebookUrl: 'https://www.facebook.com/',
+            instagramHandle: DEFAULT_IG_HANDLE,
+            whatsappPhone: '17997472315',
+            defaultGreeting: 'Olá! Tudo bem? Sou do Guia ConectaLocal Fernandópolis.'
         };
 
         const DEFAULT_2FA_CONFIG = {
@@ -1195,12 +1359,15 @@
             gold: { primary: '#d97706', secondary: '#b45309', accent: '#10b981', hero: '#111827' }
         };
 
+        const DEFAULT_PALETTE = { ...THEME_PRESETS.indigo };
+
         let activePalette = { ...DEFAULT_PALETTE };
         let admin2faConfig = { ...DEFAULT_2FA_CONFIG };
         let activeResetOtp = { code: '', expiresAt: 0 };
         let activeLoginOtp = { code: '', expiresAt: 0 };
         let pixReceiverKey = '17997472315';
         let instagramHandle = DEFAULT_IG_HANDLE;
+        let socialIntegration = { ...DEFAULT_SOCIAL_INTEGRATION };
         let failedAdminAttempts = 0;
         let adminLockoutUntil = 0;
         let isAdminLoggedIn = false;
@@ -1627,6 +1794,7 @@
             const ig = normalizeInstagramHandle(instagramHandle);
             const igUrl = getInstagramProfileUrl(ig);
             instagramHandle = ig;
+            socialIntegration.instagramHandle = ig;
 
             const footerEl = document.getElementById('footer-ig-handle');
             if (footerEl) footerEl.textContent = ig;
@@ -1634,6 +1802,126 @@
             if (footerLinkEl) footerLinkEl.href = igUrl;
             const adminInput = document.getElementById('admin-instagram-input');
             if (adminInput && document.activeElement !== adminInput) adminInput.value = ig;
+            const socialIgInput = document.getElementById('admin-social-ig-input');
+            if (socialIgInput && document.activeElement !== socialIgInput) socialIgInput.value = ig;
+            const adminIgLink = document.getElementById('admin-preview-ig-link');
+            if (adminIgLink) adminIgLink.href = igUrl;
+        }
+
+        function syncSocialIntegrationsUI() {
+            applyInstagramHandleUI();
+            const fbInput = document.getElementById('admin-facebook-input');
+            const waInput = document.getElementById('admin-social-wa-input');
+            const greetingInput = document.getElementById('admin-wa-default-greeting');
+            const fbPreviewLink = document.getElementById('admin-preview-fb-link');
+
+            const safeFb = sanitizeExternalLink(socialIntegration.facebookUrl) || 'https://www.facebook.com/';
+            if (fbInput && document.activeElement !== fbInput) fbInput.value = socialIntegration.facebookUrl || '';
+            if (waInput && document.activeElement !== waInput) waInput.value = socialIntegration.whatsappPhone || pixReceiverKey;
+            if (greetingInput && document.activeElement !== greetingInput) {
+                greetingInput.value = socialIntegration.defaultGreeting || DEFAULT_SOCIAL_INTEGRATION.defaultGreeting;
+            }
+            if (fbPreviewLink) fbPreviewLink.href = safeFb;
+
+            populateWhatsAppBroadcastCompanies();
+        }
+
+        async function handleSaveSocialIntegrations(event) {
+            event.preventDefault();
+            const rawFb = (document.getElementById('admin-facebook-input')?.value || '').trim();
+            const rawIg = (document.getElementById('admin-social-ig-input')?.value || '').trim();
+            const rawWa = (document.getElementById('admin-social-wa-input')?.value || '').trim();
+            const greeting = (document.getElementById('admin-wa-default-greeting')?.value || '').trim();
+
+            const normalizedIg = normalizeInstagramHandle(rawIg || instagramHandle);
+            instagramHandle = normalizedIg;
+            await dbSetItem(STORAGE_KEY_IG_HANDLE, instagramHandle);
+
+            socialIntegration = {
+                facebookUrl: sanitizeExternalLink(rawFb) || rawFb || 'https://www.facebook.com/',
+                instagramHandle: normalizedIg,
+                whatsappPhone: String(rawWa || pixReceiverKey).replace(/\D/g, '') || '17997472315',
+                defaultGreeting: greeting || DEFAULT_SOCIAL_INTEGRATION.defaultGreeting
+            };
+
+            await dbSetItem(STORAGE_KEY_SOCIAL_INTEGRATION, socialIntegration);
+            hasUnsavedHtmlChanges = true;
+            updateAdminStorageBanner();
+            syncSocialIntegrationsUI();
+            showToast('Integrações de Facebook, Instagram e WhatsApp salvas!');
+        }
+
+        function populateWhatsAppBroadcastCompanies() {
+            const select = document.getElementById('wa-broadcast-company-select');
+            if (!select) return;
+            const currentVal = select.value;
+            const optionsHtml = ['<option value="">-- Número manual ou escolher empresa --</option>']
+                .concat(companies.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${escapeHtml(String(c.whatsapp || '').replace(/^55/, ''))})</option>`));
+            select.innerHTML = optionsHtml.join('');
+            if (currentVal) select.value = currentVal;
+        }
+
+        function onSelectBroadcastCompany(companyId) {
+            if (!companyId) return;
+            const comp = companies.find(c => String(c.id) === String(companyId));
+            if (!comp) return;
+            const phoneInput = document.getElementById('wa-broadcast-phone');
+            if (phoneInput) phoneInput.value = String(comp.whatsapp || '').replace(/^55/, '');
+            const msgInput = document.getElementById('wa-broadcast-message');
+            if (msgInput && !msgInput.value.trim()) {
+                applyWhatsAppBroadcastTemplate('convite', comp);
+            }
+        }
+
+        function applyWhatsAppBroadcastTemplate(templateKey, explicitCompany = null) {
+            const compId = document.getElementById('wa-broadcast-company-select')?.value;
+            const comp = explicitCompany || companies.find(c => String(c.id) === String(compId)) || null;
+            const greeting = socialIntegration.defaultGreeting || DEFAULT_SOCIAL_INTEGRATION.defaultGreeting;
+            const ig = normalizeInstagramHandle(instagramHandle);
+            const companyName = comp ? comp.name : 'sua empresa';
+            const companyLink = comp ? getCompanyShareUrl(comp.id) : `${SITE_BASE_URL}/`;
+
+            let text = '';
+            if (templateKey === 'destaque') {
+                text = `${greeting}\n\nVimos que a *${companyName}* tem ótimo potencial em Fernandópolis! Quer aparecer em *Destaque* no Guia ConectaLocal com página exclusiva, mapa e botão direto de WhatsApp?\n\nConfira: ${companyLink}`;
+            } else if (templateKey === 'social') {
+                text = `${greeting}\n\nJá estamos divulgando as novidades do guia no nosso Instagram *${ig}* e no *${SITE_BASE_URL}*! Se quiser divulgar uma promoção ou atualizar sua página *${companyName}*, fale por aqui!`;
+            } else {
+                text = `${greeting}\n\nSua página no Guia ConectaLocal está pronta para receber clientes:\n${companyLink}\n\nQualquer dúvida ou atualização, estamos à disposição!`;
+            }
+
+            const textarea = document.getElementById('wa-broadcast-message');
+            if (textarea) textarea.value = text;
+        }
+
+        function dispatchWhatsAppMessageNow() {
+            const rawPhone = (document.getElementById('wa-broadcast-phone')?.value || '').trim();
+            const message = (document.getElementById('wa-broadcast-message')?.value || '').trim();
+            const cleanDigits = rawPhone.replace(/\D/g, '');
+
+            if (!cleanDigits || cleanDigits.length < 10) {
+                showToast('Informe um número de WhatsApp válido com DDD.', 'error');
+                return;
+            }
+            if (!message) {
+                showToast('Digite ou escolha uma mensagem antes de disparar.', 'error');
+                return;
+            }
+
+            const waPhone = sanitizePhone(cleanDigits);
+            const url = `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+            showToast('Abrindo WhatsApp com a mensagem pronta para envio!');
+        }
+
+        function copyWhatsAppBroadcastMessage() {
+            const message = (document.getElementById('wa-broadcast-message')?.value || '').trim();
+            if (!message) {
+                showToast('Não há mensagem para copiar.', 'error');
+                return;
+            }
+            copyTextFallback(message);
+            showToast('Mensagem de WhatsApp copiada!');
         }
 
         function syncInstagramHandleFromInput(value) {
@@ -2033,7 +2321,27 @@
 
             const savedIg = await dbGetItem(STORAGE_KEY_IG_HANDLE);
             instagramHandle = savedIg ? normalizeInstagramHandle(savedIg) : DEFAULT_IG_HANDLE;
-            applyInstagramHandleUI();
+
+            try {
+                const savedSocial = await dbGetItem(STORAGE_KEY_SOCIAL_INTEGRATION);
+                if (savedSocial && typeof savedSocial === 'object') {
+                    socialIntegration = {
+                        ...DEFAULT_SOCIAL_INTEGRATION,
+                        ...savedSocial,
+                        instagramHandle: instagramHandle
+                    };
+                } else {
+                    socialIntegration = {
+                        ...DEFAULT_SOCIAL_INTEGRATION,
+                        instagramHandle: instagramHandle,
+                        whatsappPhone: pixReceiverKey
+                    };
+                }
+            } catch (e) {
+                socialIntegration = { ...DEFAULT_SOCIAL_INTEGRATION, instagramHandle: instagramHandle };
+            }
+
+            syncSocialIntegrationsUI();
             updateAdminStorageBanner();
         }
 
@@ -2695,6 +3003,18 @@
         }
 
         // ==================== ADSENSE, AFILIADOS & CHECKOUT PIX ====================
+        function triggerAdSensePush() {
+            try {
+                window.adsbygoogle = window.adsbygoogle || [];
+                const slots = document.querySelectorAll('#adsense-slot-top ins.adsbygoogle, #adsense-slot-middle ins.adsbygoogle');
+                slots.forEach(() => {
+                    try {
+                        window.adsbygoogle.push({});
+                    } catch (err) {}
+                });
+            } catch (e) {}
+        }
+
         function renderAdSenseSlots() {
             const topSlot = document.getElementById('adsense-slot-top');
             const midSlot = document.getElementById('adsense-slot-middle');
@@ -2708,6 +3028,7 @@
                     ? adsenseConfig.middle
                     : '<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-1">Publicidade • Google AdSense</span><p class="text-xs text-slate-500">Espaço intermediário de divulgação.</p>';
             }
+            triggerAdSensePush();
         }
 
         function setAffiliateFilter(platform) {
@@ -2982,19 +3303,29 @@
             if (elPin) elPin.value = admin2faConfig.masterPin || '202617';
             if (elReq) elReq.checked = Boolean(admin2faConfig.requireOnLogin);
 
-            document.getElementById('admin-pix-key-input').value = pixReceiverKey;
-            document.getElementById('admin-instagram-input').value = instagramHandle;
-            document.getElementById('adsense-code-top').value = adsenseConfig.top || '';
-            document.getElementById('adsense-code-middle').value = adsenseConfig.middle || '';
+            const pixInput = document.getElementById('admin-pix-key-input');
+            const igInput = document.getElementById('admin-instagram-input');
+            const adsTopInput = document.getElementById('adsense-code-top');
+            const adsMidInput = document.getElementById('adsense-code-middle');
 
+            if (pixInput) pixInput.value = pixReceiverKey;
+            if (igInput) igInput.value = instagramHandle;
+            if (adsTopInput) adsTopInput.value = adsenseConfig.top || '';
+            if (adsMidInput) adsMidInput.value = adsenseConfig.middle || '';
+            syncSocialIntegrationsUI();
             const approved = companies.filter(c => c.status === 'approved');
             const pending = companies.filter(c => c.status === 'pending');
             const totalRevenue = companies.reduce((sum, c) => sum + (Number(c.price) || 0), 0);
 
-            document.getElementById('stat-total').textContent = companies.length;
-            document.getElementById('stat-approved').textContent = approved.length;
-            document.getElementById('stat-pending').textContent = pending.length;
-            document.getElementById('stat-revenue').textContent = formatBRL(totalRevenue);
+            const statTotal = document.getElementById('stat-total');
+            const statApproved = document.getElementById('stat-approved');
+            const statPending = document.getElementById('stat-pending');
+            const statRevenue = document.getElementById('stat-revenue');
+
+            if (statTotal) statTotal.textContent = companies.length;
+            if (statApproved) statApproved.textContent = approved.length;
+            if (statPending) statPending.textContent = pending.length;
+            if (statRevenue) statRevenue.textContent = formatBRL(totalRevenue);
 
             const searchFilter = (document.getElementById('admin-search-companies')?.value || '').trim().toLowerCase();
             const filteredAdminCompanies = searchFilter
@@ -3002,6 +3333,7 @@
                 : companies;
 
             const listEl = document.getElementById('admin-companies-list');
+            if (!listEl) return;
             if (filteredAdminCompanies.length === 0) {
                 listEl.innerHTML = '<div class="p-8 text-center text-sm text-slate-500">Nenhuma empresa encontrada.</div>';
             } else {
