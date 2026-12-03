@@ -982,6 +982,10 @@
                             <i class="fa-solid fa-clapperboard"></i> Gerar e Gravar Vídeo do Guia (20s)
                         </button>
 
+                        <button type="button" onclick="downloadGuideFlyerPng()" class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
+                            <i class="fa-solid fa-image"></i> Baixar Flyer HD do Guia (PNG 4:5)
+                        </button>
+
                         <div id="guide-video-share-actions" class="hidden space-y-2">
                             <a id="btn-download-guide-video" href="#" download="divulgar-guia-conectalocal.webm" class="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
                                 <i class="fa-solid fa-download"></i> Baixar Vídeo para Postar
@@ -4217,26 +4221,81 @@
             showToast('Legenda pronta copiada!');
         }
 
-        // ==================== EXPORTAÇÃO HTML & BACKUP ====================
-        function exportUpdatedHtmlFile() {
-            try {
-                const docClone = document.documentElement.cloneNode(true);
-                const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
-                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'index.html';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                hasUnsavedHtmlChanges = false;
-                updateAdminStorageBanner();
-                showToast('Arquivo index.html atualizado baixado!');
-            } catch (e) {
-                showToast('Erro ao exportar HTML.', 'error');
-            }
+        function downloadGuideFlyerPng() {
+            const headline = (document.getElementById('guide-video-headline')?.value || 'Sua empresa no topo de Fernandópolis!').trim();
+            const subline = (document.getElementById('guide-video-subline')?.value || 'WhatsApp direto, Flyer HD e avaliações reais').trim();
+            const ctaText = (document.getElementById('guide-video-cta')?.value || 'ACESSE: guiaconectalocal.com.br').trim();
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 1080;
+            canvas.height = 1350;
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, activePalette.hero || '#0f172a');
+            grad.addColorStop(0.55, activePalette.primary || '#4f46e5');
+            grad.addColorStop(1, activePalette.secondary || '#7c3aed');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = activePalette.accent || '#10b981';
+            drawRoundedRect(ctx, 240, 85, 600, 66, 33);
+            ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '900 28px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('GUIA COMERCIAL • FERNANDÓPOLIS', 540, 128);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 66px Inter, sans-serif';
+            const hLines = wrapCanvasLines(ctx, headline, 920, 3);
+            hLines.forEach((line, i) => ctx.fillText(line, 540, 260 + i * 78));
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '600 34px Inter, sans-serif';
+            const sLines = wrapCanvasLines(ctx, subline, 880, 2);
+            const subY = 260 + hLines.length * 78 + 24;
+            sLines.forEach((line, i) => ctx.fillText(line, 540, subY + i * 44));
+
+            ctx.fillStyle = '#ffffff';
+            drawRoundedRect(ctx, 90, 560, 900, 470, 44);
+            ctx.fill();
+
+            const cards = [
+                '📍 Empresas e serviços verificados perto de você',
+                '💬 Contato direto no WhatsApp sem intermediários',
+                '⭐ Avaliações reais de clientes e localização no mapa',
+                '🚀 Divulgue sua empresa com página exclusiva e Flyer HD'
+            ];
+
+            cards.forEach((item, idx) => {
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '800 30px Inter, sans-serif';
+                ctx.textAlign = 'left';
+                const wrapped = wrapCanvasLines(ctx, item, 800, 2);
+                const baseY = 635 + idx * 96;
+                wrapped.forEach((wLine, wIdx) => ctx.fillText(wLine, 140, baseY + wIdx * 36));
+            });
+
+            ctx.fillStyle = activePalette.accent || '#10b981';
+            drawRoundedRect(ctx, 130, 1080, 820, 105, 32);
+            ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '900 36px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(ctaText.slice(0, 42), 540, 1145);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 26px Inter, sans-serif';
+            ctx.fillText(`${normalizeInstagramHandle(instagramHandle)} • ${companies.length} empresas ativas`, 540, 1255);
+
+            const link = document.createElement('a');
+            link.download = 'flyer-guia-conectalocal.png';
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Flyer HD do Guia (PNG) baixado com sucesso!');
         }
 
         function openQuickCodeExportModal() {
