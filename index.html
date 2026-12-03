@@ -1546,6 +1546,42 @@
 
         const DEFAULT_COMPANIES = [
             {
+                id: 'comp-edycellbr-01',
+                name: 'EDY CELL BR ASSISTÊNCIA TÉCNICA',
+                category: 'Assistência Técnica',
+                whatsapp: '5517997472315',
+                address: 'Av. dos Arnaldos, 2150 - Centro, Fernandópolis - SP',
+                description: 'CONSERTO DE CELULARES\n🟢TABLETS\n🟢NOTEBOOKS\n🟢MICRO\n🟢ACESSÓRIOS',
+                image: FALLBACK_COMPANY_IMAGE,
+                link: 'https://www.instagram.com/conectalocalfernandopolis/',
+                plan: 'Destaque Pro',
+                price: 59.90,
+                featured: true,
+                status: 'approved',
+                createdAt: '2026-02-01',
+                crmStatus: 'Ativo / Renovação',
+                crmNotes: 'Assistência técnica completa em Fernandópolis.',
+                reviews: []
+            },
+            {
+                id: 'comp-autocenter-sc-02',
+                name: 'Auto Center São Cristóvão',
+                category: 'Automotivo',
+                whatsapp: '5517997472315',
+                address: 'Av. Litério Grecco, 1480 - Vila São Cristóvão, Fernandópolis - SP',
+                description: 'Mecânica automotiva completa, alinhamento 3D, balanceamento, troca de óleo e filtros, suspensão, freios, injeção eletrônica e revisão preventiva para carros nacionais e importados.',
+                image: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=80',
+                link: 'https://www.instagram.com/conectalocalfernandopolis/',
+                plan: 'Destaque Pro',
+                price: 59.90,
+                featured: true,
+                status: 'approved',
+                createdAt: '2026-02-05',
+                crmStatus: 'Ativo / Renovação',
+                crmNotes: 'Centro automotivo na Vila São Cristóvão.',
+                reviews: []
+            },
+            {
                 id: 'comp-1',
                 name: 'Padaria Central & Café',
                 category: 'Alimentação',
@@ -2397,8 +2433,20 @@
         async function loadAllData() {
             try {
                 const storedCompanies = await dbGetItem(STORAGE_KEY_COMPANIES);
-                companies = Array.isArray(storedCompanies) ? storedCompanies : [...DEFAULT_COMPANIES];
-                if (!Array.isArray(storedCompanies)) await dbSetItem(STORAGE_KEY_COMPANIES, companies);
+                if (Array.isArray(storedCompanies)) {
+                    const existingIds = new Set(storedCompanies.map(c => String(c.id)));
+                    const existingNames = new Set(storedCompanies.map(c => String(c.name || '').trim().toLowerCase()));
+                    const missingDefaults = DEFAULT_COMPANIES.filter(
+                        def => !existingIds.has(String(def.id)) && !existingNames.has(String(def.name || '').trim().toLowerCase())
+                    );
+                    companies = [...missingDefaults, ...storedCompanies];
+                    if (missingDefaults.length > 0) {
+                        await dbSetItem(STORAGE_KEY_COMPANIES, companies);
+                    }
+                } else {
+                    companies = [...DEFAULT_COMPANIES];
+                    await dbSetItem(STORAGE_KEY_COMPANIES, companies);
+                }
             } catch (e) {
                 companies = [...DEFAULT_COMPANIES];
             }
