@@ -190,6 +190,42 @@
                     </div>
                 </div>
 
+                <!-- Barra de Compartilhamento do Guia em Todas as Redes Sociais -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-extrabold text-slate-900">Compartilhe o Guia ConectaLocal</p>
+                            <p class="text-[11px] text-slate-500">Indique empresas e serviços de Fernandópolis nas suas redes sociais.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="shareGuideOnSocial('native')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors flex items-center gap-1">
+                            <i class="fa-solid fa-arrow-up-from-bracket"></i> Compartilhar
+                        </button>
+                        <button type="button" onclick="shareGuideOnSocial('whatsapp')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition-colors flex items-center gap-1">
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                        </button>
+                        <button type="button" onclick="shareGuideOnSocial('facebook')" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition-colors flex items-center gap-1">
+                            <i class="fa-brands fa-facebook"></i> Facebook
+                        </button>
+                        <button type="button" onclick="shareGuideOnSocial('x')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors flex items-center gap-1">
+                            <i class="fa-brands fa-x-twitter"></i> X
+                        </button>
+                        <button type="button" onclick="shareGuideOnSocial('linkedin')" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold transition-colors flex items-center gap-1">
+                            <i class="fa-brands fa-linkedin"></i> LinkedIn
+                        </button>
+                        <button type="button" onclick="shareGuideOnSocial('telegram')" class="px-3 py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-700 border border-cyan-200 text-xs font-bold transition-colors flex items-center gap-1">
+                            <i class="fa-brands fa-telegram"></i> Telegram
+                        </button>
+                        <button type="button" onclick="copyCurrentPageLink()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors flex items-center gap-1">
+                            <i class="fa-solid fa-link"></i> Copiar
+                        </button>
+                    </div>
+                </div>
+
                 <div id="companies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
                 <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200 shadow-2xs">
@@ -234,6 +270,56 @@
                     </div>
 
                     <div id="affiliate-offers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+                </div>
+
+                <!-- Mural Público de Comentários dos Visitantes sobre as Empresas e o Guia -->
+                <div id="visitors-comments-wall" class="mt-12 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-2xs space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-extrabold uppercase">Comunidade de Fernandópolis</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Comentários dos Visitantes sobre as Empresas e o Guia</h2>
+                            <p class="text-xs sm:text-sm text-slate-500">Deixe sua opinião sobre as empresas cadastradas ou sobre a experiência de usar o Guia ConectaLocal.</p>
+                        </div>
+                        <span id="visitor-comments-count" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold self-start sm:self-auto">0 comentários</span>
+                    </div>
+
+                    <form id="visitor-wall-comment-form" onsubmit="handleVisitorWallCommentSubmit(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Seu Nome *</label>
+                                <input type="text" id="wall-comment-author" required maxlength="50" placeholder="Ex: Lucas Andrade" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Assunto / Empresa *</label>
+                                <select id="wall-comment-target" onchange="renderVisitorWallComments()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="__GUIA__">Sobre o Guia ConectaLocal</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Nota *</label>
+                                <select id="wall-comment-rating" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="5">★★★★★ (5 estrelas)</option>
+                                    <option value="4">★★★★☆ (4 estrelas)</option>
+                                    <option value="3">★★★☆☆ (3 estrelas)</option>
+                                    <option value="2">★★☆☆☆ (2 estrelas)</option>
+                                    <option value="1">★☆☆☆☆ (1 estrela)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Seu Comentário *</label>
+                            <textarea id="wall-comment-text" rows="2" required maxlength="280" placeholder="Escreva o que achou da empresa cadastrada ou do guia..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl text-xs shadow-2xs transition-colors flex items-center gap-1.5">
+                                <i class="fa-solid fa-comment-dots"></i> Publicar Comentário
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="visitor-wall-comments-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
             </div>
         </section>
@@ -1411,13 +1497,13 @@
             return Array.isArray(ownedCompanyIds) && ownedCompanyIds.map(String).includes(String(companyId));
         }
 
-        // Apenas o Admin e as empresas cadastradas podem ver/usar Vídeo (com música) e Flyer
+        // Apenas o Admin e o dono da empresa cadastrada podem ver/usar Vídeo (com música) e Flyer
         function canCompanyGenerateVideo(companyId) {
             if (isAdminLoggedIn) return true;
             return isRegisteredCompanyOwner(companyId);
         }
 
-        // Apenas o Admin pode gerar/ver o Cartão NFC & QR Code
+        // Apenas o Admin pode ver/gerar o Cartão NFC & QR Code
         function canAccessNfcQrCode() {
             return Boolean(isAdminLoggedIn);
         }
@@ -1777,6 +1863,109 @@
             showToast('Avaliação publicada com sucesso!');
             openCompanyProfile(companyId, false);
             renderVitrine();
+            renderVisitorWallComments();
+        }
+
+        function populateVisitorWallTargetOptions() {
+            const select = document.getElementById('wall-comment-target');
+            if (!select) return;
+            const currentVal = select.value || '__GUIA__';
+            const approvedCompanies = companies.filter(c => c.status === 'approved');
+            const options = ['<option value="__GUIA__">Sobre o Guia ConectaLocal</option>']
+                .concat(approvedCompanies.map(c => `<option value="${escapeHtml(c.id)}">Empresa: ${escapeHtml(c.name)}</option>`));
+            select.innerHTML = options.join('');
+            select.value = currentVal;
+        }
+
+        function collectAllVisitorComments() {
+            const items = [];
+            companies.forEach(comp => {
+                const revs = Array.isArray(comp.reviews) ? comp.reviews : [];
+                revs.forEach(r => {
+                    items.push({
+                        id: r.id || ('rev-' + Math.random()),
+                        targetId: comp.id,
+                        targetLabel: `Empresa: ${comp.name}`,
+                        author: r.author || 'Visitante',
+                        rating: Number(r.rating) || 5,
+                        comment: r.comment || '',
+                        date: r.date || '2026-02-10'
+                    });
+                });
+            });
+            return items;
+        }
+
+        function renderVisitorWallComments() {
+            populateVisitorWallTargetOptions();
+            const listEl = document.getElementById('visitor-wall-comments-list');
+            const countEl = document.getElementById('visitor-comments-count');
+            const allItems = collectAllVisitorComments();
+            if (countEl) {
+                countEl.textContent = `${allItems.length} ${allItems.length === 1 ? 'comentário' : 'comentários'}`;
+            }
+            if (!listEl) return;
+
+            if (allItems.length === 0) {
+                listEl.innerHTML = '<div class="col-span-full p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">Ainda não há comentários. Seja o primeiro visitante a comentar!</div>';
+                return;
+            }
+
+            listEl.innerHTML = allItems.slice(0, 8).map(item => `
+                <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200 flex flex-col justify-between gap-2">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold">${escapeHtml(item.targetLabel)}</span>
+                            <span class="text-[11px] flex items-center gap-0.5">${renderStarsHtml(item.rating)}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">"${escapeHtml(item.comment)}"</p>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                        <strong class="text-slate-700">${escapeHtml(item.author)}</strong>
+                        <span>${escapeHtml(item.date)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function handleVisitorWallCommentSubmit(event) {
+            event.preventDefault();
+            const author = (document.getElementById('wall-comment-author')?.value || '').trim();
+            const targetVal = document.getElementById('wall-comment-target')?.value || '__GUIA__';
+            const rating = Math.max(1, Math.min(5, Number(document.getElementById('wall-comment-rating')?.value || 5)));
+            const comment = (document.getElementById('wall-comment-text')?.value || '').trim();
+
+            if (!author || !comment) {
+                showToast('Preencha seu nome e comentário.', 'error');
+                return;
+            }
+
+            let targetCompany = null;
+            if (targetVal === '__GUIA__') {
+                targetCompany = companies.find(c => c.status === 'approved') || companies[0];
+            } else {
+                targetCompany = companies.find(c => String(c.id) === String(targetVal));
+            }
+
+            if (!targetCompany) {
+                showToast('Não foi possível registrar o comentário no momento.', 'error');
+                return;
+            }
+
+            if (!Array.isArray(targetCompany.reviews)) targetCompany.reviews = [];
+            targetCompany.reviews.unshift({
+                id: 'wall-rev-' + Date.now(),
+                author: targetVal === '__GUIA__' ? `${author} (sobre o Guia)` : author,
+                rating,
+                comment,
+                date: new Date().toISOString().slice(0, 10)
+            });
+
+            await saveCompanies();
+            document.getElementById('wall-comment-author').value = '';
+            document.getElementById('wall-comment-text').value = '';
+            renderVisitorWallComments();
+            showToast('Comentário publicado na vitrine!');
         }
 
         // ==================== INSTAGRAM ====================
@@ -2855,15 +3044,30 @@
 
                         <div class="bg-indigo-50/70 rounded-2xl p-5 border border-indigo-200 space-y-3">
                             <span class="block text-xs font-extrabold text-indigo-900 uppercase">
-                                <i class="fa-solid fa-share-nodes mr-1"></i> Link Exclusivo desta Página
+                                <i class="fa-solid fa-share-nodes mr-1"></i> Compartilhar Página nas Redes Sociais
                             </span>
                             <input type="text" readonly value="${escapeHtml(shareUrl)}" class="w-full px-3 py-2 rounded-xl bg-white border border-indigo-200 text-[11px] font-mono text-slate-600 outline-none">
-                            <div class="grid grid-cols-2 gap-2">
-                                <button type="button" onclick="copyCompanyShareUrl()" class="py-2.5 px-3 bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold rounded-xl text-xs">
-                                    Copiar Link
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                <button type="button" onclick="shareCompanyOnSocial('native')" class="col-span-2 sm:col-span-3 py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-arrow-up-from-bracket"></i> Compartilhar Página
                                 </button>
-                                <button type="button" onclick="shareCompanyOnWhatsApp()" class="py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs">
-                                    Enviar no Whats
+                                <button type="button" onclick="shareCompanyOnSocial('whatsapp')" class="py-2 px-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1">
+                                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                                </button>
+                                <button type="button" onclick="shareCompanyOnSocial('facebook')" class="py-2 px-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1">
+                                    <i class="fa-brands fa-facebook"></i> Facebook
+                                </button>
+                                <button type="button" onclick="shareCompanyOnSocial('x')" class="py-2 px-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1">
+                                    <i class="fa-brands fa-x-twitter"></i> X
+                                </button>
+                                <button type="button" onclick="shareCompanyOnSocial('linkedin')" class="py-2 px-2.5 bg-sky-700 hover:bg-sky-800 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1">
+                                    <i class="fa-brands fa-linkedin"></i> LinkedIn
+                                </button>
+                                <button type="button" onclick="shareCompanyOnSocial('telegram')" class="py-2 px-2.5 bg-cyan-600 hover:bg-cyan-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1">
+                                    <i class="fa-brands fa-telegram"></i> Telegram
+                                </button>
+                                <button type="button" onclick="copyCompanyShareUrl()" class="py-2 px-2.5 bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold rounded-xl text-xs flex items-center justify-center gap-1">
+                                    <i class="fa-solid fa-link"></i> Copiar Link
                                 </button>
                             </div>
                         </div>
@@ -2892,10 +3096,70 @@
             return `${origin}#empresa/${encodeURIComponent(companyId)}${forReview ? '/avaliar' : ''}`;
         }
 
+        function getGuideShareUrl() {
+            const origin = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+                ? (window.location.origin + window.location.pathname)
+                : `${SITE_BASE_URL}/`;
+            return origin;
+        }
+
+        function dispatchSocialShare(channel, title, text, url) {
+            const safeUrl = String(url || `${SITE_BASE_URL}/`);
+            const fullText = `${text}\n${safeUrl}`;
+
+            if (channel === 'native' && navigator.share) {
+                navigator.share({ title, text, url: safeUrl }).catch(() => {});
+                return;
+            }
+            if (channel === 'whatsapp') {
+                window.open(`https://wa.me/?text=${encodeURIComponent(fullText)}`, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            if (channel === 'facebook') {
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(safeUrl)}`, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            if (channel === 'x') {
+                window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(safeUrl)}`, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            if (channel === 'linkedin') {
+                window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(safeUrl)}`, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            if (channel === 'telegram') {
+                window.open(`https://t.me/share/url?url=${encodeURIComponent(safeUrl)}&text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            copyTextFallback(safeUrl);
+            showToast('Link copiado para a área de transferência!');
+        }
+
+        function shareGuideOnSocial(channel = 'native') {
+            const title = 'ConectaLocal — Guia Comercial em Fernandópolis';
+            const text = 'Confira as melhores empresas, serviços e avaliações de Fernandópolis no Guia ConectaLocal!';
+            dispatchSocialShare(channel, title, text, getGuideShareUrl());
+        }
+
+        function shareCompanyOnSocial(channel = 'native') {
+            if (!currentViewingCompanyId) return;
+            const comp = companies.find(c => String(c.id) === String(currentViewingCompanyId));
+            const url = getCompanyShareUrl(currentViewingCompanyId);
+            const title = comp ? `${comp.name} — ConectaLocal` : 'Empresa no ConectaLocal';
+            const text = comp
+                ? `Confira a página de *${comp.name}* (${comp.category}) no Guia ConectaLocal:`
+                : 'Confira esta empresa no Guia ConectaLocal:';
+            dispatchSocialShare(channel, title, text, url);
+        }
+
         function copyCompanyShareUrl() {
             if (!currentViewingCompanyId) return;
             copyTextFallback(getCompanyShareUrl(currentViewingCompanyId));
             showToast('Link exclusivo da empresa copiado!');
+        }
+
+        function shareCompanyOnWhatsApp() {
+            shareCompanyOnSocial('whatsapp');
         }
 
         function shareCompanyOnWhatsApp() {
@@ -4940,6 +5204,7 @@
                 renderLogoMarquee();
                 renderVitrine();
                 renderAffiliateOffers();
+                renderVisitorWallComments();
                 renderAdSenseSlots();
                 updateDefaultCatalogSEO();
             }
