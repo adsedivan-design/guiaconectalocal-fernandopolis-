@@ -4298,6 +4298,26 @@
             showToast('Flyer HD do Guia (PNG) baixado com sucesso!');
         }
 
+        function exportUpdatedHtmlFile() {
+            try {
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                hasUnsavedHtmlChanges = false;
+                updateAdminStorageBanner();
+                showToast('Arquivo index.html exportado com sucesso!');
+            } catch (e) {
+                showToast('Não foi possível exportar o HTML automaticamente.', 'error');
+            }
+        }
+
         function openQuickCodeExportModal() {
             const modal = document.getElementById('quick-code-export-modal');
             const textarea = document.getElementById('quick-code-export-textarea');
