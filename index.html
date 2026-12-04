@@ -1348,6 +1348,195 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL CHECKOUT / PAGAMENTO DO PLANO ==================== -->
+    <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative fade-in max-h-[94vh] overflow-y-auto">
+            <button type="button" onclick="closeCheckoutModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase">Assinatura do Plano</span>
+            <h3 id="modal-plan-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Plano</h3>
+            <p class="text-sm text-slate-500 mt-1">Valor: <strong id="modal-plan-price" class="text-slate-900">R$ 0,00</strong></p>
+
+            <div class="grid grid-cols-2 gap-2.5 bg-slate-100 rounded-xl p-1.5 mt-5 mb-4">
+                <button type="button" id="tab-pix" onclick="switchPaymentMethod('pix')" class="py-2.5 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-bold text-xs flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-pix"></i> PIX
+                </button>
+                <button type="button" id="tab-card" onclick="switchPaymentMethod('card')" class="py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 font-bold text-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-credit-card"></i> Cartão
+                </button>
+            </div>
+
+            <div id="payment-pix-box" class="space-y-4">
+                <div class="flex flex-col items-center bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                    <div id="pix-qrcode-canvas" class="w-[152px] h-[152px] bg-white rounded-xl border border-slate-200 flex items-center justify-center overflow-hidden"></div>
+                    <p class="text-xs text-slate-500 mt-3">Escaneie o QR Code com o app do seu banco</p>
+                    <p class="text-sm font-bold text-slate-900 mt-1">Valor: <span id="pix-amount-label">R$ 0,00</span></p>
+                    <p class="text-xs text-slate-500 mt-1">Chave PIX: <strong id="checkout-pix-key-display" class="text-slate-800"></strong></p>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Código PIX Copia e Cola</label>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="pix-copy-code" readonly class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-mono focus:outline-none">
+                        <button type="button" onclick="copyPixCode()" class="px-3.5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs shrink-0">
+                            <i class="fa-regular fa-copy mr-1"></i> Copiar
+                        </button>
+                    </div>
+                </div>
+                <a id="pix-receipt-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Enviar comprovante no WhatsApp
+                </a>
+                <button type="button" onclick="confirmPaymentAndUnlock()" class="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
+                    <i class="fa-solid fa-circle-check"></i> Já fiz o pagamento — Liberar cadastro
+                </button>
+                <p class="text-[11px] text-center text-slate-400">Após confirmar, o formulário de cadastro é liberado automaticamente.</p>
+            </div>
+
+            <div id="payment-card-box" class="hidden space-y-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
+                    <i class="fa-solid fa-credit-card text-indigo-600 text-2xl mb-2"></i>
+                    <p class="text-sm font-bold text-slate-900">Pagamento com cartão em breve</p>
+                    <p class="text-xs text-slate-500 mt-1">Por enquanto, use o PIX para liberar seu cadastro na hora.</p>
+                </div>
+                <button type="button" onclick="switchPaymentMethod('pix')" class="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
+                    <i class="fa-brands fa-pix"></i> Pagar com PIX
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL CARTÃO NFC & QR CODE ==================== -->
+    <div id="nfc-qrcode-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative fade-in max-h-[94vh] overflow-y-auto">
+            <button type="button" onclick="closeNfcQrModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase">Exclusivo Admin</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Cartão NFC & QR Code</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-5">O cliente aproxima o celular ou escaneia o QR Code e avalia a empresa direto no guia.</p>
+            <div class="bg-slate-900 rounded-3xl p-6 text-center space-y-3 shadow-md">
+                <h4 id="nfc-card-company-name" class="text-lg font-extrabold text-white leading-tight">Empresa</h4>
+                <p id="nfc-card-company-cat" class="text-xs text-slate-300">Categoria • Fernandópolis - SP</p>
+                <div class="bg-white rounded-2xl p-3 inline-block">
+                    <div id="nfc-card-qrcode-box" class="w-[152px] h-[152px] flex items-center justify-center overflow-hidden"></div>
+                </div>
+                <p class="text-amber-300 text-lg font-extrabold tracking-widest">★ ★ ★ ★ ★</p>
+                <p class="text-xs text-slate-300">Avalie no Guia ConectaLocal Fernandópolis</p>
+            </div>
+            <div class="mt-5">
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Link oficial de avaliação (NFC)</label>
+                <input type="text" id="nfc-tag-url-input" readonly class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs focus:outline-none">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4">
+                <button type="button" onclick="copyNfcReviewLink()" class="py-3 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5">
+                    <i class="fa-regular fa-copy"></i> Copiar Link
+                </button>
+                <button type="button" onclick="openNfcDirectReviewTest()" class="py-3 px-3 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-star"></i> Testar Avaliação
+                </button>
+                <button type="button" onclick="downloadNfcCardPng()" class="py-3 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-download"></i> Baixar Cartão
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL ESTÚDIO DE VÍDEO & FLYER ==================== -->
+    <div id="promo-video-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl relative fade-in max-h-[94vh] overflow-y-auto">
+            <button type="button" onclick="closePromoVideoModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase">Estúdio Exclusivo • 9:16 + Música</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Vídeo com Música & Flyer HD</h3>
+            <p id="video-modal-subtitle" class="text-xs text-slate-500 mt-1 mb-5">Estúdio de Vídeo 9:16 com Música e Flyer HD.</p>
+
+            <div class="grid grid-cols-2 gap-2.5 bg-slate-100 rounded-xl p-1.5 mb-5">
+                <button type="button" id="studio-tab-video" onclick="switchCreativeStudioTab('video')" class="py-2.5 px-3 rounded-xl bg-white text-indigo-700 font-extrabold text-xs shadow-2xs transition-all flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-film"></i> Vídeo 9:16
+                </button>
+                <button type="button" id="studio-tab-flyer" onclick="switchCreativeStudioTab('flyer')" class="py-2.5 px-3 rounded-xl text-slate-600 hover:text-slate-900 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-image"></i> Flyer HD
+                </button>
+            </div>
+
+            <div id="studio-panel-video" class="space-y-4">
+                <div class="flex flex-col items-center">
+                    <div class="relative w-52 aspect-[9/16] bg-slate-900 rounded-2xl overflow-hidden shadow-lg border-2 border-slate-200">
+                        <canvas id="promo-video-canvas" width="540" height="960" class="w-full h-full object-contain"></canvas>
+                        <div id="video-recording-badge" class="hidden absolute top-3 left-3 bg-rose-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span> GRAVANDO (<span id="video-progress-sec">0</span>/20s)
+                        </div>
+                    </div>
+                    <div class="w-full mt-3">
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="video-progress-bar" class="h-full w-0 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 transition-all duration-150"></div>
+                        </div>
+                        <p id="video-status-text" class="text-[11px] text-center text-slate-500 mt-1.5 font-medium">Pronto! Escolha a música e clique em "Gerar Vídeo Promocional (20s)".</p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+                    <label class="block text-xs font-extrabold text-slate-800 uppercase">
+                        <i class="fa-solid fa-music text-indigo-600 mr-1"></i> Música de Fundo do Vídeo
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <select id="promo-music-track" onchange="handleMusicSelectionChange('promo')" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none">
+                            <option value="upbeat">🎵 Batida Comercial Animada</option>
+                            <option value="corporate">🎶 Lounge Corporativo</option>
+                            <option value="energy">⚡ Pulso Urbano & Promoção</option>
+                            <option value="none">🔇 Sem Música</option>
+                        </select>
+                        <button type="button" id="btn-preview-promo-music" onclick="togglePreviewMusic('promo')" class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold rounded-xl text-xs shrink-0">
+                            <i class="fa-solid fa-play text-fuchsia-600"></i> Ouvir Prévia
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <label class="text-[11px] font-bold text-slate-600 shrink-0">Volume</label>
+                        <input type="range" id="studio-music-volume" min="0" max="1" step="0.05" value="1" oninput="updateStudioMusicVolume(this.value)" class="flex-1 accent-indigo-600">
+                    </div>
+                </div>
+                <button type="button" id="btn-start-video-render" onclick="startPromoVideoRecording()" class="w-full py-3.5 px-4 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 hover:opacity-95 text-white font-extrabold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
+                    <i class="fa-solid fa-clapperboard"></i> Gerar Vídeo Promocional (20s)
+                </button>
+                <div id="video-share-actions" class="hidden space-y-2">
+                    <a id="btn-download-promo-video" href="#" download="video-conectalocal.webm" class="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
+                        <i class="fa-solid fa-download"></i> Baixar Vídeo para Postar
+                    </a>
+                </div>
+            </div>
+
+            <div id="studio-panel-flyer" class="hidden space-y-4">
+                <div class="flex flex-col items-center">
+                    <canvas id="promo-flyer-canvas" width="1080" height="1350" class="w-full max-w-md rounded-2xl border-2 border-slate-200 shadow-lg"></canvas>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Tema do Flyer</label>
+                    <select id="flyer-theme-style" onchange="renderPromoFlyerCanvas()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <option value="brand">Marca ConectaLocal</option>
+                        <option value="dark">Escuro</option>
+                        <option value="emerald">Verde Esmeralda</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Selo Superior</label>
+                    <input type="text" id="flyer-badge-text" value="DESTAQUE EM FERNANDÓPOLIS" oninput="renderPromoFlyerCanvas()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Chamada / Oferta</label>
+                    <input type="text" id="flyer-promo-cta" value="Chame no WhatsApp e faça seu pedido!" oninput="renderPromoFlyerCanvas()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button type="button" onclick="downloadPromoFlyerPng()" class="py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
+                        <i class="fa-solid fa-image"></i> Baixar Flyer HD (PNG)
+                    </button>
+                    <button type="button" onclick="shareFlyerOnWhatsApp()" class="py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
+                        <i class="fa-brands fa-whatsapp"></i> Compartilhar no WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== TOAST FLUTUANTE ==================== -->
     <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 fade-in">
         <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
