@@ -1258,6 +1258,96 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL CADASTRAR / EDITAR EMPRESA (ADMIN) ==================== -->
+    <div id="admin-company-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl relative fade-in max-h-[94vh] overflow-y-auto">
+            <button type="button" onclick="closeAdminCompanyModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 id="admin-modal-company-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">Cadastrar Nova Empresa</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-5">Preencha os dados da empresa. Eles aparecem na vitrine e na página exclusiva dela.</p>
+            <form id="admin-company-form" onsubmit="handleAdminSaveCompany(event)" class="space-y-4">
+                <input type="hidden" id="admin-edit-comp-id" value="">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Nome da Empresa / Profissional *</label>
+                    <input type="text" id="admin-comp-name" required placeholder="Ex: Pizzaria Bella Napoli" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Categoria *</label>
+                        <select id="admin-comp-category" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                            <option value="Alimentação">Alimentação & Delivery</option>
+                            <option value="Assistência Técnica">Assistência Técnica</option>
+                            <option value="Saúde & Estética">Saúde & Estética</option>
+                            <option value="Construção & Reformas">Construção & Reformas</option>
+                            <option value="Automotivo">Automotivo</option>
+                            <option value="Consultoria & Negócios">Consultoria & Negócios</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">WhatsApp (com DDD) *</label>
+                        <input type="tel" id="admin-comp-whatsapp" required placeholder="Ex: 17997472315" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Foto da Empresa, Produto ou Logotipo</label>
+                    <img id="admin-comp-img-preview" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="Prévia da foto" class="w-full h-40 object-cover rounded-xl border border-slate-200 mb-2">
+                    <label class="block cursor-pointer bg-slate-50 hover:bg-slate-100 border-2 border-dashed border-slate-300 rounded-xl p-3 text-center transition-colors">
+                        <i class="fa-solid fa-cloud-arrow-up text-indigo-600 text-lg mb-1"></i>
+                        <span id="admin-upload-label" class="block text-xs font-semibold text-slate-700">Selecionar Arquivo de Imagem</span>
+                        <span class="block text-[11px] text-slate-400">Otimização automática para salvar rápido</span>
+                        <input type="file" id="admin-comp-file" accept="image/*" onchange="handleAdminImageUpload(event)" class="hidden">
+                    </label>
+                    <div class="mt-2">
+                        <input type="url" id="admin-comp-image-url" onchange="handleAdminImageUrlChange()" placeholder="Ou cole o link (URL https://...) de uma imagem..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Descrição dos Serviços *</label>
+                    <textarea id="admin-comp-desc" rows="3" required placeholder="Descreva os diferenciais, horários de atendimento e principais serviços..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Endereço / Localização *</label>
+                        <input type="text" id="admin-comp-address" required placeholder="Ex: Av. Paulo Saravalli, 890A - Centro, Fernandópolis - SP" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Link Instagram ou Site</label>
+                        <input type="text" id="admin-comp-link" placeholder="@suaempresa ou https://www.instagram.com/conectalocalfernandopolis/" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Plano</label>
+                        <select id="admin-comp-plan" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                            <option value="Cortesia Admin">Cortesia Admin</option>
+                            <option value="Plano Mensal">Plano Mensal</option>
+                            <option value="Destaque Pro">Destaque Pro</option>
+                            <option value="Trimestral VIP">Trimestral VIP</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Status</label>
+                        <select id="admin-comp-status" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                            <option value="approved">Publicado</option>
+                            <option value="pending">Pendente / Pausado</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Destaque</label>
+                        <select id="admin-comp-featured" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                            <option value="false">Não</option>
+                            <option value="true">Sim</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" id="admin-save-comp-submit-btn" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-floppy-disk"></i> Salvar Empresa
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- ==================== TOAST FLUTUANTE ==================== -->
     <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 fade-in">
         <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
