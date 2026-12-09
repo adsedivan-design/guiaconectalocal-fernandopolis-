@@ -373,6 +373,7 @@
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> Card na vitrine principal</li>
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> <strong>Estúdio de Vídeo com Música + Flyer HD</strong></li>
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> Avaliações oficiais no ConectaLocal</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> <strong>Cartão NFC de avaliação</strong>&nbsp;para seus clientes</li>
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> Página exclusiva com mapa</li>
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> Botão direto para WhatsApp</li>
                         </ul>
@@ -400,6 +401,7 @@
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-600"></i> <strong>Topo da página inicial</strong></li>
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-600"></i> <strong>Estúdio Vídeo (com Música) & Flyer HD</strong></li>
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-600"></i> <strong>Selo "Empresa Destaque"</strong></li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-600"></i> <strong>Cartão NFC de avaliação</strong>&nbsp;para seus clientes</li>
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-600"></i> Logo no carrossel animado</li>
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-600"></i> Avaliações ConectaLocal + WhatsApp</li>
                         </ul>
@@ -422,6 +424,7 @@
                         <p class="text-sm text-slate-600 mb-6">Economize e garanta 90 dias completos de exposição contínua.</p>
                         <ul class="space-y-3 text-sm text-slate-700 mb-8">
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> Todos os benefícios do Pro</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> <strong>Cartão NFC de avaliação</strong>&nbsp;para seus clientes</li>
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> <strong>Estúdio Vídeo (com Música) & Flyer VIP</strong></li>
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> 90 dias sem preocupação</li>
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-emerald-500"></i> Prioridade na aprovação</li>
@@ -432,6 +435,10 @@
                         Assinar Trimestral
                     </button>
                 </div>
+            </div>
+            <div class="mt-8 bg-slate-900 text-white rounded-3xl p-6 text-center">
+                <p class="font-extrabold text-sm sm:text-base"><i class="fa-solid fa-wifi mr-1"></i> Toda empresa cadastrada ganha um cartão NFC de avaliação</p>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">O cliente encosta o celular no cartão e avalia sua empresa direto no guia — mais avaliações, mais visitas e mais clientes para você.</p>
             </div>
         </section>
 
@@ -1315,6 +1322,10 @@
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Link Instagram ou Site</label>
                         <input type="text" id="admin-comp-link" placeholder="@suaempresa ou https://www.instagram.com/conectalocalfernandopolis/" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                     </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Oferta / Cupom da empresa (opcional)</label>
+                    <input type="text" id="admin-comp-offer" maxlength="60" placeholder="Ex: 10% off na primeira visita — mostre esta página" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
@@ -3138,6 +3149,7 @@
                                 <p class="text-sm text-slate-600 line-clamp-3 leading-relaxed">
                                     ${safeDesc}
                                 </p>
+                                ${c.offer ? `<p class="mt-2 block truncate text-[11px] font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full"><i class="fa-solid fa-tag mr-1"></i>OFERTA: ${escapeHtml(c.offer)}</p>` : ''}
                             </div>
                         </div>
 
@@ -3269,6 +3281,14 @@
                             <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 mb-2">Sobre a Empresa & Serviços</h2>
                             <p class="text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line">${safeDesc}</p>
                         </div>
+                        ${company.offer ? `
+                        <div class="bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-4 flex items-start gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-amber-400 text-amber-950 flex items-center justify-center shrink-0"><i class="fa-solid fa-tag"></i></span>
+                            <div>
+                                <span class="block text-xs font-extrabold text-amber-800 uppercase">Oferta da empresa</span>
+                                <p class="text-sm text-amber-900 font-semibold leading-snug">${escapeHtml(company.offer)}</p>
+                            </div>
+                        </div>` : ''}
 
                         <div class="flex flex-col sm:flex-row gap-3">
                             <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" class="flex-1 py-4 px-5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 text-sm">
@@ -3366,6 +3386,12 @@
                             </div>
                         </div>
 
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs text-center space-y-2">
+                            <span class="block text-xs font-extrabold text-slate-900 uppercase"><i class="fa-solid fa-qrcode mr-1 text-indigo-600"></i> QR Code desta página</span>
+                            <div id="company-page-qrcode" class="w-[120px] h-[120px] mx-auto flex items-center justify-center overflow-hidden"></div>
+                            <p class="text-[11px] text-slate-500">Aponte a câmera do celular para abrir esta página e avaliar a empresa.</p>
+                        </div>
+
                         ${allowStudio ? `
                             <div class="bg-gradient-to-br from-violet-600 to-fuchsia-600 rounded-2xl p-5 text-white shadow-sm space-y-2.5">
                                 <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase bg-white/20 px-2.5 py-0.5 rounded-full">
@@ -3381,6 +3407,25 @@
                     </div>
                 </div>
             `;
+
+            if (focusReviewForm) {
+                setTimeout(() => {
+                    const reviewSection = document.getElementById('company-reviews-section');
+                    if (reviewSection) {
+                        reviewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        reviewSection.classList.add('ring-2', 'ring-indigo-500', 'rounded-2xl');
+                        setTimeout(() => reviewSection.classList.remove('ring-2', 'ring-indigo-500', 'rounded-2xl'), 4000);
+                        const nameInput = document.getElementById('review-author-name');
+                        if (nameInput && window.innerWidth > 768) nameInput.focus({ preventScroll: true });
+                    }
+                }, 150);
+            }
+
+            const pageQrEl = document.getElementById('company-page-qrcode');
+            if (pageQrEl && window.QRCode) {
+                pageQrEl.innerHTML = '';
+                new QRCode(pageQrEl, { text: shareUrl, width: 120, height: 120, correctLevel: QRCode.CorrectLevel.M });
+            }
         }
 
         function getCompanyShareUrl(companyId, forReview = false) {
@@ -4288,6 +4333,7 @@
                     document.getElementById('admin-comp-status').value = comp.status || 'approved';
                     document.getElementById('admin-comp-featured').value = comp.featured ? 'true' : 'false';
                     document.getElementById('admin-comp-link').value = comp.link || '';
+                    document.getElementById('admin-comp-offer').value = comp.offer || '';
                 }
             } else {
                 titleEl.textContent = 'Cadastrar Nova Empresa';
@@ -4350,7 +4396,8 @@
                 price,
                 status: document.getElementById('admin-comp-status')?.value || 'approved',
                 featured: document.getElementById('admin-comp-featured')?.value === 'true',
-                link: sanitizeExternalLink(document.getElementById('admin-comp-link')?.value || '')
+                link: sanitizeExternalLink(document.getElementById('admin-comp-link')?.value || ''),
+                offer: (document.getElementById('admin-comp-offer')?.value || '').trim()
             };
 
             if (editId) {
