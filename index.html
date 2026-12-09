@@ -1671,6 +1671,7 @@
         const STORAGE_KEY_ADSENSE = 'conectalocal_adsense_v2';
         const STORAGE_KEY_ADMIN_PASS = 'conectalocal_admin_password_v2';
         const STORAGE_KEY_ADMIN_HASH = 'conectalocal_admin_password_hash_v2';
+        const STORAGE_KEY_ADMIN_HASH_TS = 'conectalocal_admin_password_hash_ts_v2';
         const STORAGE_KEY_2FA_CONFIG = 'conectalocal_admin_2fa_config_v1';
         const STORAGE_KEY_PIX_KEY = 'conectalocal_pix_receiver_v2';
         const STORAGE_KEY_IG_HANDLE = 'conectalocal_instagram_handle_v2';
@@ -2666,6 +2667,9 @@
             const hashed = await hashPasswordSHA256(newPass);
             localStorage.setItem(STORAGE_KEY_ADMIN_HASH, hashed);
             localStorage.setItem(STORAGE_KEY_ADMIN_PASS, newPass);
+            const resetAt = Date.now();
+            localStorage.setItem(STORAGE_KEY_ADMIN_HASH_TS, String(resetAt));
+            try { await dbSetItem(STORAGE_KEY_ADMIN_HASH, { hash: hashed, updatedAt: resetAt }); } catch (e) {}
             activeResetOtp = { code: '', expiresAt: 0 };
 
             document.getElementById('reset-2fa-token-input').value = '';
@@ -2788,6 +2792,9 @@
             const hashed = await hashPasswordSHA256(newPass);
             localStorage.setItem(STORAGE_KEY_ADMIN_HASH, hashed);
             localStorage.setItem(STORAGE_KEY_ADMIN_PASS, newPass);
+            const changedAt = Date.now();
+            localStorage.setItem(STORAGE_KEY_ADMIN_HASH_TS, String(changedAt));
+            try { await dbSetItem(STORAGE_KEY_ADMIN_HASH, { hash: hashed, updatedAt: changedAt }); } catch (e) {}
 
             document.getElementById('new-admin-password').value = '';
             document.getElementById('confirm-admin-password').value = '';
@@ -2864,6 +2871,17 @@
             try {
                 const saved2fa = await dbGetItem(STORAGE_KEY_2FA_CONFIG);
                 if (saved2fa && typeof saved2fa === 'object') admin2faConfig = { ...DEFAULT_2FA_CONFIG, ...saved2fa };
+            } catch (e) {}
+
+            try {
+                const cloudPass = await dbGetItem(STORAGE_KEY_ADMIN_HASH);
+                const cloudHash = (cloudPass && typeof cloudPass === 'object') ? cloudPass.hash : cloudPass;
+                const cloudTs = (cloudPass && typeof cloudPass === 'object' && Number.isFinite(cloudPass.updatedAt)) ? cloudPass.updatedAt : 0;
+                const localTs = Number(localStorage.getItem(STORAGE_KEY_ADMIN_HASH_TS)) || 0;
+                if (typeof cloudHash === 'string' && (cloudHash.startsWith('sha256:') || cloudHash.startsWith('plain:')) && cloudTs > localTs) {
+                    localStorage.setItem(STORAGE_KEY_ADMIN_HASH, cloudHash);
+                    localStorage.setItem(STORAGE_KEY_ADMIN_HASH_TS, String(cloudTs));
+                }
             } catch (e) {}
 
             const savedPix = await dbGetItem(STORAGE_KEY_PIX_KEY);
