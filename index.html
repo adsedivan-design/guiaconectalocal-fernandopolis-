@@ -1380,6 +1380,26 @@
                     <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Oferta / Cupom da empresa (opcional)</label>
                     <input type="text" id="admin-comp-offer" maxlength="60" placeholder="Ex: 10% off na primeira visita — mostre esta página" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                 </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Horário de atendimento</label>
+                    <div id="admin-comp-hours" class="space-y-2"></div>
+                    <p class="text-[11px] text-slate-400 mt-1.5">Marque os dias em que a empresa abre e informe os horários. Dias desmarcados aparecem como "Fechado" na página da empresa.</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Galeria de fotos (opcional)</label>
+                    <div id="admin-gallery-list" class="grid grid-cols-3 sm:grid-cols-4 gap-2 mb-2"></div>
+                    <label class="block cursor-pointer bg-slate-50 hover:bg-slate-100 border-2 border-dashed border-slate-300 rounded-xl p-3 text-center transition-colors">
+                        <i class="fa-solid fa-images text-indigo-600 text-lg mb-1"></i>
+                        <span id="admin-gallery-upload-label" class="block text-xs font-semibold text-slate-700">Adicionar fotos da galeria</span>
+                        <span class="block text-[11px] text-slate-400">Pode selecionar várias de uma vez — até 12 fotos</span>
+                        <input type="file" id="admin-gallery-file" accept="image/*" multiple onchange="handleAdminGalleryUpload(event)" class="hidden">
+                    </label>
+                    <div class="mt-2 flex gap-2">
+                        <textarea id="admin-gallery-urls" rows="2" placeholder="Ou cole links de imagens, um por linha (https://...)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-indigo-500 outline-none resize-none"></textarea>
+                        <button type="button" onclick="handleAdminGalleryUrlsAdd()" class="px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shrink-0">Adicionar links</button>
+                    </div>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Plano</label>
@@ -1705,6 +1725,7 @@
                 address: 'Av. Paulo Saravalli, 890A - Centro, Fernandópolis - SP',
                 description: 'CONSERTO DE CELULARES\n🟢TABLETS\n🟢NOTEBOOKS\n🟢MICRO\n🟢ACESSÓRIOS',
                 image: FALLBACK_COMPANY_IMAGE,
+                hours: { dom: null, seg: { open: '08:30', close: '16:30' }, ter: { open: '08:30', close: '16:30' }, qua: { open: '08:30', close: '18:30' }, qui: { open: '08:30', close: '16:30' }, sex: { open: '08:30', close: '16:30' }, sab: { open: '08:30', close: '12:00' } },
                 link: 'https://www.instagram.com/conectalocalfernandopolis/',
                 plan: 'Destaque Pro',
                 price: 59.90,
@@ -1820,6 +1841,8 @@
         let adminLockoutUntil = 0;
         let isAdminLoggedIn = false;
         let isUploadingImage = false;
+        let isUploadingGallery = false;
+        let adminGalleryPhotos = [];
         let hasUnsavedHtmlChanges = false;
         let companies = [];
         let affiliateOffers = [];
@@ -3249,6 +3272,156 @@
         }
 
         // ==================== PÁGINA EXCLUSIVA DA EMPRESA ====================
+
+        // ==================== HORARIO & GALERIA (11/12/2026) ====================
+        const WEEK_DAYS = [
+            { key: 'dom', label: 'Domingo' },
+            { key: 'seg', label: 'Segunda-feira' },
+            { key: 'ter', label: 'Terça-feira' },
+            { key: 'qua', label: 'Quarta-feira' },
+            { key: 'qui', label: 'Quinta-feira' },
+            { key: 'sex', label: 'Sexta-feira' },
+            { key: 'sab', label: 'Sábado' }
+        ];
+
+        let currentCompanyGalleryPhotos = [];
+
+        function parseTimeToMinutes(t) {
+            if (typeof t !== 'string') return null;
+            const m = t.trim().match(/^(\d{1,2}):(\d{2})$/);
+            if (!m) return null;
+            const hh = parseInt(m[1], 10), mm = parseInt(m[2], 10);
+            if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+            return hh * 60 + mm;
+        }
+
+        // Normaliza company.hours para {dom..sab: {open, close, openMin, closeMin} | null}.
+        // Devolve null quando nao ha nenhum dia valido (empresa sem horarios).
+        function normalizeCompanyHours(hours) {
+            if (!hours || typeof hours !== 'object') return null;
+            let any = false;
+            const out = {};
+            WEEK_DAYS.forEach(d => {
+                const slot = hours[d.key];
+                const openMin = parseTimeToMinutes(slot && slot.open);
+                const closeMin = parseTimeToMinutes(slot && slot.close);
+                if (openMin !== null && closeMin !== null && openMin < closeMin) {
+                    out[d.key] = { open: slot.open, close: slot.close, openMin, closeMin };
+                    any = true;
+                } else {
+                    out[d.key] = null;
+                }
+            });
+            return any ? out : null;
+        }
+
+        // Hora atual no fuso America/Sao_Paulo: { dayKey: 'seg'.., minutes: 0..1439 }.
+        function getNowInSaoPaulo() {
+            try {
+                const parts = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+                const get = (type) => { const p = parts.find(x => x.type === type); return p ? p.value : ''; };
+                let hour = parseInt(get('hour'), 10);
+                if (hour === 24) hour = 0;
+                const minute = parseInt(get('minute'), 10);
+                const wd = get('weekday').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace('.', '').toLowerCase();
+                const dayKey = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'].includes(wd) ? wd : null;
+                return { dayKey, minutes: hour * 60 + minute };
+            } catch (e) {
+                const d = new Date();
+                return { dayKey: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'][d.getDay()], minutes: d.getHours() * 60 + d.getMinutes() };
+            }
+        }
+
+        // Funcao pura (testavel): estado de aberto/fechado para um dia/hora.
+        function computeOpenStatus(hours, dayKey, minutes) {
+            const h = normalizeCompanyHours(hours);
+            if (!h || !dayKey) return null;
+            const todayIdx = WEEK_DAYS.findIndex(w => w.key === dayKey);
+            if (todayIdx === -1) return null;
+            const today = h[dayKey];
+            if (today && minutes >= today.openMin && minutes < today.closeMin) {
+                return { isOpen: true, detail: 'fecha às ' + today.close };
+            }
+            for (let i = 0; i < 7; i++) {
+                const d = WEEK_DAYS[(todayIdx + i) % 7];
+                const slot = h[d.key];
+                if (!slot) continue;
+                if (i === 0 && minutes >= slot.closeMin) continue;
+                if (i === 0) return { isOpen: false, detail: 'abre hoje às ' + slot.open };
+                return { isOpen: false, detail: 'abre ' + d.label.toLowerCase() + ' às ' + slot.open };
+            }
+            return { isOpen: false, detail: '' };
+        }
+
+        function getOpenNowStatus(hours) {
+            const now = getNowInSaoPaulo();
+            return computeOpenStatus(hours, now.dayKey, now.minutes);
+        }
+
+        function renderOpenNowBadgeHtml(company) {
+            const status = getOpenNowStatus(company ? company.hours : null);
+            if (!status) return '';
+            const detail = status.detail ? ' • ' + escapeHtml(status.detail) : '';
+            if (status.isOpen) {
+                return `<span class="px-3 py-1 rounded-full bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1.5"><i class="fa-solid fa-clock"></i> Aberto agora${detail}</span>`;
+            }
+            return `<span class="px-3 py-1 rounded-full bg-slate-500 text-white text-xs font-extrabold flex items-center gap-1.5"><i class="fa-solid fa-clock"></i> Fechado agora${detail}</span>`;
+        }
+
+        function renderCompanyHoursHtml(company) {
+            const h = normalizeCompanyHours(company ? company.hours : null);
+            if (!h) return '';
+            const now = getNowInSaoPaulo();
+            const rows = WEEK_DAYS.map(d => {
+                const slot = h[d.key];
+                const isToday = now.dayKey === d.key;
+                return `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl ${isToday ? 'bg-indigo-50' : ''}">
+                    <span class="text-xs ${isToday ? 'font-extrabold text-indigo-800' : 'text-slate-700'}">${d.label}${isToday ? ' • hoje' : ''}</span>
+                    <span class="text-xs ${isToday ? 'font-extrabold text-indigo-800' : 'text-slate-600'}">${slot ? slot.open + ' – ' + slot.close : 'Fechado'}</span>
+                </div>`;
+            }).join('');
+            return `<div>
+                <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 mb-2"><i class="fa-solid fa-clock text-indigo-600 mr-1"></i> Horário de atendimento</h2>
+                <div class="bg-white border border-slate-200 rounded-2xl p-2 space-y-0.5 shadow-2xs">${rows}</div>
+            </div>`;
+        }
+
+        function renderCompanyGalleryHtml(company) {
+            const photos = Array.isArray(company && company.photos) ? company.photos.map(u => sanitizeSafeUrl(u, '')).filter(u => u) : [];
+            if (photos.length === 0) return '';
+            currentCompanyGalleryPhotos = photos;
+            const items = photos.map((u, i) => `
+                <button type="button" onclick="openCompanyLightbox(${i})" class="block w-full aspect-square rounded-2xl overflow-hidden border border-slate-200 shadow-2xs focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Ampliar foto ${i + 1}">
+                    <img src="${escapeHtml(u)}" alt="Foto ${i + 1} da empresa" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </button>`).join('');
+            return `<div>
+                <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 mb-2"><i class="fa-solid fa-images text-indigo-600 mr-1"></i> Fotos da empresa</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${items}</div>
+            </div>`;
+        }
+
+        function openCompanyLightbox(index) {
+            const src = currentCompanyGalleryPhotos[Number(index)];
+            if (!src) return;
+            let box = document.getElementById('company-lightbox');
+            if (!box) {
+                box = document.createElement('div');
+                box.id = 'company-lightbox';
+                box.className = 'hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-xs flex items-center justify-center p-4';
+                box.innerHTML = '<button type="button" onclick="closeCompanyLightbox()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="Fechar"><i class="fa-solid fa-xmark text-lg"></i></button><img id="company-lightbox-img" src="" alt="Foto ampliada" class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain">';
+                box.addEventListener('click', function (e) { if (e.target === box) closeCompanyLightbox(); });
+                document.body.appendChild(box);
+            }
+            const img = document.getElementById('company-lightbox-img');
+            if (img) img.src = src;
+            box.classList.remove('hidden');
+        }
+
+        function closeCompanyLightbox() {
+            const box = document.getElementById('company-lightbox');
+            if (box) box.classList.add('hidden');
+        }
+
         function openCompanyProfile(companyId, pushHash = true, focusReviewForm = false) {
             const company = companies.find(c => String(c.id) === String(companyId));
             if (!company) {
@@ -3338,6 +3511,7 @@
                                 <span>${ratingStats.average.toFixed(1).replace('.', ',')}</span>
                                 <span class="text-slate-300 font-medium">(${ratingStats.count})</span>
                             </span>
+                            ${renderOpenNowBadgeHtml(company)}
                         </div>
                         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">${safeName}</h1>
                         <p class="text-xs sm:text-sm text-slate-200 mt-1 flex items-center gap-1.5">
@@ -3360,6 +3534,8 @@
                                 <p class="text-sm text-amber-900 font-semibold leading-snug">${escapeHtml(company.offer)}</p>
                             </div>
                         </div>` : ''}
+                        ${renderCompanyHoursHtml(company)}
+                        ${renderCompanyGalleryHtml(company)}
 
                         <div class="flex flex-col sm:flex-row gap-3">
                             <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" class="flex-1 py-4 px-5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 text-sm">
@@ -4405,9 +4581,15 @@
                     document.getElementById('admin-comp-featured').value = comp.featured ? 'true' : 'false';
                     document.getElementById('admin-comp-link').value = comp.link || '';
                     document.getElementById('admin-comp-offer').value = comp.offer || '';
+                    fillAdminHours(comp.hours);
+                    adminGalleryPhotos = Array.isArray(comp.photos) ? comp.photos.filter(u => typeof u === 'string' && u).slice(0, 12) : [];
+                    renderAdminGallery();
                 }
             } else {
                 titleEl.textContent = 'Cadastrar Nova Empresa';
+                fillAdminHours(null);
+                adminGalleryPhotos = [];
+                renderAdminGallery();
             }
             modal.classList.remove('hidden');
         }
@@ -4445,7 +4627,7 @@
 
         async function handleAdminSaveCompany(event) {
             event.preventDefault();
-            if (isUploadingImage) return;
+            if (isUploadingImage || isUploadingGallery) return;
             const editId = (document.getElementById('admin-edit-comp-id')?.value || '').trim();
             const nameVal = (document.getElementById('admin-comp-name')?.value || '').trim();
             if (!nameVal) return;
@@ -4468,7 +4650,9 @@
                 status: document.getElementById('admin-comp-status')?.value || 'approved',
                 featured: document.getElementById('admin-comp-featured')?.value === 'true',
                 link: sanitizeExternalLink(document.getElementById('admin-comp-link')?.value || ''),
-                offer: (document.getElementById('admin-comp-offer')?.value || '').trim()
+                offer: (document.getElementById('admin-comp-offer')?.value || '').trim(),
+                hours: collectAdminHours(),
+                photos: adminGalleryPhotos.filter(u => typeof u === 'string' && u).slice(0, 12)
             };
 
             if (editId) {
@@ -4482,6 +4666,127 @@
             closeAdminCompanyModal();
             renderAdminView();
             showToast(editId ? 'Dados da empresa atualizados!' : 'Nova empresa cadastrada!');
+        }
+
+
+        function buildAdminHoursRows() {
+            const container = document.getElementById('admin-comp-hours');
+            if (!container || container.children.length > 0) return;
+            container.innerHTML = WEEK_DAYS.map(d => `
+                <div class="flex flex-wrap items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                    <label class="flex items-center gap-2 w-32 shrink-0 cursor-pointer">
+                        <input type="checkbox" data-hours-day="${d.key}" onchange="toggleAdminHoursDay('${d.key}')" class="w-4 h-4 accent-indigo-600">
+                        <span class="text-xs font-bold text-slate-700">${d.label}</span>
+                    </label>
+                    <input type="time" data-hours-open="${d.key}" disabled class="flex-1 basis-[100px] min-w-0 px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100 disabled:text-slate-400">
+                    <span class="text-xs text-slate-400 shrink-0">às</span>
+                    <input type="time" data-hours-close="${d.key}" disabled class="flex-1 basis-[100px] min-w-0 px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-xs outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100 disabled:text-slate-400">
+                </div>`).join('');
+        }
+
+        function toggleAdminHoursDay(day) {
+            const box = document.querySelector(`input[data-hours-day="${day}"]`);
+            const open = document.querySelector(`input[data-hours-open="${day}"]`);
+            const close = document.querySelector(`input[data-hours-close="${day}"]`);
+            if (!box) return;
+            if (open) open.disabled = !box.checked;
+            if (close) close.disabled = !box.checked;
+        }
+
+        function fillAdminHours(hours) {
+            buildAdminHoursRows();
+            const h = (hours && typeof hours === 'object') ? hours : {};
+            WEEK_DAYS.forEach(d => {
+                const box = document.querySelector(`input[data-hours-day="${d.key}"]`);
+                const open = document.querySelector(`input[data-hours-open="${d.key}"]`);
+                const close = document.querySelector(`input[data-hours-close="${d.key}"]`);
+                const slot = h[d.key];
+                const valid = slot && parseTimeToMinutes(slot.open) !== null && parseTimeToMinutes(slot.close) !== null;
+                if (box) box.checked = !!valid;
+                if (open) open.value = valid ? slot.open : '';
+                if (close) close.value = valid ? slot.close : '';
+                toggleAdminHoursDay(d.key);
+            });
+        }
+
+        function collectAdminHours() {
+            let any = false;
+            const out = {};
+            WEEK_DAYS.forEach(d => {
+                const box = document.querySelector(`input[data-hours-day="${d.key}"]`);
+                const open = document.querySelector(`input[data-hours-open="${d.key}"]`);
+                const close = document.querySelector(`input[data-hours-close="${d.key}"]`);
+                const openMin = parseTimeToMinutes(open ? open.value : '');
+                const closeMin = parseTimeToMinutes(close ? close.value : '');
+                if (box && box.checked && openMin !== null && closeMin !== null && openMin < closeMin) {
+                    out[d.key] = { open: open.value, close: close.value };
+                    any = true;
+                } else {
+                    out[d.key] = null;
+                }
+            });
+            return any ? out : null;
+        }
+
+        function renderAdminGallery() {
+            const list = document.getElementById('admin-gallery-list');
+            if (!list) return;
+            if (adminGalleryPhotos.length === 0) {
+                list.innerHTML = '<p class="col-span-3 sm:col-span-4 text-[11px] text-slate-400 text-center py-2">Nenhuma foto na galeria ainda.</p>';
+                return;
+            }
+            list.innerHTML = adminGalleryPhotos.map((u, i) => `
+                <div class="relative aspect-square rounded-xl overflow-hidden border border-slate-200">
+                    <img src="${escapeHtml(u)}" alt="Foto ${i + 1} da galeria" class="w-full h-full object-cover">
+                    <button type="button" onclick="removeAdminGalleryPhoto(${i})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-slate-900/80 text-white text-xs flex items-center justify-center hover:bg-rose-600" title="Remover foto">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>`).join('');
+        }
+
+        async function handleAdminGalleryUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+            const label = document.getElementById('admin-gallery-upload-label');
+            const submitBtn = document.getElementById('admin-save-comp-submit-btn');
+            isUploadingGallery = true;
+            if (label) label.textContent = 'Otimizando imagens...';
+            if (submitBtn) submitBtn.disabled = true;
+            try {
+                for (const file of files) {
+                    if (adminGalleryPhotos.length >= 12) { showToast('A galeria tem no máximo 12 fotos.', 'error'); break; }
+                    const url = await compressImageToDataURL(file, 800, 0.72);
+                    adminGalleryPhotos.push(url);
+                }
+                renderAdminGallery();
+                showToast('Fotos adicionadas à galeria!');
+            } catch (err) {
+                showToast('Não foi possível ler uma das imagens.', 'error');
+            } finally {
+                isUploadingGallery = false;
+                if (label) label.textContent = 'Adicionar fotos da galeria';
+                if (submitBtn) submitBtn.disabled = false;
+                event.target.value = '';
+            }
+        }
+
+        function handleAdminGalleryUrlsAdd() {
+            const ta = document.getElementById('admin-gallery-urls');
+            if (!ta) return;
+            const urls = ta.value.split('\n').map(s => sanitizeSafeUrl(s.trim(), '')).filter(u => u);
+            if (urls.length === 0) { showToast('Cole ao menos um link válido de imagem.', 'error'); return; }
+            for (const u of urls) {
+                if (adminGalleryPhotos.length >= 12) { showToast('A galeria tem no máximo 12 fotos.', 'error'); break; }
+                if (!adminGalleryPhotos.includes(u)) adminGalleryPhotos.push(u);
+            }
+            ta.value = '';
+            renderAdminGallery();
+            showToast('Links adicionados à galeria!');
+        }
+
+        function removeAdminGalleryPhoto(index) {
+            adminGalleryPhotos.splice(index, 1);
+            renderAdminGallery();
         }
 
         function renderAdminAffiliatesList() {
