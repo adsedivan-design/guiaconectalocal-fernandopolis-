@@ -3027,6 +3027,9 @@
                             affiliateOffers = remote.affiliateOffers;
                             dbSetItem(STORAGE_KEY_AFFILIATES, affiliateOffers);
                         }
+                        if (remote.companyStats && typeof remote.companyStats === 'object') {
+                            companyStatsCache = remote.companyStats;
+                        }
                         renderLogoMarquee();
                         renderVitrine();
                         renderAffiliateOffers();
@@ -3057,14 +3060,17 @@
 
         async function bumpCompanyStat(companyId, field, retried = false) {
             try {
-                if (!companyId) return;
-                if (!cloudDb) {
-                    if (!retried) setTimeout(() => bumpCompanyStat(companyId, field, true), 2500);
+                const id = String(companyId || '');
+                if (!id || id.includes('.')) return;
+                if (!cloudDocRef) {
+                    if (!retried) setTimeout(() => bumpCompanyStat(id, field, true), 2500);
                     return;
                 }
-                const { doc, setDoc, increment } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
-                const ref = doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'company_stats', String(companyId));
-                await setDoc(ref, { [field]: increment(1), updatedAt: Date.now() }, { merge: true });
+                const { updateDoc, increment } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+                await updateDoc(cloudDocRef, {
+                    [`companyStats.${id}.${field}`]: increment(1),
+                    companyStatsUpdatedAt: Date.now()
+                });
             } catch (e) {}
         }
 
@@ -3083,12 +3089,11 @@
 
         async function loadCompanyStats() {
             try {
-                if (!cloudDb) return;
-                const { collection, getDocs } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
-                const snap = await getDocs(collection(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'company_stats'));
-                const stats = {};
-                snap.forEach(d => { stats[d.id] = d.data() || {}; });
-                companyStatsCache = stats;
+                if (!cloudDocRef) return;
+                const { getDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+                const snap = await getDoc(cloudDocRef);
+                const data = snap.exists() ? (snap.data() || {}) : {};
+                companyStatsCache = data.companyStats || {};
                 if (isAdminLoggedIn) renderAdminCompaniesDatabase();
             } catch (e) {}
         }
