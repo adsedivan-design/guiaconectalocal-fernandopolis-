@@ -3231,6 +3231,9 @@
                 renderAdminView();
             }
 
+            if (viewName !== 'empresa' && window.location.hash) {
+                try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
