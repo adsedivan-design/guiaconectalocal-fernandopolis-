@@ -1750,8 +1750,8 @@
                 address: 'Av. Paulo Saravalli, 890A - Centro, Fernandópolis - SP',
                 description: 'CONSERTO DE CELULARES\n🟢TABLETS\n🟢NOTEBOOKS\n🟢MICRO\n🟢ACESSÓRIOS',
                 image: FALLBACK_COMPANY_IMAGE,
-                hours: { dom: null, seg: { open: '08:30', close: '16:30' }, ter: { open: '08:30', close: '16:30' }, qua: { open: '08:30', close: '18:30' }, qui: { open: '08:30', close: '16:30' }, sex: { open: '08:30', close: '16:30' }, sab: { open: '08:30', close: '12:00' } },
-                link: 'https://www.instagram.com/conectalocalfernandopolis/',
+                hours: { dom: null, seg: { open: '08:30', close: '16:40' }, ter: { open: '08:30', close: '16:40' }, qua: { open: '08:30', close: '18:00' }, qui: { open: '08:30', close: '16:40' }, sex: { open: '08:30', close: '16:40' }, sab: { open: '08:30', close: '12:00' } },
+                link: 'https://edycellbr.com.br',
                 plan: 'Destaque Pro',
                 price: 59.90,
                 featured: true,
@@ -1759,68 +1759,6 @@
                 createdAt: '2026-02-01',
                 crmStatus: 'Ativo / Renovação',
                 crmNotes: 'Assistência técnica completa em Fernandópolis.',
-                reviews: []
-            },
-            {
-                id: 'comp-autocenter-sc-02',
-                name: 'Auto Center São Cristóvão',
-                category: 'Automotivo',
-                whatsapp: '5517997472315',
-                address: 'Av. Litério Grecco, 1480 - Vila São Cristóvão, Fernandópolis - SP',
-                description: 'Mecânica automotiva completa, alinhamento 3D, balanceamento, troca de óleo e filtros, suspensão, freios, injeção eletrônica e revisão preventiva para carros nacionais e importados.',
-                image: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=800&q=80',
-                link: 'https://www.instagram.com/conectalocalfernandopolis/',
-                plan: 'Destaque Pro',
-                price: 59.90,
-                featured: true,
-                status: 'approved',
-                createdAt: '2026-02-05',
-                crmStatus: 'Ativo / Renovação',
-                crmNotes: 'Centro automotivo na Vila São Cristóvão.',
-                reviews: []
-            },
-            {
-                id: 'comp-1',
-                name: 'Padaria Central & Café',
-                category: 'Alimentação',
-                whatsapp: '5517997472315',
-                address: 'Av. Brasil, 450 - Centro, Fernandópolis - SP',
-                description: 'Pães artesanais quentinhos a cada hora, café especial, bolos caseiros e encomendas para eventos.',
-                image: FALLBACK_COMPANY_IMAGE,
-                link: 'https://www.instagram.com/conectalocalfernandopolis/',
-                plan: 'Destaque Pro',
-                price: 59.90,
-                featured: true,
-                status: 'approved',
-                createdAt: '2026-01-15',
-                crmStatus: 'Ativo / Renovação',
-                crmNotes: 'Cliente destaque na vitrine principal.',
-                reviews: [
-                    {
-                        id: 'rev-1',
-                        author: 'Mariana Silva',
-                        rating: 5,
-                        comment: 'Café excelente e atendimento muito rápido todos os dias.',
-                        date: '2026-02-10'
-                    }
-                ]
-            },
-            {
-                id: 'comp-2',
-                name: 'Clínica Sorriso Vivo',
-                category: 'Saúde & Estética',
-                whatsapp: '5517997472315',
-                address: 'Rua São Paulo, 820 - Jardim América, Fernandópolis - SP',
-                description: 'Odontologia moderna, clareamento dental, implantes e avaliação preventiva com equipe especializada.',
-                image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80',
-                link: 'https://www.instagram.com/conectalocalfernandopolis/',
-                plan: 'Plano Mensal',
-                price: 29.90,
-                featured: false,
-                status: 'approved',
-                createdAt: '2026-01-20',
-                crmStatus: 'Novo Contato',
-                crmNotes: 'Oferecer upgrade para Destaque Pro.',
                 reviews: []
             }
         ];
@@ -2867,15 +2805,8 @@
             try {
                 const storedCompanies = await dbGetItem(STORAGE_KEY_COMPANIES);
                 if (Array.isArray(storedCompanies)) {
-                    const existingIds = new Set(storedCompanies.map(c => String(c.id)));
-                    const existingNames = new Set(storedCompanies.map(c => String(c.name || '').trim().toLowerCase()));
-                    const missingDefaults = DEFAULT_COMPANIES.filter(
-                        def => !existingIds.has(String(def.id)) && !existingNames.has(String(def.name || '').trim().toLowerCase())
-                    );
-                    companies = [...missingDefaults, ...storedCompanies];
-                    if (missingDefaults.length > 0) {
-                        await dbSetItem(STORAGE_KEY_COMPANIES, companies);
-                    }
+                    // Empresas apagadas no admin nao voltam: nao repor exemplos/defaults.
+                    companies = [...storedCompanies];
                 } else {
                     companies = [...DEFAULT_COMPANIES];
                     await dbSetItem(STORAGE_KEY_COMPANIES, companies);
