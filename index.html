@@ -218,6 +218,10 @@
             </header>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+                <div id="home-slide" class="max-w-[400px] mx-auto w-full"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
                 <div id="adsense-slot-top" class="bg-white border border-dashed border-slate-300 rounded-2xl p-4 text-center relative overflow-hidden"></div>
             </div>
 
@@ -611,6 +615,58 @@
                     <a href="https://wa.me/5517997472315?text=Ol%C3%A1!%20Quero%20que%20voc%C3%AAs%20cadastrem%20minha%20empresa%20no%20ConectaLocal%20pra%20mim." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-sm transition-colors">
                         <i class="fa-brands fa-whatsapp text-lg"></i> Cadastrar pelo WhatsApp
                     </a>
+                </div>
+            </div>
+            <div class="mt-8 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg text-white">
+                <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-indigo-100 text-xs font-bold uppercase tracking-wider">Checklist do lojista</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-3 mb-2">Sua empresa está pronta pra ser achada?</h3>
+                <p class="text-slate-200 text-sm mb-6">Marque o que sua empresa já tem e veja sua nota. Sem promessa milagrosa: é só um retrato honesto do que ajuda o cliente da cidade a encontrar e confiar na sua empresa.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                    <div class="lg:col-span-3 space-y-2.5" id="checklist-items">
+                        <label class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors">
+                            <input type="checkbox" class="js-checklist-item w-5 h-5 accent-indigo-500 shrink-0" data-weight="20" data-label="Página completa no guia" onchange="updateChecklist()">
+                            <span class="text-sm font-semibold flex-1">Página completa no guia</span><span class="text-xs font-bold text-indigo-200">20 pts</span>
+                        </label>
+                        <label class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors">
+                            <input type="checkbox" class="js-checklist-item w-5 h-5 accent-indigo-500 shrink-0" data-weight="15" data-label="Fotos recentes da empresa" onchange="updateChecklist()">
+                            <span class="text-sm font-semibold flex-1">Fotos recentes da empresa</span><span class="text-xs font-bold text-indigo-200">15 pts</span>
+                        </label>
+                        <label class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors">
+                            <input type="checkbox" class="js-checklist-item w-5 h-5 accent-indigo-500 shrink-0" data-weight="10" data-label="Horário de atendimento atualizado" onchange="updateChecklist()">
+                            <span class="text-sm font-semibold flex-1">Horário de atendimento atualizado</span><span class="text-xs font-bold text-indigo-200">10 pts</span>
+                        </label>
+                        <label class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors">
+                            <input type="checkbox" class="js-checklist-item w-5 h-5 accent-indigo-500 shrink-0" data-weight="15" data-label="WhatsApp ativo pra receber cliente" onchange="updateChecklist()">
+                            <span class="text-sm font-semibold flex-1">WhatsApp ativo pra receber cliente</span><span class="text-xs font-bold text-indigo-200">15 pts</span>
+                        </label>
+                        <label class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors">
+                            <input type="checkbox" class="js-checklist-item w-5 h-5 accent-indigo-500 shrink-0" data-weight="15" data-label="Avaliação recente de cliente" onchange="updateChecklist()">
+                            <span class="text-sm font-semibold flex-1">Avaliação recente de cliente</span><span class="text-xs font-bold text-indigo-200">15 pts</span>
+                        </label>
+                        <label class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors">
+                            <input type="checkbox" class="js-checklist-item w-5 h-5 accent-indigo-500 shrink-0" data-weight="10" data-label="Responder as avaliações" onchange="updateChecklist()">
+                            <span class="text-sm font-semibold flex-1">Responder as avaliações</span><span class="text-xs font-bold text-indigo-200">10 pts</span>
+                        </label>
+                        <label class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors">
+                            <input type="checkbox" class="js-checklist-item w-5 h-5 accent-indigo-500 shrink-0" data-weight="5" data-label="Cupom ou produto publicado" onchange="updateChecklist()">
+                            <span class="text-sm font-semibold flex-1">Cupom ou produto publicado</span><span class="text-xs font-bold text-indigo-200">5 pts</span>
+                        </label>
+                        <label class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl px-4 py-3 cursor-pointer hover:bg-white/10 transition-colors">
+                            <input type="checkbox" class="js-checklist-item w-5 h-5 accent-indigo-500 shrink-0" data-weight="10" data-label="Perfil da empresa no Google" onchange="updateChecklist()">
+                            <span class="text-sm font-semibold flex-1">Perfil da empresa no Google</span><span class="text-xs font-bold text-indigo-200">10 pts</span>
+                        </label>
+                    </div>
+                    <div class="lg:col-span-2 bg-white rounded-3xl p-6 text-slate-900 flex flex-col">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Sua nota</p>
+                        <p class="mt-1"><span id="checklist-score" class="text-5xl font-extrabold text-indigo-700">0</span><span class="text-slate-500 font-bold"> / 100</span></p>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-3">
+                            <div id="checklist-bar" class="h-full bg-gradient-to-r from-indigo-600 to-violet-600 rounded-full transition-all duration-300" style="width:0%"></div>
+                        </div>
+                        <p id="checklist-missing" class="text-sm text-slate-600 mt-4 flex-1">Marque os itens ao lado pra ver o que falta pra sua empresa ser achada com mais facilidade.</p>
+                        <a id="checklist-whatsapp" href="https://wa.me/5517997472315" target="_blank" rel="noopener noreferrer" class="mt-5 w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i> Enviar minha nota no WhatsApp
+                        </a>
+                    </div>
                 </div>
             </div>
             <div class="mt-8 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
@@ -3213,6 +3269,7 @@
                         }
                         renderLogoMarquee();
                         renderHomeSponsor();
+                        renderHomeSlide();
                         renderVitrine();
                         renderAffiliateOffers();
                         renderCoupons();
@@ -3331,6 +3388,7 @@
                 currentViewingCompanyId = null;
                 renderLogoMarquee();
                 renderHomeSponsor();
+                renderHomeSlide();
                 renderVitrine();
                 renderAffiliateOffers();
                 renderAdSenseSlots();
@@ -3588,6 +3646,195 @@
 
         // Patrocinador da home: dado sincronizado homeSponsor {name,image,link,whatsapp};
         // sem patrocinador, mostra convite "Sua marca aqui".
+
+        // ==================== SLIDE DA HOME ====================
+        // Gira empresas aprovadas, produtos/ofertas e vagas reais,
+        // no tamanho de um card de empresa. So dado real sincronizado:
+        // sem item inventado; com 1 item, fica estatico e sem setas.
+        let homeSlideIndex = 0;
+        let homeSlideTimer = null;
+        let homeSlidePaused = false;
+        let homeSlideCount = 0;
+
+        function collectHomeSlideItems() {
+            const items = [];
+            const approved = companies.filter(c => c.status === 'approved')
+                .slice().sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+            approved.forEach(c => {
+                items.push({
+                    kind: 'empresa', tag: 'Empresa no guia', icon: 'fa-store',
+                    image: sanitizeSafeUrl(c.image), title: c.name,
+                    subtitle: c.category || 'Fernandópolis - SP',
+                    badgeHtml: renderOpenNowBadgeHtml(c),
+                    companyId: c.id
+                });
+                const products = Array.isArray(c.products) ? c.products : (Array.isArray(c.produtos) ? c.produtos : []);
+                products.forEach(prod => {
+                    if (!prod) return;
+                    const name = typeof prod === 'string' ? prod : (prod.name || prod.title || prod.nome || '');
+                    if (!name) return;
+                    const price = (typeof prod === 'object' && prod.price) ? String(prod.price) : '';
+                    const img = (typeof prod === 'object' && (prod.image || prod.photo || prod.foto)) ? sanitizeSafeUrl(prod.image || prod.photo || prod.foto) : sanitizeSafeUrl(c.image);
+                    items.push({
+                        kind: 'produto', tag: 'Produto', icon: 'fa-bag-shopping',
+                        image: img, title: name,
+                        subtitle: price ? (c.name + ' • ' + price) : c.name,
+                        badgeHtml: '', companyId: c.id
+                    });
+                });
+                if (c.offer) {
+                    items.push({
+                        kind: 'oferta', tag: 'Oferta', icon: 'fa-tag',
+                        image: sanitizeSafeUrl(c.image), title: c.offer,
+                        subtitle: c.name, badgeHtml: '', companyId: c.id
+                    });
+                }
+            });
+            collectJobListings().forEach(j => {
+                items.push({
+                    kind: 'vaga', tag: 'Vaga de emprego', icon: 'fa-briefcase',
+                    image: '', title: j.title,
+                    subtitle: [j.company, j.location].filter(Boolean).join(' • ') || 'Fernandópolis e região',
+                    badgeHtml: '', companyId: ''
+                });
+            });
+            return items.slice(0, 12);
+        }
+
+        function stopHomeSlideTimer() {
+            if (homeSlideTimer) { clearInterval(homeSlideTimer); homeSlideTimer = null; }
+        }
+
+        function startHomeSlideTimer() {
+            stopHomeSlideTimer();
+            if (homeSlideCount <= 1) return;
+            homeSlideTimer = setInterval(() => {
+                if (!homeSlidePaused) goToHomeSlide(homeSlideIndex + 1);
+            }, 4500);
+        }
+
+        function goToHomeSlide(index) {
+            if (homeSlideCount === 0) return;
+            homeSlideIndex = ((index % homeSlideCount) + homeSlideCount) % homeSlideCount;
+            const track = document.getElementById('home-slide-track');
+            if (track) track.style.transform = 'translateX(-' + (homeSlideIndex * 100) + '%)';
+            document.querySelectorAll('.js-home-slide-dot').forEach((dot, i) => {
+                dot.className = 'js-home-slide-dot h-2 rounded-full transition-all ' +
+                    (i === homeSlideIndex ? 'w-6 bg-indigo-600' : 'w-2 bg-slate-300 hover:bg-slate-400');
+            });
+        }
+
+        function renderHomeSlide() {
+            const slot = document.getElementById('home-slide');
+            if (!slot) return;
+            const items = collectHomeSlideItems();
+            homeSlideCount = items.length;
+            if (homeSlideIndex >= homeSlideCount) homeSlideIndex = 0;
+            if (items.length === 0) {
+                stopHomeSlideTimer();
+                slot.innerHTML = '';
+                return;
+            }
+            const slides = items.map(item => {
+                const media = item.image
+                    ? `<img src="${escapeHtml(item.image)}" onerror="this.src='${FALLBACK_COMPANY_IMAGE}'" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover">`
+                    : `<div class="w-full h-full bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white text-5xl"><i class="fa-solid ${item.icon}"></i></div>`;
+                return `
+                    <article class="w-full shrink-0">
+                        <button type="button" class="js-home-slide-item block w-full text-left bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs hover:shadow-lg transition-shadow focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            data-kind="${escapeHtml(item.kind)}" data-company-id="${escapeHtml(item.companyId || '')}"
+                            aria-label="${escapeHtml(item.tag + ': ' + item.title)}">
+                            <span class="relative block h-48 bg-slate-100 overflow-hidden">
+                                ${media}
+                                <span class="absolute top-3 left-3 bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-[10px] font-extrabold px-3 py-1 rounded-full shadow-sm">
+                                    <i class="fa-solid ${item.icon} mr-1"></i> ${escapeHtml(item.tag.toUpperCase())}
+                                </span>
+                            </span>
+                            <span class="block p-5">
+                                <span class="block font-extrabold text-lg text-slate-900 leading-snug">${escapeHtml(item.title)}</span>
+                                <span class="block text-xs font-semibold text-slate-500 mt-1">${escapeHtml(item.subtitle)}</span>
+                                ${item.badgeHtml ? `<span class="block mt-2.5">${item.badgeHtml}</span>` : ''}
+                            </span>
+                        </button>
+                    </article>`;
+            }).join('');
+            const controls = items.length > 1 ? `
+                <button type="button" id="home-slide-prev" aria-label="Slide anterior" class="absolute left-2 top-24 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 shadow-md text-indigo-700 flex items-center justify-center hover:bg-white transition-colors z-10">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" id="home-slide-next" aria-label="Próximo slide" class="absolute right-2 top-24 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 shadow-md text-indigo-700 flex items-center justify-center hover:bg-white transition-colors z-10">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <div class="flex items-center justify-center gap-1.5 mt-3">
+                    ${items.map((_, i) => `<button type="button" class="js-home-slide-dot h-2 rounded-full transition-all ${i === homeSlideIndex ? 'w-6 bg-indigo-600' : 'w-2 bg-slate-300 hover:bg-slate-400'}" data-index="${i}" aria-label="Ir para o slide ${i + 1}"></button>`).join('')}
+                </div>` : '';
+            slot.innerHTML = `
+                <div class="relative" id="home-slide-box">
+                    <div class="overflow-hidden rounded-3xl">
+                        <div id="home-slide-track" class="flex transition-transform duration-500 ease-in-out" style="transform:translateX(-${homeSlideIndex * 100}%)">${slides}</div>
+                    </div>
+                    ${controls}
+                </div>`;
+            slot.querySelectorAll('.js-home-slide-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    const kind = el.getAttribute('data-kind');
+                    const companyId = el.getAttribute('data-company-id');
+                    if (kind === 'vaga') navigateTo('vagas');
+                    else if (companyId) openCompanyProfile(companyId);
+                });
+            });
+            const prev = document.getElementById('home-slide-prev');
+            const next = document.getElementById('home-slide-next');
+            if (prev) prev.addEventListener('click', () => { goToHomeSlide(homeSlideIndex - 1); startHomeSlideTimer(); });
+            if (next) next.addEventListener('click', () => { goToHomeSlide(homeSlideIndex + 1); startHomeSlideTimer(); });
+            slot.querySelectorAll('.js-home-slide-dot').forEach(dot => {
+                dot.addEventListener('click', () => { goToHomeSlide(parseInt(dot.getAttribute('data-index'), 10) || 0); startHomeSlideTimer(); });
+            });
+            const box = document.getElementById('home-slide-box');
+            if (box) {
+                box.addEventListener('mouseenter', () => { homeSlidePaused = true; });
+                box.addEventListener('mouseleave', () => { homeSlidePaused = false; });
+                box.addEventListener('touchstart', () => { homeSlidePaused = true; }, { passive: true });
+                box.addEventListener('touchend', () => { homeSlidePaused = false; }, { passive: true });
+            }
+            startHomeSlideTimer();
+        }
+
+        // ==================== CHECKLIST DO LOJISTA ====================
+        // Nota honesta 0-100 a partir do que o proprio lojista marca.
+        // Sem promessa de posicao nem numero inventado.
+        function updateChecklist() {
+            const boxes = Array.from(document.querySelectorAll('.js-checklist-item'));
+            if (boxes.length === 0) return;
+            let score = 0;
+            const missing = [];
+            boxes.forEach(box => {
+                const weight = parseInt(box.getAttribute('data-weight'), 10) || 0;
+                if (box.checked) score += weight;
+                else missing.push(box.getAttribute('data-label') || '');
+            });
+            const scoreEl = document.getElementById('checklist-score');
+            if (scoreEl) scoreEl.textContent = score;
+            const bar = document.getElementById('checklist-bar');
+            if (bar) bar.style.width = score + '%';
+            const missingEl = document.getElementById('checklist-missing');
+            if (missingEl) {
+                missingEl.textContent = missing.length === 0
+                    ? 'Parabéns: sua empresa tem tudo do checklist. Agora é manter fotos, avaliações e ofertas sempre atualizados.'
+                    : 'Ainda falta: ' + missing.join('; ') + '.';
+            }
+            const wa = document.getElementById('checklist-whatsapp');
+            if (wa) {
+                const lines = [
+                    'Olá! Fiz o checklist do ConectaLocal e minha nota foi ' + score + ' de 100.',
+                    missing.length === 0
+                        ? 'Já tenho todos os itens. Quero saber como divulgar melhor minha empresa no guia.'
+                        : 'Ainda falta pra minha empresa: ' + missing.join('; ') + '. Quero ajuda pra completar.'
+                ];
+                wa.href = 'https://wa.me/5517997472315?text=' + encodeURIComponent(lines.join('\n'));
+            }
+        }
+
         function renderHomeSponsor() {
             const slot = document.getElementById('home-sponsor-slot');
             if (!slot) return;
@@ -6514,8 +6761,10 @@
             updateUnlockedBadge();
             updateAdminLoginHint();
 
+            updateChecklist();
             if (!handleUrlHashRouting()) {
                 renderLogoMarquee();
+                renderHomeSlide();
                 renderVitrine();
                 renderAffiliateOffers();
                 renderVisitorWallComments();
