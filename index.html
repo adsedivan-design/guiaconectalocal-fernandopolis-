@@ -3908,7 +3908,11 @@
         // foto sm:w-36 sm:h-24): gira a cada ~5s
         // entre patrocinadores REAIS — homeSponsor sincronizado (objeto
         // unico ou lista) + anuncio da casa da EDY CELL (empresa real
-        // aprovada). Nenhum patrocinador inventado: sem nenhum dos dois,
+        // aprovada) + ofertas reais de afiliados ja cadastradas no guia
+        // (Shopee/Mercado Livre/Lomadee, dados sincronizados em
+        // affiliateOffers). Nada inventado: oferta sem foto/link real
+        // especifico nao entra (defaults genericos aff-1/aff-2, foto
+        // Unsplash e link so da home da loja ficam de fora). Sem nenhum,
         // mostra o convite "Sua marca aqui". Com 1 item, fica estatico,
         // sem setas/bolinhas. Pausa no mouse/toque.
         let homeSponsorIndex = 0;
@@ -3929,6 +3933,8 @@
                     image: sanitizeSafeUrl(sp.image, ''),
                     href: sp.link ? sanitizeExternalLink(sp.link) : (waDigits ? 'https://wa.me/' + waDigits : ''),
                     hrefLabel: waDigits && !sp.link ? 'Chamar no WhatsApp' : 'Conhecer',
+                    hrefIcon: waDigits && !sp.link ? 'fa-brands fa-whatsapp' : 'fa-solid fa-arrow-up-right-from-square',
+                    badge: 'Patrocinador',
                     companyId: sp.companyId || ''
                 });
             });
@@ -3942,9 +3948,43 @@
                     image: sanitizeSafeUrl(house.image) || FALLBACK_COMPANY_IMAGE,
                     href: 'https://wa.me/5517997472315?text=Ol%C3%A1!%20Vi%20a%20EDY%20CELL%20no%20ConectaLocal%20e%20quero%20um%20or%C3%A7amento.',
                     hrefLabel: 'Chamar no WhatsApp',
+                    hrefIcon: 'fa-brands fa-whatsapp',
+                    badge: 'Patrocinador',
                     companyId: house.id
                 });
             }
+            // Ofertas reais de afiliados (Shopee/Mercado Livre/Lomadee)
+            // ja existentes no guia: usa somente affiliateOffers
+            // sincronizado, com foto e link especificos da oferta.
+            const affiliatePlatforms = ['Shopee', 'Mercado Livre', 'Lomadee'];
+            const seenOfferUrls = new Set();
+            (Array.isArray(affiliateOffers) ? affiliateOffers : []).forEach(offer => {
+                if (!offer || typeof offer !== 'object') return;
+                if (offer.id === 'aff-1' || offer.id === 'aff-2') return;
+                const platform = affiliatePlatforms.find(pl => pl.toLowerCase() === String(offer.platform || '').trim().toLowerCase());
+                const title = String(offer.title || '').trim();
+                const image = sanitizeSafeUrl(offer.image, '');
+                const href = sanitizeExternalLink(offer.url);
+                if (!platform || !title || !image || !href) return;
+                if (image === FALLBACK_COMPANY_IMAGE || /images\.unsplash\.com/i.test(image)) return;
+                let parsed;
+                try { parsed = new URL(href); } catch (e) { return; }
+                const isGenericHome = /^(www\.)?(shopee\.com\.br|mercadolivre\.com\.br|mercado-livre\.com\.br|lomadee\.com\.br)$/i.test(parsed.hostname)
+                    && (parsed.pathname === '/' || parsed.pathname === '') && !parsed.search;
+                if (isGenericHome || seenOfferUrls.has(href)) return;
+                seenOfferUrls.add(href);
+                const price = String(offer.price || '').trim();
+                items.push({
+                    name: title,
+                    subtitle: price ? platform + ' \u2022 ' + price : platform,
+                    image,
+                    href,
+                    hrefLabel: 'Ver oferta',
+                    hrefIcon: 'fa-solid fa-bag-shopping',
+                    badge: platform,
+                    companyId: ''
+                });
+            });
             return items;
         }
 
@@ -3998,11 +4038,11 @@
                     ? `<img src="${escapeHtml(item.image)}" onerror="this.src='${FALLBACK_COMPANY_IMAGE}'" alt="${escapeHtml(item.name)}" class="w-full sm:w-36 h-28 sm:h-24 object-contain bg-slate-900 rounded-xl shrink-0">`
                     : `<span class="w-full sm:w-36 h-28 sm:h-24 bg-slate-900 rounded-xl shrink-0 flex items-center justify-center text-3xl"><i class="fa-solid fa-bullhorn"></i></span>`;
                 const title = item.companyId
-                    ? `<button type="button" class="js-home-sponsor-company block font-extrabold text-lg sm:text-xl leading-snug text-center sm:text-left hover:underline focus:outline-none focus:ring-2 focus:ring-indigo-400 rounded-lg" data-company-id="${escapeHtml(item.companyId)}" aria-label="Ver página da ${escapeHtml(item.name)}">${escapeHtml(item.name)}</button>`
-                    : `<span class="block font-extrabold text-lg sm:text-xl leading-snug">${escapeHtml(item.name)}</span>`;
+                    ? `<button type="button" class="js-home-sponsor-company block font-extrabold text-lg sm:text-xl leading-snug line-clamp-2 text-center sm:text-left hover:underline focus:outline-none focus:ring-2 focus:ring-indigo-400 rounded-lg" data-company-id="${escapeHtml(item.companyId)}" aria-label="Ver página da ${escapeHtml(item.name)}">${escapeHtml(item.name)}</button>`
+                    : `<span class="block font-extrabold text-lg sm:text-xl leading-snug line-clamp-2">${escapeHtml(item.name)}</span>`;
                 return `
                     <article class="relative w-full shrink-0 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white px-5 py-4">
-                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold uppercase tracking-wider">Patrocinador</span>
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold uppercase tracking-wider">${escapeHtml(item.badge || 'Patrocinador')}</span>
                         <div class="flex flex-col sm:flex-row items-center gap-4">
                             <div class="flex flex-col sm:flex-row items-center gap-4 flex-1 w-full text-center sm:text-left">
                                 ${media}
@@ -4011,19 +4051,19 @@
                                     ${item.subtitle ? `<span class="block text-sm text-indigo-200 mt-1">${escapeHtml(item.subtitle)}</span>` : ''}
                                 </span>
                             </div>
-                            ${item.href ? `<a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-xl transition-colors"><i class="fa-brands fa-whatsapp"></i> ${escapeHtml(item.hrefLabel)}</a>` : ''}
+                            ${item.href ? `<a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-xl transition-colors"><i class="${escapeHtml(item.hrefIcon || 'fa-brands fa-whatsapp')}"></i> ${escapeHtml(item.hrefLabel)}</a>` : ''}
                         </div>
                     </article>`;
             }).join('');
             const controls = items.length > 1 ? `
-                <button type="button" id="home-sponsor-prev" aria-label="Patrocinador anterior" class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 shadow-md text-indigo-700 flex items-center justify-center hover:bg-white transition-colors z-10">
+                <button type="button" id="home-sponsor-prev" aria-label="Item anterior do banner" class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 shadow-md text-indigo-700 flex items-center justify-center hover:bg-white transition-colors z-10">
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
-                <button type="button" id="home-sponsor-next" aria-label="Próximo patrocinador" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 shadow-md text-indigo-700 flex items-center justify-center hover:bg-white transition-colors z-10">
+                <button type="button" id="home-sponsor-next" aria-label="Próximo item do banner" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 shadow-md text-indigo-700 flex items-center justify-center hover:bg-white transition-colors z-10">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
                 <div class="absolute top-3 left-3 flex items-center justify-center gap-1.5 z-10">
-                    ${items.map((_, i) => `<button type="button" class="js-home-sponsor-dot h-2 rounded-full transition-all ${i === homeSponsorIndex ? 'w-6 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'}" data-index="${i}" aria-label="Ir para o patrocinador ${i + 1}"></button>`).join('')}
+                    ${items.map((_, i) => `<button type="button" class="js-home-sponsor-dot h-2 rounded-full transition-all ${i === homeSponsorIndex ? 'w-6 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'}" data-index="${i}" aria-label="Ir para o item ${i + 1} do banner"></button>`).join('')}
                 </div>` : '';
             slot.innerHTML = `
                 <div class="relative rounded-2xl overflow-hidden shadow-md" id="home-sponsor-box">
@@ -5873,6 +5913,7 @@
             event.target.reset();
             renderAdminAffiliatesList();
             renderAffiliateOffers();
+            renderHomeSponsor();
             showToast('Oferta afiliada adicionada!');
         }
 
@@ -5881,6 +5922,7 @@
             await saveAffiliates();
             renderAdminAffiliatesList();
             renderAffiliateOffers();
+            renderHomeSponsor();
             showToast('Oferta removida.');
         }
 
