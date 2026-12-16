@@ -507,6 +507,7 @@
                 <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider">Para Empresas e Autônomos</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-3">Divulgue sua página e receba clientes todos os dias</h2>
                 <p class="text-slate-600 text-sm sm:text-base">Comece grátis ou escolha um plano pago. No grátis, o cadastro passa por aprovação; nos pagos, assim que o pagamento for confirmado, o formulário de cadastro com foto e link direto é liberado automaticamente.</p>
+                <p class="text-sm text-slate-600 mt-3">Dúvidas? Fale com a gente: <a href="mailto:contato@guiaconectalocal.com.br" class="font-bold text-indigo-700 hover:underline"><i class="fa-solid fa-envelope mr-1"></i>contato@guiaconectalocal.com.br</a></p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
@@ -1923,6 +1924,9 @@
                     </div>
                     <p class="leading-relaxed text-slate-500">
                         Guia comercial e serviços locais em <strong>Fernandópolis e região</strong>. Conectando clientes, avaliações reais e empresas direto no WhatsApp.
+                    </p>
+                    <p>
+                        <a href="mailto:contato@guiaconectalocal.com.br" class="inline-flex items-center gap-1.5 font-bold text-indigo-700 hover:text-indigo-900 transition-colors"><i class="fa-solid fa-envelope"></i> contato@guiaconectalocal.com.br</a>
                     </p>
                 </div>
 
@@ -3727,6 +3731,25 @@
                         badgeHtml: '', companyId: c.id
                     });
                 });
+                if (c.id === 'comp-edycellbr-01' || /edy\s*cell/i.test(String(c.name || ''))) {
+                    // Produtos reais da loja (foto/preco do site da EDY CELL).
+                    // Sem promessa de estoque: consulte disponibilidade.
+                    [
+                        ['Powerbank Kaidi KD-955', 'R$ 151,90', 'KD-955.jpg'],
+                        ['Carregador GaN Kaidi CQ-1502CC', 'R$ 63,90', 'CQ-1502CC.jpg'],
+                        ['Microfone Kaidi KMF4-C', 'R$ 73,90', 'KMF4-C.jpg'],
+                        ['Fone P2 Kaidi KD-727', 'R$ 20,00', 'KD-727.jpg'],
+                        ['Cabo Kaidi KD-26', 'R$ 28,00', 'KD-26.jpg']
+                    ].forEach(([name, price, photo]) => {
+                        items.push({
+                            kind: 'produto', tag: 'Produto', icon: 'fa-bag-shopping',
+                            image: 'https://edycellbr.com.br/fotos/' + photo,
+                            title: name,
+                            subtitle: c.name + ' • ' + price + ' • consulte disponibilidade',
+                            badgeHtml: '', companyId: c.id
+                        });
+                    });
+                }
                 if (c.offer) {
                     items.push({
                         kind: 'oferta', tag: 'Oferta', icon: 'fa-tag',
@@ -3983,7 +4006,23 @@
                     description: '',
                     whatsapp: c.whatsapp || ''
                 }));
-            return [...fromSync, ...fromCompanies];
+            const all = [...fromSync, ...fromCompanies];
+            // Primeiro cupom real do guia: cartao fidelidade de impressao
+            // da EDY CELL (a cada 10, 1 gratis). Sem codigo inventado.
+            const edy = companies.find(c => c && c.status === 'approved' &&
+                (c.id === 'comp-edycellbr-01' || /edy\s*cell/i.test(String(c.name || ''))));
+            if (edy && !all.some(c => /fidelidade/i.test(String(c.title || '')))) {
+                all.unshift({
+                    title: 'Cartão fidelidade de impressão: a cada 10, 1 grátis',
+                    company: edy.name,
+                    companyId: edy.id,
+                    code: '',
+                    validUntil: '',
+                    description: 'Peça seu cartão na loja e junte os carimbos a cada impressão. Ao completar 10, a próxima é grátis.',
+                    whatsapp: edy.whatsapp || '5517997472315'
+                });
+            }
+            return all;
         }
 
         function formatCouponValidity(value) {
@@ -4228,6 +4267,15 @@
 
         function renderCompanyGalleryHtml(company) {
             const photos = Array.isArray(company && company.photos) ? company.photos.map(u => sanitizeSafeUrl(u, '')).filter(u => u) : [];
+            // EDY CELL: fotos reais dos servicos (site publico da loja).
+            if (company && (company.id === 'comp-edycellbr-01' || /edy\s*cell/i.test(String(company.name || '')))) {
+                ['servico-conserto.jpg', 'servico-troca-tela-bateria.jpg', 'servico-impressao-xerox.jpg',
+                 'servico-nomes-vinil.jpg', 'servico-transferencia-dados.jpg', 'servico-computadores.jpg',
+                 'servico-conserto-caixa-som.jpg'].forEach(f => {
+                    const u = 'https://edycellbr.com.br/fotos/' + f;
+                    if (!photos.includes(u)) photos.push(u);
+                });
+            }
             if (photos.length === 0) return '';
             currentCompanyGalleryPhotos = photos;
             const items = photos.map((u, i) => `
@@ -4378,6 +4426,31 @@
                                 </span>
                             </span>
                         </a>` : ''}
+                        ${(company.id === 'comp-edycellbr-01' || /edy\s*cell/i.test(String(company.name || ''))) ? `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-white border-2 border-indigo-200 rounded-2xl p-4">
+                                <span class="flex items-center gap-2 font-extrabold text-slate-900"><span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-print"></i></span> Impressão e plastificação</span>
+                                <ul class="text-sm text-slate-600 mt-3 space-y-1.5">
+                                    <li class="flex justify-between gap-2"><span>Papel comum P&B (1 a 5 folhas)</span><strong class="text-slate-900">R$ 1,00</strong></li>
+                                    <li class="flex justify-between gap-2"><span>Papel comum P&B (acima de 5)</span><strong class="text-slate-900">R$ 0,50/folha</strong></li>
+                                    <li class="flex justify-between gap-2"><span>Colorido</span><strong class="text-slate-900">R$ 2,00</strong></li>
+                                    <li class="flex justify-between gap-2"><span>Papel foto</span><strong class="text-slate-900">R$ 10,00</strong></li>
+                                    <li class="flex justify-between gap-2"><span>Papel foto adesivo</span><strong class="text-slate-900">R$ 20,00</strong></li>
+                                    <li class="flex justify-between gap-2"><span>Plastificação A4</span><strong class="text-slate-900">R$ 20,00</strong></li>
+                                    <li class="flex justify-between gap-2"><span>Plastificação 66x99</span><strong class="text-slate-900">R$ 10,00</strong></li>
+                                    <li class="flex justify-between gap-2"><span>Digitalização</span><strong class="text-slate-900">R$ 2,00</strong></li>
+                                    <li class="flex justify-between gap-2"><span>Letras em vinil</span><strong class="text-slate-900">a partir de R$ 15,00</strong></li>
+                                </ul>
+                                <p class="text-xs text-slate-500 mt-3">Cartão fidelidade: a cada 10 impressões, 1 grátis. Peça seu cartão na loja.</p>
+                            </div>
+                            <a href="https://wa.me/5517997472315?text=${encodeURIComponent('Olá! Quero consultar conectores de celular para minha loja.')}" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('${escapeHtml(company.id)}')" class="block bg-white border-2 border-indigo-200 hover:border-indigo-400 rounded-2xl p-4 transition-colors">
+                                <span class="flex items-center gap-2 font-extrabold text-slate-900"><span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-plug"></i></span> Conectores para lojistas</span>
+                                <span class="block text-sm text-slate-600 mt-3">Conectores de carga para bancada e revenda: Samsung, LG, Motorola, Xiaomi/Redmi, Realme e mais.</span>
+                                <span class="block text-sm mt-2"><span class="flex justify-between gap-2"><span class="text-slate-600">Conectores soltos</span><strong class="text-slate-900">R$ 5,00 a R$ 10,00</strong></span>
+                                <span class="flex justify-between gap-2 mt-1.5"><span class="text-slate-600">Placas e especiais</span><strong class="text-slate-900">R$ 15,00 a R$ 30,00</strong></span></span>
+                                <span class="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 mt-3"><i class="fa-brands fa-whatsapp"></i> Consultar modelos no WhatsApp</span>
+                            </a>
+                        </div>` : ''}
                         ${company.offer ? `
                         <div class="bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-4 flex items-start gap-3">
                             <span class="w-10 h-10 rounded-xl bg-amber-400 text-amber-950 flex items-center justify-center shrink-0"><i class="fa-solid fa-tag"></i></span>
