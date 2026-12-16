@@ -3903,48 +3903,83 @@
             }
         }
 
+        // ==================== BANNER DE PATROCINADORES ====================
+        // Carrossel rotativo no TAMANHO ORIGINAL do card (px-5 py-4,
+        // foto sm:w-36 sm:h-24): gira a cada ~5s
+        // entre patrocinadores REAIS — homeSponsor sincronizado (objeto
+        // unico ou lista) + anuncio da casa da EDY CELL (empresa real
+        // aprovada). Nenhum patrocinador inventado: sem nenhum dos dois,
+        // mostra o convite "Sua marca aqui". Com 1 item, fica estatico,
+        // sem setas/bolinhas. Pausa no mouse/toque.
+        let homeSponsorIndex = 0;
+        let homeSponsorTimer = null;
+        let homeSponsorPaused = false;
+        let homeSponsorCount = 0;
+
+        function collectHomeSponsors() {
+            const items = [];
+            const raw = Array.isArray(homeSponsor) ? homeSponsor
+                : (homeSponsor && typeof homeSponsor === 'object' ? [homeSponsor] : []);
+            raw.forEach(sp => {
+                if (!sp || typeof sp !== 'object' || !(sp.name || sp.image)) return;
+                const waDigits = String(sp.whatsapp || '').replace(/\D/g, '');
+                items.push({
+                    name: sp.name || 'Patrocinador',
+                    subtitle: sp.subtitle || sp.description || '',
+                    image: sanitizeSafeUrl(sp.image, ''),
+                    href: sp.link ? sanitizeExternalLink(sp.link) : (waDigits ? 'https://wa.me/' + waDigits : ''),
+                    hrefLabel: waDigits && !sp.link ? 'Chamar no WhatsApp' : 'Conhecer',
+                    companyId: sp.companyId || ''
+                });
+            });
+            // Anuncio da casa: EDY CELL real aprovada (foto/nome do cadastro).
+            const house = companies.find(c => c && c.id === 'comp-edycellbr-01' && c.status === 'approved')
+                || companies.find(c => c && c.status === 'approved' && /edy\s*cell/i.test(String(c.name || '')));
+            if (house && !items.some(it => it.companyId === house.id || it.name === house.name)) {
+                items.push({
+                    name: house.name,
+                    subtitle: 'Troca de tela e bateria • Recarga de celular e venda de chip • Assistência Técnica',
+                    image: sanitizeSafeUrl(house.image) || FALLBACK_COMPANY_IMAGE,
+                    href: 'https://wa.me/5517997472315?text=Ol%C3%A1!%20Vi%20a%20EDY%20CELL%20no%20ConectaLocal%20e%20quero%20um%20or%C3%A7amento.',
+                    hrefLabel: 'Chamar no WhatsApp',
+                    companyId: house.id
+                });
+            }
+            return items;
+        }
+
+        function stopHomeSponsorTimer() {
+            if (homeSponsorTimer) { clearInterval(homeSponsorTimer); homeSponsorTimer = null; }
+        }
+
+        function startHomeSponsorTimer() {
+            stopHomeSponsorTimer();
+            if (homeSponsorCount <= 1) return;
+            homeSponsorTimer = setInterval(() => {
+                if (!homeSponsorPaused) goToHomeSponsor(homeSponsorIndex + 1);
+            }, 5000);
+        }
+
+        function goToHomeSponsor(index) {
+            if (homeSponsorCount === 0) return;
+            homeSponsorIndex = ((index % homeSponsorCount) + homeSponsorCount) % homeSponsorCount;
+            const track = document.getElementById('home-sponsor-track');
+            if (track) track.style.transform = 'translateX(-' + (homeSponsorIndex * 100) + '%)';
+            document.querySelectorAll('.js-home-sponsor-dot').forEach((dot, i) => {
+                dot.className = 'js-home-sponsor-dot h-2 rounded-full transition-all ' +
+                    (i === homeSponsorIndex ? 'w-6 bg-white' : 'w-2 bg-white/50 hover:bg-white/80');
+            });
+        }
+
         function renderHomeSponsor() {
             const slot = document.getElementById('home-sponsor-slot');
             if (!slot) return;
-            const sp = (homeSponsor && typeof homeSponsor === 'object') ? homeSponsor : null;
-            if (sp && (sp.name || sp.image)) {
-                const waDigits = String(sp.whatsapp || '').replace(/\D/g, '');
-                const href = sp.link ? String(sp.link) : (waDigits ? `https://wa.me/${waDigits}` : '');
-                const inner = sp.image
-                    ? `<img src="${escapeHtml(sp.image)}" alt="${escapeHtml(sp.name || 'Patrocinador')}" class="w-full max-h-40 object-cover rounded-2xl">`
-                    : `<span class="font-extrabold text-lg sm:text-xl">${escapeHtml(sp.name || '')}</span>`;
+            const items = collectHomeSponsors();
+            homeSponsorCount = items.length;
+            if (homeSponsorIndex >= homeSponsorCount) homeSponsorIndex = 0;
+            if (items.length === 0) {
+                stopHomeSponsorTimer();
                 slot.innerHTML = `
-                    <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl px-5 py-4 shadow-md flex flex-col sm:flex-row items-center gap-4">
-                        <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold uppercase tracking-wider shrink-0">Patrocinador</span>
-                        <div class="flex-1 w-full text-center sm:text-left">${inner}</div>
-                        ${href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-white text-indigo-700 font-bold text-sm rounded-xl hover:bg-indigo-50 transition-colors">Conhecer</a>` : ''}
-                    </div>`;
-            } else {
-                // Sem patrocinador sincronizado: anuncio da casa da EDY CELL,
-                // empresa real ja aprovada no guia (foto/nome vem do cadastro).
-                const house = companies.find(c => c && c.id === 'comp-edycellbr-01' && c.status === 'approved')
-                    || companies.find(c => c && c.status === 'approved' && /edy\s*cell/i.test(String(c.name || '')));
-                if (house) {
-                    const houseImg = sanitizeSafeUrl(house.image) || FALLBACK_COMPANY_IMAGE;
-                    slot.innerHTML = `
-                    <div class="relative bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl px-5 py-4 shadow-md">
-                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold uppercase tracking-wider">Patrocinador</span>
-                        <div class="flex flex-col sm:flex-row items-center gap-4">
-                            <button type="button" onclick="openCompanyProfile('${escapeHtml(house.id)}')" class="flex flex-col sm:flex-row items-center gap-4 flex-1 w-full text-center sm:text-left focus:outline-none focus:ring-2 focus:ring-indigo-400 rounded-xl" aria-label="Ver página da ${escapeHtml(house.name)}">
-                                <img src="${escapeHtml(houseImg)}" onerror="this.src='${FALLBACK_COMPANY_IMAGE}'" alt="${escapeHtml(house.name)}" class="w-full sm:w-36 h-28 sm:h-24 object-cover rounded-xl shrink-0">
-                                <span class="flex-1">
-                                    <span class="block font-extrabold text-lg sm:text-xl leading-snug">${escapeHtml(house.name)}</span>
-                                    <span class="block text-sm text-indigo-200 mt-1">Troca de tela e bateria • Recarga de celular e venda de chip • Assistência Técnica</span>
-                                </span>
-                            </button>
-                            <a href="https://wa.me/5517997472315?text=Ol%C3%A1!%20Vi%20a%20EDY%20CELL%20no%20ConectaLocal%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-xl transition-colors"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</a>
-                        </div>
-                        <p class="mt-3 text-center sm:text-right">
-                            <button type="button" onclick="navigateTo('planos')" class="text-xs font-semibold text-indigo-300 hover:text-white underline underline-offset-2 transition-colors">Sua marca aqui — patrocine o guia</button>
-                        </p>
-                    </div>`;
-                } else {
-                    slot.innerHTML = `
                     <div class="border-2 border-dashed border-indigo-300 bg-indigo-50 rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
                         <div class="flex-1">
                             <p class="font-extrabold text-slate-900">Sua marca aqui — patrocine o guia</p>
@@ -3952,8 +3987,72 @@
                         </div>
                         <a href="https://wa.me/5517997472315?text=Ol%C3%A1!%20Quero%20patrocinar%20a%20p%C3%A1gina%20inicial%20do%20ConectaLocal." target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-xl transition-colors"><i class="fa-brands fa-whatsapp"></i> Quero patrocinar</a>
                     </div>`;
-                }
+                return;
             }
+            const slides = items.map(item => {
+                // Layout identico ao card original (index-sem-cartoes):
+                // px-5 py-4, foto w-full sm:w-36 h-28 sm:h-24, titulo
+                // text-lg sm:text-xl. So muda object-cover -> object-contain
+                // para a foto aparecer inteira, sem corte e sem aumentar.
+                const media = item.image
+                    ? `<img src="${escapeHtml(item.image)}" onerror="this.src='${FALLBACK_COMPANY_IMAGE}'" alt="${escapeHtml(item.name)}" class="w-full sm:w-36 h-28 sm:h-24 object-contain bg-slate-900 rounded-xl shrink-0">`
+                    : `<span class="w-full sm:w-36 h-28 sm:h-24 bg-slate-900 rounded-xl shrink-0 flex items-center justify-center text-3xl"><i class="fa-solid fa-bullhorn"></i></span>`;
+                const title = item.companyId
+                    ? `<button type="button" class="js-home-sponsor-company block font-extrabold text-lg sm:text-xl leading-snug text-center sm:text-left hover:underline focus:outline-none focus:ring-2 focus:ring-indigo-400 rounded-lg" data-company-id="${escapeHtml(item.companyId)}" aria-label="Ver página da ${escapeHtml(item.name)}">${escapeHtml(item.name)}</button>`
+                    : `<span class="block font-extrabold text-lg sm:text-xl leading-snug">${escapeHtml(item.name)}</span>`;
+                return `
+                    <article class="relative w-full shrink-0 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white px-5 py-4">
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold uppercase tracking-wider">Patrocinador</span>
+                        <div class="flex flex-col sm:flex-row items-center gap-4">
+                            <div class="flex flex-col sm:flex-row items-center gap-4 flex-1 w-full text-center sm:text-left">
+                                ${media}
+                                <span class="flex-1">
+                                    ${title}
+                                    ${item.subtitle ? `<span class="block text-sm text-indigo-200 mt-1">${escapeHtml(item.subtitle)}</span>` : ''}
+                                </span>
+                            </div>
+                            ${item.href ? `<a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-xl transition-colors"><i class="fa-brands fa-whatsapp"></i> ${escapeHtml(item.hrefLabel)}</a>` : ''}
+                        </div>
+                    </article>`;
+            }).join('');
+            const controls = items.length > 1 ? `
+                <button type="button" id="home-sponsor-prev" aria-label="Patrocinador anterior" class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 shadow-md text-indigo-700 flex items-center justify-center hover:bg-white transition-colors z-10">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" id="home-sponsor-next" aria-label="Próximo patrocinador" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 shadow-md text-indigo-700 flex items-center justify-center hover:bg-white transition-colors z-10">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <div class="absolute top-3 left-3 flex items-center justify-center gap-1.5 z-10">
+                    ${items.map((_, i) => `<button type="button" class="js-home-sponsor-dot h-2 rounded-full transition-all ${i === homeSponsorIndex ? 'w-6 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'}" data-index="${i}" aria-label="Ir para o patrocinador ${i + 1}"></button>`).join('')}
+                </div>` : '';
+            slot.innerHTML = `
+                <div class="relative rounded-2xl overflow-hidden shadow-md" id="home-sponsor-box">
+                    <div class="overflow-hidden">
+                        <div id="home-sponsor-track" class="flex transition-transform duration-500 ease-in-out" style="transform:translateX(-${homeSponsorIndex * 100}%)">${slides}</div>
+                    </div>
+                    ${controls}
+                </div>
+                <p class="mt-2 text-center sm:text-right">
+                    <button type="button" onclick="navigateTo('planos')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline underline-offset-2 transition-colors">Sua marca aqui — patrocine o guia</button>
+                </p>`;
+            slot.querySelectorAll('.js-home-sponsor-company').forEach(el => {
+                el.addEventListener('click', () => openCompanyProfile(el.getAttribute('data-company-id')));
+            });
+            const prev = document.getElementById('home-sponsor-prev');
+            const next = document.getElementById('home-sponsor-next');
+            if (prev) prev.addEventListener('click', () => { goToHomeSponsor(homeSponsorIndex - 1); startHomeSponsorTimer(); });
+            if (next) next.addEventListener('click', () => { goToHomeSponsor(homeSponsorIndex + 1); startHomeSponsorTimer(); });
+            slot.querySelectorAll('.js-home-sponsor-dot').forEach(dot => {
+                dot.addEventListener('click', () => { goToHomeSponsor(parseInt(dot.getAttribute('data-index'), 10) || 0); startHomeSponsorTimer(); });
+            });
+            const box = document.getElementById('home-sponsor-box');
+            if (box) {
+                box.addEventListener('mouseenter', () => { homeSponsorPaused = true; });
+                box.addEventListener('mouseleave', () => { homeSponsorPaused = false; });
+                box.addEventListener('touchstart', () => { homeSponsorPaused = true; }, { passive: true });
+                box.addEventListener('touchend', () => { homeSponsorPaused = false; }, { passive: true });
+            }
+            startHomeSponsorTimer();
         }
 
         // Telefones locais: dado sincronizado usefulPhones [{name,phone,note}];
