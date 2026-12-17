@@ -4030,6 +4030,7 @@
                 return;
             }
             const slides = items.map(item => {
+                // Banner setas celular v1: px-12 no celular para as setas nao cobrirem o titulo.
                 // Layout identico ao card original (index-sem-cartoes):
                 // px-5 py-4, foto w-full sm:w-36 h-28 sm:h-24, titulo
                 // text-lg sm:text-xl. So muda object-cover -> object-contain
@@ -4041,7 +4042,7 @@
                     ? `<button type="button" class="js-home-sponsor-company block font-extrabold text-lg sm:text-xl leading-snug line-clamp-2 text-center sm:text-left hover:underline focus:outline-none focus:ring-2 focus:ring-indigo-400 rounded-lg" data-company-id="${escapeHtml(item.companyId)}" aria-label="Ver página da ${escapeHtml(item.name)}">${escapeHtml(item.name)}</button>`
                     : `<span class="block font-extrabold text-lg sm:text-xl leading-snug line-clamp-2">${escapeHtml(item.name)}</span>`;
                 return `
-                    <article class="relative w-full shrink-0 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white px-5 py-4">
+                    <article class="relative w-full shrink-0 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white px-12 sm:px-5 py-4">
                         <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] font-bold uppercase tracking-wider">${escapeHtml(item.badge || 'Patrocinador')}</span>
                         <div class="flex flex-col sm:flex-row items-center gap-4">
                             <div class="flex flex-col sm:flex-row items-center gap-4 flex-1 w-full text-center sm:text-left">
