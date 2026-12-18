@@ -2517,7 +2517,8 @@
             });
 
             await saveCompanies();
-            showToast('Avaliação publicada com sucesso!');
+            const salvouNaNuvem = await pushStateToCloudComEspera();
+            showToast(salvouNaNuvem ? 'Avaliação publicada com sucesso!' : 'Avaliação salva neste aparelho. Confira sua internet e tente de novo para ela aparecer para todos.', salvouNaNuvem ? undefined : 'error');
             openCompanyProfile(companyId, false);
             renderVitrine();
             renderVisitorWallComments();
@@ -3355,7 +3356,7 @@
         }
 
         async function pushStateToCloud() {
-            if (!cloudSyncReady || !cloudDocRef || isApplyingCloudSnapshot) return;
+            if (!cloudSyncReady || !cloudDocRef || isApplyingCloudSnapshot) return false;
             try {
                 const { setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
                 const payload = {
@@ -3371,7 +3372,16 @@
                 if (homeSponsor && typeof homeSponsor === 'object' && (homeSponsor.name || homeSponsor.image)) payload.homeSponsor = homeSponsor;
                 if (Array.isArray(usefulPhones) && usefulPhones.length > 0) payload.usefulPhones = usefulPhones;
                 await setDoc(cloudDocRef, payload, { merge: true });
-            } catch (e) {}
+                return true;
+            } catch (e) { return false; }
+        }
+
+        async function pushStateToCloudComEspera(timeoutMs = 8000) {
+            const inicio = Date.now();
+            while ((!cloudSyncReady || !cloudDocRef) && Date.now() - inicio < timeoutMs) {
+                await new Promise(r => setTimeout(r, 300));
+            }
+            return pushStateToCloud();
         }
 
         // ==================== ESTATÍSTICAS DAS EMPRESAS ====================
