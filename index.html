@@ -422,7 +422,7 @@
                     <i class="fa-brands fa-whatsapp text-lg"></i> Falar no WhatsApp
                 </a>
             </div>
-        </section>
+        
 
 
             <form id="coupon-form" onsubmit="return submitCouponForm(event)" class="mt-10 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm text-left">
@@ -436,6 +436,7 @@
                 </div>
                 <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-base"></i> Enviar cupom para aprovação</button>
             </form>
+        </section>
 
         <!-- 1.7 VIEW: VAGAS DE EMPREGO -->
         <section id="view-vagas" class="hidden fade-in py-12 px-4 max-w-6xl mx-auto">
@@ -452,7 +453,7 @@
                     <i class="fa-brands fa-whatsapp text-lg"></i> Anunciar vaga grátis
                 </a>
             </div>
-        </section>
+        
 
 
 
@@ -469,6 +470,7 @@
                 </div>
                 <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-base"></i> Enviar vaga para aprovação</button>
             </form>
+        </section>
 
         <!-- 1.8 VIEW: TELEFONES ÚTEIS -->
         <section id="view-telefones" class="hidden fade-in py-12 px-4 max-w-6xl mx-auto">
@@ -1419,6 +1421,15 @@
                             <button type="button" onclick="applyAdminGuideFlyerPreset('destaque')" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold">
                                 Foco: Destaque VIP
                             </button>
+                            <button type="button" onclick="applyAdminGuideFlyerPreset('beneficios')" class="px-3 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 text-xs font-bold">
+                                Benefícios do Cadastro
+                            </button>
+                            <button type="button" onclick="applyAdminGuideFlyerPreset('gratis')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold">
+                                Plano Grátis
+                            </button>
+                            <button type="button" onclick="applyAdminGuideFlyerPreset('nfc')" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold">
+                                Cartão NFC
+                            </button>
                         </div>
                     </div>
 
@@ -1552,6 +1563,9 @@
                             <option value="lojistas">Captar Empresas & Lojistas (Anuncie seu Negócio)</option>
                             <option value="moradores">Atrair Moradores & Clientes (Encontre Tudo na Cidade)</option>
                             <option value="achadinhos">Divulgar Guia + Achadinhos & Ofertas</option>
+                            <option value="beneficios">Benefícios de se Cadastrar no Guia</option>
+                            <option value="gratis">Plano Grátis para Empresas</option>
+                            <option value="nfc">Cartão NFC dos Planos Pagos</option>
                         </select>
                     </div>
 
@@ -4540,6 +4554,7 @@
             }
 
             updateCompanyPageSEO(company);
+            if (!focusReviewForm) window.scrollTo({ top: 0, behavior: 'auto' });
 
             const allowStudio = canCompanyGenerateVideo(company.id);
             const allowNfcQr = canAccessNfcQrCode();
@@ -5405,6 +5420,21 @@
                 if (sublineEl) sublineEl.value = 'Topo da vitrine, selo de destaque, Flyer HD e vídeo com música';
                 if (badgeEl) badgeEl.value = 'DESTAQUE PRO • CONECTALOCAL';
                 if (ctaEl) ctaEl.value = 'ANUNCIE HOJE: guiaconectalocal.com.br';
+            } else if (preset === 'beneficios') {
+                if (headlineEl) headlineEl.value = 'Benefícios de se cadastrar no ConectaLocal';
+                if (sublineEl) sublineEl.value = 'Página da empresa, WhatsApp direto, horário, mapa e avaliações';
+                if (badgeEl) badgeEl.value = 'CADASTRE SUA EMPRESA';
+                if (ctaEl) ctaEl.value = 'ACESSE: guiaconectalocal.com.br';
+            } else if (preset === 'gratis') {
+                if (headlineEl) headlineEl.value = 'Sua empresa no guia, de graça!';
+                if (sublineEl) sublineEl.value = 'Cadastro básico com foto e WhatsApp direto, após aprovação';
+                if (badgeEl) badgeEl.value = 'PLANO GRÁTIS • SEM CUSTO';
+                if (ctaEl) ctaEl.value = 'CADASTRE GRÁTIS: guiaconectalocal.com.br';
+            } else if (preset === 'nfc') {
+                if (headlineEl) headlineEl.value = 'Cartão NFC de avaliação para sua empresa';
+                if (sublineEl) sublineEl.value = 'Nos planos pagos: o cliente encosta o celular e avalia no guia';
+                if (badgeEl) badgeEl.value = 'PLANOS PAGOS • NFC';
+                if (ctaEl) ctaEl.value = 'SAIBA MAIS: guiaconectalocal.com.br';
             } else {
                 if (headlineEl) headlineEl.value = 'Sua empresa no topo de Fernandópolis!';
                 if (sublineEl) sublineEl.value = 'WhatsApp direto, página exclusiva, mapa e avaliações reais';
@@ -6714,7 +6744,13 @@
                 ? 'GUIA COMERCIAL DA CIDADE'
                 : mode === 'achadinhos'
                     ? 'EMPRESAS LOCAIS + OFERTAS'
-                    : 'PARA EMPRESAS E AUTÔNOMOS';
+                    : mode === 'beneficios'
+                        ? 'BENEFÍCIOS DO CADASTRO'
+                        : mode === 'gratis'
+                            ? 'PLANO GRÁTIS • SEM CUSTO'
+                            : mode === 'nfc'
+                                ? 'PLANOS PAGOS • CARTÃO NFC'
+                                : 'PARA EMPRESAS E AUTÔNOMOS';
 
             ctx.fillStyle = activePalette.accent || '#10b981';
             drawRoundedRect(ctx, 110, 132, W - 220, 38, 19);
@@ -6739,7 +6775,25 @@
             });
 
             const cardsY = 475;
-            const benefits = mode === 'moradores'
+            const benefits = mode === 'beneficios'
+                ? [
+                    { icon: '🏪', title: 'Página da Sua Empresa', desc: 'Foto, descrição, endereço e categoria na vitrine' },
+                    { icon: '💬', title: 'WhatsApp Direto + Horário', desc: 'Cliente chama sem intermediário e vê se está aberto' },
+                    { icon: '⭐', title: 'Mapa, Rotas e Avaliações', desc: 'Confiança para quem ainda não conhece sua empresa' }
+                ]
+                : mode === 'gratis'
+                ? [
+                    { icon: '✅', title: 'Cadastro Básico Sem Custo', desc: 'Sua empresa aparece no guia após aprovação' },
+                    { icon: '🖼️', title: '1 Foto da Empresa', desc: 'Mostre sua fachada, produto ou logotipo' },
+                    { icon: '💬', title: 'Botão Direto pro WhatsApp', desc: 'O cliente fala direto com você' }
+                ]
+                : mode === 'nfc'
+                ? [
+                    { icon: '📲', title: 'Cartão NFC de Avaliação', desc: 'Cliente encosta o celular e avalia no guia' },
+                    { icon: '👑', title: 'Destaque e Selo no Guia', desc: 'Mais visibilidade para sua empresa' },
+                    { icon: '📊', title: 'Relatório de Visitas', desc: 'Visitas e cliques no WhatsApp acompanhados' }
+                ]
+                : mode === 'moradores'
                 ? [
                     { icon: '🔎', title: 'Encontre Tudo Perto de Você', desc: 'Comércios, saúde, delivery e serviços verificados' },
                     { icon: '💬', title: 'Contato Direto no WhatsApp', desc: 'Fale sem intermediários direto com o lojista' },
