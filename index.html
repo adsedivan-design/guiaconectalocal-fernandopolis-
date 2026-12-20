@@ -132,6 +132,9 @@
                     <button type="button" onclick="navigateTo('telefones')" id="nav-telefones" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
                         <i class="fa-solid fa-phone mr-1.5 text-indigo-600"></i> Telefones Úteis
                     </button>
+                    <button type="button" onclick="navigateTo('videos')" id="nav-videos" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
+                        <i class="fa-brands fa-youtube mr-1.5 text-red-600"></i> Vídeos
+                    </button>
                     <button type="button" onclick="navigateTo('planos')" id="nav-planos" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
                         <i class="fa-solid fa-bullhorn mr-1.5 text-indigo-600"></i> Anunciar Empresa
                     </button>
@@ -161,6 +164,9 @@
                 </button>
                 <button type="button" onclick="navigateTo('telefones')" id="mob-telefones" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100">
                     Telefones Úteis
+                </button>
+                <button type="button" onclick="navigateTo('videos')" id="mob-videos" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100">
+                    Vídeos
                 </button>
                 <button type="button" onclick="navigateTo('planos')" id="mob-planos" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100">
                     Planos & Anunciar
@@ -326,19 +332,6 @@
                     </div>
 
                     <div id="affiliate-offers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-                </div>
-
-                <div class="mt-8 bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900"><i class="fa-brands fa-youtube text-red-600 mr-2"></i>Vídeos do ConectaLocal</h2>
-                        <a href="https://www.youtube.com/@conectalocalfernandopolis" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-red-600 hover:underline">Ver todos no canal</a>
-                    </div>
-                    <div class="flex gap-4 overflow-x-auto pb-2">
-                        <a href="https://youtube.com/shorts/TKoFYqwVv-g" target="_blank" rel="noopener noreferrer" class="shrink-0 w-36 sm:w-44 bg-slate-900 rounded-2xl overflow-hidden shadow-sm"><img src="https://i.ytimg.com/vi/TKoFYqwVv-g/hqdefault.jpg" alt="Benefícios de se cadastrar" loading="lazy" class="w-full h-52 sm:h-64 object-cover"><p class="text-white text-xs font-bold p-3">Benefícios de se cadastrar</p></a>
-                        <a href="https://youtube.com/shorts/U6oaFS8aoJk" target="_blank" rel="noopener noreferrer" class="shrink-0 w-36 sm:w-44 bg-slate-900 rounded-2xl overflow-hidden shadow-sm"><img src="https://i.ytimg.com/vi/U6oaFS8aoJk/hqdefault.jpg" alt="Plano grátis" loading="lazy" class="w-full h-52 sm:h-64 object-cover"><p class="text-white text-xs font-bold p-3">Plano grátis</p></a>
-                        <a href="https://youtube.com/shorts/mWr10-9QxzY" target="_blank" rel="noopener noreferrer" class="shrink-0 w-36 sm:w-44 bg-slate-900 rounded-2xl overflow-hidden shadow-sm"><img src="https://i.ytimg.com/vi/mWr10-9QxzY/hqdefault.jpg" alt="Planos pagos e NFC" loading="lazy" class="w-full h-52 sm:h-64 object-cover"><p class="text-white text-xs font-bold p-3">Planos pagos e NFC</p></a>
-                        <a href="https://youtube.com/shorts/j5TMek6z4VQ" target="_blank" rel="noopener noreferrer" class="shrink-0 w-36 sm:w-44 bg-slate-900 rounded-2xl overflow-hidden shadow-sm"><img src="https://i.ytimg.com/vi/j5TMek6z4VQ/hqdefault.jpg" alt="Dono de empresa? Cadastre grátis" loading="lazy" class="w-full h-52 sm:h-64 object-cover"><p class="text-white text-xs font-bold p-3">Dono de empresa? Cadastre grátis</p></a>
-                    </div>
                 </div>
 
                 <!-- Mural Público de Comentários dos Visitantes sobre as Empresas e o Guia -->
@@ -514,6 +507,37 @@
                     <i class="fa-brands fa-whatsapp text-lg"></i> Informar pelo WhatsApp
                 </a>
             </div>
+        </section>
+
+        <!-- VIEW: VÍDEOS DO CANAL -->
+        <section id="view-videos" class="hidden fade-in py-12 px-4 max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold uppercase tracking-wider"><i class="fa-brands fa-youtube mr-1"></i> Canal ConectaLocal</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-3">Vídeos do ConectaLocal</h2>
+                <p class="text-slate-600 text-sm sm:text-base">Os vídeos rodam um depois do outro, tipo slide. Toque nas setinhas ou nas miniaturas para trocar.</p>
+            </div>
+            <div class="max-w-md mx-auto">
+                <div class="relative bg-slate-900 rounded-3xl overflow-hidden shadow-lg">
+                    <div style="aspect-ratio:9/16;max-height:640px;margin:0 auto"><iframe id="video-slide-player" src="https://www.youtube.com/embed/TKoFYqwVv-g?enablejsapi=1&rel=0" title="Benefícios de se cadastrar no ConectaLocal" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0"></iframe></div>
+                    <button type="button" onclick="moveVideoSlide(-1)" aria-label="Vídeo anterior" class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 hover:bg-black/80 text-white text-lg flex items-center justify-center"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button type="button" onclick="moveVideoSlide(1)" aria-label="Próximo vídeo" class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 hover:bg-black/80 text-white text-lg flex items-center justify-center"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <p id="video-slide-title" class="text-center font-extrabold text-slate-900 mt-4">Benefícios de se cadastrar no ConectaLocal</p>
+                <p id="video-slide-count" class="text-center text-sm text-slate-500 mt-1">1 de 10</p>
+                <div class="flex gap-3 overflow-x-auto pb-2 mt-5 justify-start sm:justify-center">
+                    <button type="button" onclick="showVideoSlide(0)" class="video-thumb shrink-0 w-24 sm:w-28 rounded-2xl overflow-hidden border-4 border-transparent opacity-70 hover:opacity-100 transition-all"><img src="https://i.ytimg.com/vi/TKoFYqwVv-g/hqdefault.jpg" alt="Benefícios de se cadastrar no ConectaLocal" loading="lazy" class="w-full h-32 sm:h-36 object-cover"></button>
+                    <button type="button" onclick="showVideoSlide(1)" class="video-thumb shrink-0 w-24 sm:w-28 rounded-2xl overflow-hidden border-4 border-transparent opacity-70 hover:opacity-100 transition-all"><img src="https://i.ytimg.com/vi/U6oaFS8aoJk/hqdefault.jpg" alt="Plano grátis: sua empresa já aparece no guia" loading="lazy" class="w-full h-32 sm:h-36 object-cover"></button>
+                    <button type="button" onclick="showVideoSlide(2)" class="video-thumb shrink-0 w-24 sm:w-28 rounded-2xl overflow-hidden border-4 border-transparent opacity-70 hover:opacity-100 transition-all"><img src="https://i.ytimg.com/vi/mWr10-9QxzY/hqdefault.jpg" alt="Planos pagos: destaque e cartão NFC" loading="lazy" class="w-full h-32 sm:h-36 object-cover"></button>
+                    <button type="button" onclick="showVideoSlide(3)" class="video-thumb shrink-0 w-24 sm:w-28 rounded-2xl overflow-hidden border-4 border-transparent opacity-70 hover:opacity-100 transition-all"><img src="https://i.ytimg.com/vi/j5TMek6z4VQ/hqdefault.jpg" alt="Você é dono de empresa? Cadastre grátis" loading="lazy" class="w-full h-32 sm:h-36 object-cover"></button>
+                    <button type="button" onclick="showVideoSlide(4)" class="video-thumb shrink-0 w-24 sm:w-28 rounded-2xl overflow-hidden border-4 border-transparent opacity-70 hover:opacity-100 transition-all"><img src="https://i.ytimg.com/vi/wdvgRnOlXGo/hqdefault.jpg" alt="Empresa grátis passo a passo" loading="lazy" class="w-full h-32 sm:h-36 object-cover"></button>
+                    <button type="button" onclick="showVideoSlide(5)" class="video-thumb shrink-0 w-24 sm:w-28 rounded-2xl overflow-hidden border-4 border-transparent opacity-70 hover:opacity-100 transition-all"><img src="https://i.ytimg.com/vi/LuU2Dg4THT4/hqdefault.jpg" alt="Cartão NFC de avaliação" loading="lazy" class="w-full h-32 sm:h-36 object-cover"></button>
+                    <button type="button" onclick="showVideoSlide(6)" class="video-thumb shrink-0 w-24 sm:w-28 rounded-2xl overflow-hidden border-4 border-transparent opacity-70 hover:opacity-100 transition-all"><img src="https://i.ytimg.com/vi/qgF6cyD38c8/hqdefault.jpg" alt="Anunciar vaga grátis" loading="lazy" class="w-full h-32 sm:h-36 object-cover"></button>
+                    <button type="button" onclick="showVideoSlide(7)" class="video-thumb shrink-0 w-24 sm:w-28 rounded-2xl overflow-hidden border-4 border-transparent opacity-70 hover:opacity-100 transition-all"><img src="https://i.ytimg.com/vi/tEqDCmr9hvk/hqdefault.jpg" alt="Planos do ConectaLocal" loading="lazy" class="w-full h-32 sm:h-36 object-cover"></button>
+                    <button type="button" onclick="showVideoSlide(8)" class="video-thumb shrink-0 w-24 sm:w-28 rounded-2xl overflow-hidden border-4 border-transparent opacity-70 hover:opacity-100 transition-all"><img src="https://i.ytimg.com/vi/URQjCEdHyuM/hqdefault.jpg" alt="Quais empresas podem se cadastrar" loading="lazy" class="w-full h-32 sm:h-36 object-cover"></button>
+                    <button type="button" onclick="showVideoSlide(9)" class="video-thumb shrink-0 w-24 sm:w-28 rounded-2xl overflow-hidden border-4 border-transparent opacity-70 hover:opacity-100 transition-all"><img src="https://i.ytimg.com/vi/GjD3XP1rdrI/hqdefault.jpg" alt="Termos do guia" loading="lazy" class="w-full h-32 sm:h-36 object-cover"></button>
+                </div>
+            </div>
+            <div class="text-center mt-8"><a href="https://www.youtube.com/@conectalocalfernandopolis" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl shadow-sm transition-colors"><i class="fa-brands fa-youtube text-lg"></i> Ver todos os vídeos no canal</a></div>
         </section>
 
         <!-- 2. VIEW: PLANOS E CHECKOUT -->
@@ -1978,6 +2002,7 @@
                         <button type="button" onclick="navigateTo('cupons')" class="hover:text-indigo-600 transition-colors">Cupons</button>
                         <button type="button" onclick="navigateTo('vagas')" class="hover:text-indigo-600 transition-colors">Vagas de Emprego</button>
                         <button type="button" onclick="navigateTo('telefones')" class="hover:text-indigo-600 transition-colors">Telefones Úteis</button>
+                        <button type="button" onclick="navigateTo('videos')" class="hover:text-indigo-600 transition-colors">Vídeos</button>
                         <button type="button" onclick="navigateTo('planos')" class="hover:text-indigo-600 transition-colors">Anunciar Empresa</button>
                     </div>
                 </div>
@@ -3479,7 +3504,7 @@
         }
 
         function navigateTo(viewName, companyId = null) {
-            ['vitrine', 'empresa', 'cupons', 'vagas', 'telefones', 'planos', 'cadastro', 'admin'].forEach(v => {
+            ['vitrine', 'empresa', 'cupons', 'vagas', 'telefones', 'videos', 'planos', 'cadastro', 'admin'].forEach(v => {
                 const el = document.getElementById(`view-${v}`);
                 if (el) el.classList.add('hidden');
             });
@@ -3536,6 +3561,36 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+
+        const VIDEO_SLIDES = [{"id": "TKoFYqwVv-g", "title": "Benefícios de se cadastrar no ConectaLocal"}, {"id": "U6oaFS8aoJk", "title": "Plano grátis: sua empresa já aparece no guia"}, {"id": "mWr10-9QxzY", "title": "Planos pagos: destaque e cartão NFC"}, {"id": "j5TMek6z4VQ", "title": "Você é dono de empresa? Cadastre grátis"}, {"id": "wdvgRnOlXGo", "title": "Empresa grátis passo a passo"}, {"id": "LuU2Dg4THT4", "title": "Cartão NFC de avaliação"}, {"id": "qgF6cyD38c8", "title": "Anunciar vaga grátis"}, {"id": "tEqDCmr9hvk", "title": "Planos do ConectaLocal"}, {"id": "URQjCEdHyuM", "title": "Quais empresas podem se cadastrar"}, {"id": "GjD3XP1rdrI", "title": "Termos do guia"}];
+        let videoSlideIndex = 0;
+        let videoSlideTimer = null;
+        function showVideoSlide(idx) {
+            videoSlideIndex = (idx + VIDEO_SLIDES.length) % VIDEO_SLIDES.length;
+            const v = VIDEO_SLIDES[videoSlideIndex];
+            const player = document.getElementById('video-slide-player');
+            if (player) { player.src = `https://www.youtube.com/embed/${v.id}?enablejsapi=1&rel=0&autoplay=1&mute=1`; player.title = v.title; }
+            const titleEl = document.getElementById('video-slide-title');
+            if (titleEl) titleEl.textContent = v.title;
+            const countEl = document.getElementById('video-slide-count');
+            if (countEl) countEl.textContent = `${videoSlideIndex + 1} de ${VIDEO_SLIDES.length}`;
+            document.querySelectorAll('.video-thumb').forEach((el, i) => {
+                el.classList.toggle('border-red-600', i === videoSlideIndex);
+                el.classList.toggle('border-transparent', i !== videoSlideIndex);
+                el.classList.toggle('opacity-100', i === videoSlideIndex);
+                el.classList.toggle('opacity-70', i !== videoSlideIndex);
+            });
+            restartVideoSlideTimer();
+        }
+        function moveVideoSlide(step) { showVideoSlide(videoSlideIndex + step); }
+        function restartVideoSlideTimer() {
+            if (videoSlideTimer) clearInterval(videoSlideTimer);
+            videoSlideTimer = setInterval(() => {
+                const view = document.getElementById('view-videos');
+                if (view && !view.classList.contains('hidden')) moveVideoSlide(1);
+            }, 30000);
+        }
+
         function handleUrlHashRouting() {
             const hash = (window.location.hash || '').split('?')[0];
             if (hash === '#admin') {
@@ -3548,6 +3603,10 @@
             }
             if (hash === '#vagas') {
                 navigateTo('vagas');
+                return true;
+            }
+            if (hash === '#videos') {
+                navigateTo('videos');
                 return true;
             }
             if (hash === '#telefones-uteis' || hash === '#telefones') {
@@ -4534,7 +4593,7 @@
 
             currentViewingCompanyId = company.id;
             trackCompanyView(company.id);
-            ['vitrine', 'cupons', 'vagas', 'planos', 'cadastro', 'admin'].forEach(v => {
+            ['vitrine', 'cupons', 'vagas', 'telefones', 'videos', 'planos', 'cadastro', 'admin'].forEach(v => {
                 const el = document.getElementById(`view-${v}`);
                 if (el) el.classList.add('hidden');
             });
