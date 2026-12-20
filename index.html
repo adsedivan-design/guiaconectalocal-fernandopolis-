@@ -155,7 +155,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                     <button type="button" onclick="navigateTo('planos')" id="nav-planos" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
                         <i class="fa-solid fa-bullhorn mr-1.5 text-indigo-600"></i> Anunciar Empresa
                     </button>
-                    <button type="button" onclick="navigateTo('cadastro')" id="nav-cadastro" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors relative">
+                    <button type="button" onclick="openCadastroPage()" id="nav-cadastro" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors relative">
                         <i class="fa-solid fa-file-signature mr-1.5"></i> Cadastrar Anúncio
                         <span id="badge-unlocked" class="hidden ml-1.5 px-2 py-0.5 text-[10px] font-bold bg-emerald-500 text-white rounded-full">LIBERADO</span>
                     </button>
@@ -188,7 +188,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                 <button type="button" onclick="navigateTo('planos')" id="mob-planos" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100">
                     Planos & Anunciar
                 </button>
-                <button type="button" onclick="navigateTo('cadastro')" id="mob-cadastro" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100">
+                <button type="button" onclick="openCadastroPage()" id="mob-cadastro" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100">
                     Cadastrar Página
                 </button>
             </div>
@@ -689,7 +689,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
             </div>
 
 
-            <form id="free-company-form" onsubmit="return submitFreeCompanyForm(event)" class="mt-8 bg-white rounded-3xl border-2 border-emerald-500 p-6 sm:p-8 shadow-sm text-left">
+            <form id="free-company-form" onsubmit="return submitFreeCompanyForm(event)" class="scroll-mt-24 mt-8 bg-white rounded-3xl border-2 border-emerald-500 p-6 sm:p-8 shadow-sm text-left">
                 <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold uppercase tracking-wider">Plano Grátis</span>
                 <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-3 mb-2">Cadastre sua empresa grátis</h3>
                 <p class="text-slate-600 text-sm mb-6">Preencha e envie pelo WhatsApp — publicamos após aprovação. O plano grátis <strong>não inclui cartão NFC</strong> (só nos planos pagos).</p>
@@ -3566,6 +3566,28 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                 try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // "Cadastrar Página/Anúncio": quem já pagou vai pro cadastro liberado;
+        // visitante vai direto pro formulário de cadastro grátis (em Planos).
+        function openCadastroPage() {
+            if (typeof paymentSession !== 'undefined' && paymentSession && paymentSession.unlocked) {
+                navigateTo('cadastro');
+                return;
+            }
+            navigateTo('planos');
+            ['nav-planos', 'mob-planos'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) { el.classList.remove('bg-indigo-50', 'text-indigo-700'); el.classList.add('text-slate-600'); }
+            });
+            ['nav-cadastro', 'mob-cadastro'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) { el.classList.add('bg-indigo-50', 'text-indigo-700'); el.classList.remove('text-slate-600', 'bg-slate-100'); }
+            });
+            setTimeout(() => {
+                const form = document.getElementById('free-company-form');
+                if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 450);
         }
 
 
