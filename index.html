@@ -140,7 +140,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                     <button type="button" onclick="navigateTo('vitrine')" id="nav-vitrine" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors bg-indigo-50 text-indigo-700">
                         <i class="fa-solid fa-compass mr-1.5"></i> Explorar Empresas
                     </button>
-                    <button type="button" onclick="navigateTo('cupons')" id="nav-cupons" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
+                    <button type="button" onclick="navigateTo('cupons')" id="nav-cupons" class="hidden nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
                         <i class="fa-solid fa-ticket mr-1.5 text-indigo-600"></i> Cupons
                     </button>
                     <button type="button" onclick="navigateTo('vagas')" id="nav-vagas" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
@@ -169,11 +169,11 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                 </div>
             </div>
 
-            <div class="flex md:hidden items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar">
+            <div class="flex md:hidden flex-wrap items-center gap-1.5 pb-2.5">
                 <button type="button" onclick="navigateTo('vitrine')" id="mob-vitrine" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700">
                     Explorar
                 </button>
-                <button type="button" onclick="navigateTo('cupons')" id="mob-cupons" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100">
+                <button type="button" onclick="navigateTo('cupons')" id="mob-cupons" class="hidden mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100">
                     Cupons
                 </button>
                 <button type="button" onclick="navigateTo('vagas')" id="mob-vagas" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100">
@@ -2006,7 +2006,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                     <h4 class="font-extrabold uppercase tracking-wider text-[11px] text-slate-400">Navegação Rápida</h4>
                     <div class="flex flex-wrap gap-x-4 gap-y-2 font-semibold text-slate-600">
                         <button type="button" onclick="navigateTo('vitrine')" class="hover:text-indigo-600 transition-colors">Explorar Vitrine</button>
-                        <button type="button" onclick="navigateTo('cupons')" class="hover:text-indigo-600 transition-colors">Cupons</button>
+                        <button type="button" onclick="navigateTo('cupons')" class="hidden hover:text-indigo-600 transition-colors">Cupons</button>
                         <button type="button" onclick="navigateTo('vagas')" class="hover:text-indigo-600 transition-colors">Vagas de Emprego</button>
                         <button type="button" onclick="navigateTo('telefones')" class="hover:text-indigo-600 transition-colors">Telefones Úteis</button>
                         <button type="button" onclick="navigateTo('videos')" class="hover:text-indigo-600 transition-colors">Vídeos</button>
@@ -3755,7 +3755,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                 const safeName = escapeHtml(c.name);
                 const safeCategory = escapeHtml(c.category);
                 const safeAddress = escapeHtml(c.address || 'Fernandópolis - SP');
-                const safeDesc = escapeHtml(c.description);
+                const safeDesc = escapeHtml([...new Set(String(c.description||'').split('\n').map(l=>l.trim()).filter(Boolean))].join('\n'));
                 const safeImg = sanitizeSafeUrl(c.image);
                 const waPhone = sanitizePhone(c.whatsapp);
                 const waText = encodeURIComponent(`Olá ${c.name}! Encontrei sua empresa no ConectaLocal Guia Comercial.`);
@@ -4264,7 +4264,18 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
         function renderUsefulPhones() {
             const grid = document.getElementById('useful-phones-local');
             if (!grid) return;
-            const list = (Array.isArray(usefulPhones) ? usefulPhones : []).filter(p => p && p.name && p.phone);
+            const defaultLocalPhones = [
+                { name: 'Prefeitura de Fernandópolis', phone: '(17) 3465-0150', note: 'Paço Municipal' },
+                { name: 'Santa Casa de Fernandópolis', phone: '(17) 3465-6122', note: 'Hospital' },
+                { name: 'Câmara Municipal', phone: '(17) 3465-5510', note: 'Poder Legislativo' },
+                { name: 'Conselho Tutelar', phone: '(17) 3442-5125', note: 'Plantão (17) 99783-0788' },
+                { name: 'PAT — Posto de Atendimento ao Trabalhador', phone: '(17) 3462-6036', note: 'Rua São Paulo, 2570, Coester' },
+                { name: 'Corpo de Bombeiros (local)', phone: '(17) 3462-1162', note: 'Emergência: 193' },
+                { name: 'PROCON Fernandópolis', phone: '(17) 3463-4343', note: 'Defesa do consumidor' },
+                { name: 'Terminal Rodoviário', phone: '(17) 3442-3434', note: 'Rodoviária' }
+            ];
+            const syncedPhones = (Array.isArray(usefulPhones) ? usefulPhones : []).filter(p => p && p.name && p.phone);
+            const list = syncedPhones.length ? syncedPhones : defaultLocalPhones;
             if (list.length === 0) {
                 grid.innerHTML = `
                     <div class="sm:col-span-2 lg:col-span-3 bg-white rounded-2xl border border-dashed border-slate-300 p-6 text-center">
@@ -4666,7 +4677,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
             const safeName = escapeHtml(company.name);
             const safeCategory = escapeHtml(company.category);
             const safeAddress = escapeHtml(company.address || 'Fernandópolis - SP');
-            const safeDesc = escapeHtml(company.description);
+            const safeDesc = escapeHtml([...new Set(String(company.description||'').split('\n').map(l=>l.trim()).filter(Boolean))].join('\n'));
             const safeImg = sanitizeSafeUrl(company.image);
             const waPhone = sanitizePhone(company.whatsapp);
             const waText = encodeURIComponent(`Olá ${company.name}! Vi sua página no ConectaLocal Guia Comercial e gostaria de mais informações.`);
