@@ -7312,16 +7312,26 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
   <div id="mbv-balao" role="status">
     <button id="mbv-fechar" type="button" aria-label="Fechar boas-vindas">×</button>
     <b>Bem-vindo ao ConectaLocal!</b>
-    <small>Encontre empresas, vagas e telefones úteis de Fernandópolis e região.</small>
+    <small>Encontre empresas, vagas e telefones úteis de Fernandópolis e região.</small><small>🔊 Toque no mascote pra ouvir</small>
   </div>
 </div>
 <script>
 (function(){
   var box=document.getElementById('mascote-boas-vindas');
   var balao=document.getElementById('mbv-balao');
-  document.getElementById('mbv-fechar').addEventListener('click',function(){box.remove();});
-  setTimeout(function(){if(balao)balao.style.display='none';},12000);
-  setTimeout(function(){if(box)box.remove();},20000);
+  document.getElementById('mbv-fechar').addEventListener('click',function(e){e.stopPropagation();if(window.speechSynthesis)speechSynthesis.cancel();box.remove();});
+  box.style.pointerEvents='auto';box.style.cursor='pointer';
+  box.addEventListener('click',function(){
+    if(!window.speechSynthesis)return;
+    speechSynthesis.cancel();
+    var fala=new SpeechSynthesisUtterance('Bem-vindo ao ConectaLocal! Encontre empresas, vagas e telefones úteis de Fernandópolis e região.');
+    fala.lang='pt-BR';fala.rate=1;
+    var vozes=speechSynthesis.getVoices();
+    for(var i=0;i<vozes.length;i++){if(vozes[i].lang&&vozes[i].lang.toLowerCase().indexOf('pt')===0){fala.voice=vozes[i];break;}}
+    speechSynthesis.speak(fala);
+  });
+  setTimeout(function(){if(balao)balao.style.display='none';},20000);
+  setTimeout(function(){if(box)box.remove();},35000);
 })();
 </script>
 </body>
