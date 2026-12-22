@@ -7319,17 +7319,10 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
 (function(){
   var box=document.getElementById('mascote-boas-vindas');
   var balao=document.getElementById('mbv-balao');
-  document.getElementById('mbv-fechar').addEventListener('click',function(e){e.stopPropagation();if(window.speechSynthesis)speechSynthesis.cancel();box.remove();});
+  document.getElementById('mbv-fechar').addEventListener('click',function(e){e.stopPropagation();box.remove();});
   box.style.pointerEvents='auto';box.style.cursor='pointer';
-  box.addEventListener('click',function(){
-    if(!window.speechSynthesis)return;
-    speechSynthesis.cancel();
-    var fala=new SpeechSynthesisUtterance('Bem-vindo ao ConectaLocal! Encontre empresas, vagas e telefones úteis de Fernandópolis e região.');
-    fala.lang='pt-BR';fala.rate=1;
-    var vozes=speechSynthesis.getVoices();
-    for(var i=0;i<vozes.length;i++){if(vozes[i].lang&&vozes[i].lang.toLowerCase().indexOf('pt')===0){fala.voice=vozes[i];break;}}
-    speechSynthesis.speak(fala);
-  });
+  var audio=new Audio('mascote-boas-vindas.mp3');
+  box.addEventListener('click',function(){audio.currentTime=0;audio.play();});
   setTimeout(function(){if(balao)balao.style.display='none';},20000);
   setTimeout(function(){if(box)box.remove();},35000);
 })();
