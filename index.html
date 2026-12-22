@@ -7294,5 +7294,35 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
             return openGuideWhatsApp(['Olá! Quero oferecer um CUPOM da minha empresa no ConectaLocal.', '', 'Empresa: ' + company, 'Oferta: ' + offer, code ? 'Código: ' + code : '', validText ? 'Validade: ' + validText : '', '', 'Aguardo a conferência e publicação. Obrigado!']);
         }
     </script>
+
+<!-- Mascote de boas-vindas ConectaLocal -->
+<style>
+#mascote-boas-vindas{position:fixed;left:10px;bottom:0;z-index:55;display:flex;align-items:flex-end;gap:2px;pointer-events:none;animation:mbv-entrar .7s ease-out both}
+#mascote-boas-vindas img{width:92px;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));animation:mbv-acenar 1.6s ease-in-out 3;transform-origin:50% 100%}
+#mbv-balao{pointer-events:auto;position:relative;max-width:230px;margin-bottom:96px;background:#fff;color:#0f172a;border:2px solid #7c3aed;border-radius:18px;padding:12px 34px 12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.35);font:600 15px/1.35 system-ui,sans-serif}
+#mbv-balao b{color:#4f46e5}
+#mbv-balao small{display:block;margin-top:4px;font-weight:500;color:#475569}
+#mbv-fechar{position:absolute;top:5px;right:8px;border:0;background:transparent;color:#64748b;font-size:20px;line-height:1;cursor:pointer;padding:4px}
+@keyframes mbv-entrar{from{transform:translateY(110%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes mbv-acenar{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg) translateY(-3px)}75%{transform:rotate(2.5deg) translateY(-3px)}}
+@media(max-width:640px){#mascote-boas-vindas img{width:72px}#mbv-balao{max-width:205px;margin-bottom:76px;font-size:14px}}
+</style>
+<div id="mascote-boas-vindas" aria-label="Mascote do ConectaLocal dando boas-vindas">
+  <img src="mascote-boas-vindas.webp" alt="Mascote do ConectaLocal acenando">
+  <div id="mbv-balao" role="status">
+    <button id="mbv-fechar" type="button" aria-label="Fechar boas-vindas">×</button>
+    <b>Bem-vindo ao ConectaLocal!</b>
+    <small>Encontre empresas, vagas e telefones úteis de Fernandópolis e região.</small>
+  </div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('mascote-boas-vindas');
+  var balao=document.getElementById('mbv-balao');
+  document.getElementById('mbv-fechar').addEventListener('click',function(){box.remove();});
+  setTimeout(function(){if(balao)balao.style.display='none';},12000);
+  setTimeout(function(){if(box)box.remove();},20000);
+})();
+</script>
 </body>
 </html>
