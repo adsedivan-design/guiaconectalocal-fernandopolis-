@@ -1162,6 +1162,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                                     <option value="Construção & Reformas">Construção & Reformas</option>
                                     <option value="Automotivo">Automotivo</option>
                                     <option value="Consultoria & Negócios">Consultoria & Negócios</option>
+                                    <option value="Comércio & Presentes">Comércio & Presentes</option>
                                 </select>
                             </div>
                             <div>
@@ -2020,6 +2021,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                             <option value="Construção & Reformas">Construção & Reformas</option>
                             <option value="Automotivo">Automotivo</option>
                             <option value="Consultoria & Negócios">Consultoria & Negócios</option>
+                                    <option value="Comércio & Presentes">Comércio & Presentes</option>
                         </select>
                     </div>
                     <div>
@@ -2083,6 +2085,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Plano</label>
                         <select id="admin-comp-plan" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
                             <option value="Cortesia Admin">Cortesia Admin</option>
+                            <option value="Plano Grátis">Plano Grátis</option>
                             <option value="Plano Mensal">Plano Mensal</option>
                             <option value="Destaque Pro">Destaque Pro</option>
                             <option value="Trimestral VIP">Trimestral VIP</option>
@@ -3712,6 +3715,13 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                         renderCoupons();
                         renderJobs();
                         renderUsefulPhones();
+                        // fix-casa-portuguesa-20261231: link direto #empresa/... de empresa
+                        // que so existe na nuvem (ex.: Casa Portuguesa) precisa abrir depois
+                        // que o snapshot chega; antes disso ela nao esta na lista local.
+                        if ((window.location.hash || '').startsWith('#empresa/')) {
+                            const profileViewEl = document.getElementById('view-empresa');
+                            if (!profileViewEl || profileViewEl.classList.contains('hidden')) handleUrlHashRouting();
+                        }
                         if (isAdminLoggedIn) renderAdminView();
                     } finally {
                         isApplyingCloudSnapshot = false;
