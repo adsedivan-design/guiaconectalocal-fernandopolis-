@@ -2557,6 +2557,25 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
             return digits;
         }
 
+        // fix-casa-893-20261231: empresa sem WhatsApp (ex.: Casa Portuguesa,
+        // so telefone fixo) nao pode cair no WhatsApp padrao do guia.
+        function companyWhatsappDigits(company) {
+            const digits = String((company && company.whatsapp) || '').replace(/\D/g, '');
+            if (!digits) return '';
+            return (digits.length === 10 || digits.length === 11) ? '55' + digits : digits;
+        }
+        function companyPhoneDigits(company) {
+            const digits = String((company && company.phone) || '').replace(/\D/g, '');
+            if (!digits) return '';
+            return (digits.length === 10 || digits.length === 11) ? '55' + digits : digits;
+        }
+        function formatPhoneDisplay(digits) {
+            const d = String(digits || '').replace(/^55/, '');
+            if (d.length === 10) return '(' + d.slice(0,2) + ') ' + d.slice(2,6) + '-' + d.slice(6);
+            if (d.length === 11) return '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7);
+            return d;
+        }
+
         function sanitizeSafeUrl(url, fallback = FALLBACK_COMPANY_IMAGE) {
             const raw = String(url || '').trim();
             if (!raw) return fallback;
@@ -4076,7 +4095,8 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                 const safeAddress = escapeHtml(c.address || 'Fernandópolis - SP');
                 const safeDesc = escapeHtml([...new Set(String(c.description||'').split('\n').map(l=>l.trim()).filter(Boolean))].join('\n'));
                 const safeImg = sanitizeSafeUrl(c.image);
-                const waPhone = sanitizePhone(c.whatsapp);
+                const waPhone = companyWhatsappDigits(c);
+                const telPhone = companyPhoneDigits(c);
                 const waText = encodeURIComponent(`Olá ${c.name}! Encontrei sua empresa no ConectaLocal Guia Comercial.`);
                 const ratingStats = getCompanyRatingStats(c);
 
@@ -4116,9 +4136,11 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                         </div>
 
                         <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center gap-2">
-                            <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('${safeId}')" class="flex-1 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl text-center shadow-2xs transition-colors flex items-center justify-center gap-1.5">
+                            ${waPhone ? `<a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('${safeId}')" class="flex-1 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl text-center shadow-2xs transition-colors flex items-center justify-center gap-1.5">
                                 <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
-                            </a>
+                            </a>` : (telPhone ? `<a href="tel:+${telPhone}" class="flex-1 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl text-center shadow-2xs transition-colors flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-phone text-sm"></i> Ligar ${formatPhoneDisplay(telPhone)}
+                            </a>` : '')}
                             <button type="button" data-company-id="${safeId}" class="js-open-company-card py-2.5 px-3.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-xl transition-colors">
                                 Ver Página
                             </button>
@@ -5049,7 +5071,8 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
             const safeAddress = escapeHtml(company.address || 'Fernandópolis - SP');
             const safeDesc = escapeHtml([...new Set(String(company.description||'').split('\n').map(l=>l.trim()).filter(Boolean))].join('\n'));
             const safeImg = sanitizeSafeUrl(company.image);
-            const waPhone = sanitizePhone(company.whatsapp);
+            const waPhone = companyWhatsappDigits(company);
+            const telPhone = companyPhoneDigits(company);
             const waText = encodeURIComponent(`Olá ${company.name}! Vi sua página no ConectaLocal Guia Comercial e gostaria de mais informações.`);
             const externalLink = sanitizeExternalLink(company.link);
             const mapQuery = encodeURIComponent(company.address || 'Fernandópolis - SP');
@@ -5122,9 +5145,11 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                         ${renderCompanyGalleryHtml(company)}
 
                         <div class="flex flex-col sm:flex-row gap-3">
-                            <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('${escapeHtml(company.id)}')" class="flex-1 py-4 px-5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 text-sm">
+                            ${waPhone ? `<a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener noreferrer" onclick="trackWhatsappClick('${escapeHtml(company.id)}')" class="flex-1 py-4 px-5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 text-sm">
                                 <i class="fa-brands fa-whatsapp text-xl"></i> Falar no WhatsApp Agora
-                            </a>
+                            </a>` : (telPhone ? `<a href="tel:+${telPhone}" class="flex-1 py-4 px-5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 text-sm">
+                                <i class="fa-solid fa-phone text-xl"></i> Ligar ${formatPhoneDisplay(telPhone)}
+                            </a>` : '')}
                             ${externalLink ? `
                                 <a href="${escapeHtml(externalLink)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" onclick="return openExternalSafe(event, this.href)" class="py-4 px-5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-2xl transition-colors flex items-center justify-center gap-2 text-sm">
                                     <i class="fa-solid fa-globe"></i> Instagram / Site
@@ -5280,7 +5305,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
             const comp = companies.find(c => String(c.id) === String(companyId));
             if (!comp) return;
             const esc = (v) => String(v || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
-            const phone = sanitizePhone(comp.whatsapp);
+            const phone = companyWhatsappDigits(comp) || companyPhoneDigits(comp);
             const lines = [
                 'BEGIN:VCARD',
                 'VERSION:3.0',
