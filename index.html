@@ -76,6 +76,53 @@
             .nav-menu-desktop { display: flex !important; }
             .nav-menu-mobile { display: none !important; }
         }
+
+        /* fix-rodape-organizado-20261231: rodapé com CSS próprio,
+           alinhado no desktop e no celular mesmo sem o Tailwind CDN */
+        #site-footer, #site-footer * { box-sizing: border-box; }
+        #site-footer { width: 100%; background: #ffffff; border-top: 1px solid #e2e8f0; margin-top: 56px; font-family: 'Inter', system-ui, sans-serif; color: #334155; }
+        .ft-wrap { max-width: 1280px; margin: 0 auto; padding: 40px 20px 28px; }
+        .ft-grid { display: grid; grid-template-columns: 1fr; gap: 28px; padding-bottom: 28px; border-bottom: 1px solid #f1f5f9; }
+        .ft-brand-btn { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; font-family: inherit; }
+        .ft-logo { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex: none; }
+        .ft-brand-name { font-size: 20px; font-weight: 800; color: #0f172a; }
+        .ft-brand-name span { color: #4f46e5; }
+        .ft-desc { margin: 14px 0 0; font-size: 14px; line-height: 1.65; color: #64748b; max-width: 440px; }
+        .ft-contact { margin-top: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+        .ft-contact a { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; text-decoration: none; word-break: break-all; }
+        .ft-contact a i { width: 18px; text-align: center; flex: none; }
+        .ft-mail { color: #4338ca; }
+        .ft-mail:hover { color: #3730a3; }
+        .ft-whats { color: #047857; }
+        .ft-whats:hover { color: #065f46; }
+        .ft-h { margin: 2px 0 14px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #94a3b8; }
+        .ft-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+        .ft-nav button { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; font-family: inherit; font-size: 14px; font-weight: 600; color: #475569; }
+        .ft-nav button:hover { color: #4f46e5; }
+        .ft-social { display: flex; flex-direction: column; gap: 10px; }
+        .ft-social a, .ft-social button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 14px; border: 0; border-radius: 12px; font-family: inherit; font-size: 13.5px; font-weight: 700; text-decoration: none; cursor: pointer; text-align: left; }
+        .ft-social a i, .ft-social button i { width: 20px; text-align: center; font-size: 17px; flex: none; }
+        .ft-social .ft-net { flex: none; }
+        .ft-social .ft-handle { margin-left: auto; font-weight: 600; opacity: .75; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ft-ig { background: #fdf2f8; color: #be185d; }
+        .ft-ig:hover { background: #fce7f3; }
+        .ft-fb { background: #eff6ff; color: #1d4ed8; }
+        .ft-fb:hover { background: #dbeafe; }
+        .ft-tt { background: #f1f5f9; color: #0f172a; }
+        .ft-tt:hover { background: #e2e8f0; }
+        .ft-copy { background: #eef2ff; color: #4338ca; }
+        .ft-copy:hover { background: #e0e7ff; }
+        .ft-details { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
+        .ft-details details { background: #f8fafc; border-radius: 12px; padding: 16px 18px; }
+        .ft-details summary { font-size: 14px; font-weight: 800; color: #1e293b; cursor: pointer; }
+        .ft-details p { margin: 10px 0 0; font-size: 13px; line-height: 1.65; color: #475569; }
+        .ft-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; margin-top: 28px; padding-top: 20px; border-top: 1px solid #f1f5f9; font-size: 13px; color: #64748b; }
+        .ft-bottom strong { color: #1e293b; }
+        @media (min-width: 900px) {
+            .ft-grid { grid-template-columns: 1.35fr .85fr 1.1fr; gap: 44px; }
+            .ft-nav { grid-template-columns: 1fr; }
+            .ft-details { grid-template-columns: repeat(3, 1fr); }
+        }
         #site-footer { position: relative; clear: both; }
         #site-footer details { position: static; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -1997,77 +2044,56 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
     </div>
 
     <!-- ==================== RODAPÉ ==================== -->
-    <footer id="site-footer" class="w-full bg-white border-t border-slate-200 py-10 px-4 mt-14 relative z-20">
-        <div class="max-w-7xl mx-auto space-y-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-slate-100 text-xs text-slate-600">
-                <div class="space-y-2">
-                    <button type="button" onclick="navigateTo('vitrine')" class="flex items-center gap-2 text-left" aria-label="Voltar para a página inicial do ConectaLocal" title="Página inicial do ConectaLocal">
-                        <span class="brand-gradient-pill w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white text-sm shadow-2xs">
-                            <i class="fa-solid fa-store"></i>
-                        </span>
-                        <span class="font-extrabold text-base text-slate-900">Conecta<span class="text-indigo-600">Local</span></span>
+    <!-- fix-rodape-organizado-20261231 -->
+    <footer id="site-footer">
+        <div class="ft-wrap">
+            <div class="ft-grid">
+                <div>
+                    <button type="button" class="ft-brand-btn" onclick="navigateTo('vitrine')" aria-label="Voltar para a página inicial do ConectaLocal" title="Página inicial do ConectaLocal">
+                        <span class="ft-logo"><i class="fa-solid fa-store"></i></span>
+                        <span class="ft-brand-name">Conecta<span>Local</span></span>
                     </button>
-                    <p class="leading-relaxed text-slate-500">
-                        Guia comercial e serviços locais em <strong>Fernandópolis e região</strong>. Conectando clientes, avaliações reais e empresas direto no WhatsApp.
-                    </p>
-                    <p>
-                        <a href="mailto:contato@guiaconectalocal.com.br" class="inline-flex items-center gap-1.5 font-bold text-indigo-700 hover:text-indigo-900 transition-colors"><i class="fa-solid fa-envelope"></i> contato@guiaconectalocal.com.br</a>
-                    </p>
-                    <p>
-                        <a href="https://wa.me/5517997472315" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-bold text-emerald-700 hover:text-emerald-900 transition-colors"><i class="fa-brands fa-whatsapp"></i> WhatsApp (17) 99747-2315</a>
-                    </p>
-                </div>
-
-                <div class="space-y-2">
-                    <h4 class="font-extrabold uppercase tracking-wider text-[11px] text-slate-400">Navegação Rápida</h4>
-                    <div class="flex flex-wrap gap-x-4 gap-y-2 font-semibold text-slate-600">
-                        <button type="button" onclick="navigateTo('vitrine')" class="hover:text-indigo-600 transition-colors">Explorar Vitrine</button>
-                        <button type="button" onclick="navigateTo('cupons')" class="hidden hover:text-indigo-600 transition-colors">Cupons</button>
-                        <button type="button" onclick="navigateTo('vagas')" class="hover:text-indigo-600 transition-colors">Vagas de Emprego</button>
-                        <button type="button" onclick="navigateTo('telefones')" class="hover:text-indigo-600 transition-colors">Telefones Úteis</button>
-                        <button type="button" onclick="navigateTo('videos')" class="hover:text-indigo-600 transition-colors">Vídeos</button>
-                        <button type="button" onclick="navigateTo('planos')" class="hover:text-indigo-600 transition-colors">Anunciar Empresa</button>
+                    <p class="ft-desc">Guia comercial e serviços locais em <strong>Fernandópolis e região</strong>. Conectando clientes, avaliações reais e empresas direto no WhatsApp.</p>
+                    <div class="ft-contact">
+                        <a class="ft-mail" href="mailto:contato@guiaconectalocal.com.br"><i class="fa-solid fa-envelope"></i> contato@guiaconectalocal.com.br</a>
+                        <a class="ft-whats" href="https://wa.me/5517997472315" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp (17) 99747-2315</a>
                     </div>
                 </div>
-
-                <div class="space-y-2 md:text-right">
-                    <h4 class="font-extrabold uppercase tracking-wider text-[11px] text-slate-400">Redes & Compartilhamento</h4>
-                    <div class="flex flex-wrap md:justify-end items-center gap-3">
-                        <a id="footer-ig-link" href="https://www.instagram.com/conectalocalfernandopolis/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" onclick="return openExternalSafe(event, this.href)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 font-bold transition-colors" aria-label="Instagram do ConectaLocal">
-                            <i class="fa-brands fa-instagram"></i>
-                            <span id="footer-ig-handle">@conectalocalfernandopolis</span>
-                        </a>
-                        <!-- fix-redes-rodape-20261231 -->
-                        <a id="footer-fb-link" href="https://www.facebook.com/conectalocalfernandopolis" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" onclick="return openExternalSafe(event, this.href)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold transition-colors" aria-label="Facebook do ConectaLocal">
-                            <i class="fa-brands fa-facebook-f"></i>
-                            <span>@conectalocalfernandopolis</span>
-                        </a>
-                        <a id="footer-tiktok-link" href="https://www.tiktok.com/@guiaconectalocal" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" onclick="return openExternalSafe(event, this.href)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition-colors" aria-label="TikTok do ConectaLocal">
-                            <i class="fa-brands fa-tiktok"></i>
-                            <span>@guiaconectalocal</span>
-                        </a>
-                        <button type="button" onclick="copyCurrentPageLink()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold transition-colors" title="Copiar link atual">
-                            <i class="fa-solid fa-link"></i> Copiar Link
-                        </button>
+                <div>
+                    <h4 class="ft-h">Navegação Rápida</h4>
+                    <nav class="ft-nav" aria-label="Navegação do rodapé">
+                        <button type="button" onclick="navigateTo('vitrine')">Explorar Vitrine</button>
+                        <button type="button" class="hidden" onclick="navigateTo('cupons')">Cupons</button>
+                        <button type="button" onclick="navigateTo('vagas')">Vagas de Emprego</button>
+                        <button type="button" onclick="navigateTo('telefones')">Telefones Úteis</button>
+                        <button type="button" onclick="navigateTo('videos')">Vídeos</button>
+                        <button type="button" onclick="navigateTo('planos')">Anunciar Empresa</button>
+                    </nav>
+                </div>
+                <div>
+                    <h4 class="ft-h">Redes &amp; Compartilhamento</h4>
+                    <div class="ft-social">
+                        <a id="footer-ig-link" class="ft-ig" href="https://www.instagram.com/conectalocalfernandopolis/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" onclick="return openExternalSafe(event, this.href)" aria-label="Instagram do ConectaLocal"><i class="fa-brands fa-instagram"></i><span class="ft-net">Instagram</span><span class="ft-handle" id="footer-ig-handle">@conectalocalfernandopolis</span></a>
+                        <a id="footer-fb-link" class="ft-fb" href="https://www.facebook.com/conectalocalfernandopolis" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" onclick="return openExternalSafe(event, this.href)" aria-label="Facebook do ConectaLocal"><i class="fa-brands fa-facebook-f"></i><span class="ft-net">Facebook</span><span class="ft-handle">@conectalocalfernandopolis</span></a>
+                        <a id="footer-tiktok-link" class="ft-tt" href="https://www.tiktok.com/@guiaconectalocal" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" onclick="return openExternalSafe(event, this.href)" aria-label="TikTok do ConectaLocal"><i class="fa-brands fa-tiktok"></i><span class="ft-net">TikTok</span><span class="ft-handle">@guiaconectalocal</span></a>
+                        <button type="button" class="ft-copy" onclick="copyCurrentPageLink()" title="Copiar link atual"><i class="fa-solid fa-link"></i><span class="ft-net">Copiar Link</span></button>
                     </div>
                 </div>
             </div>
-
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-600 leading-relaxed">
-                <details id="sobre" class="bg-slate-50 rounded-xl p-4">
+            <div class="ft-details">
+                <details id="sobre">
                     <summary class="font-extrabold text-slate-800 cursor-pointer">Sobre o ConectaLocal</summary>
                     <p class="mt-2">O ConectaLocal é um guia comercial de Fernandópolis e região. Aqui o morador encontra empresas e prestadores de serviço da cidade com foto, horário de funcionamento, mapa, avaliações de clientes e botão direto para o WhatsApp da empresa, sem intermediário.</p>
                     <p class="mt-2">Empresas podem começar com cadastro gratuito, que passa por aprovação antes de aparecer no guia. Os planos pagos incluem destaque, relatório de visitas e cliques, e cartão NFC de avaliação. Contato: contato@guiaconectalocal.com.br</p>
                 </details>
-                <details id="privacidade" class="bg-slate-50 rounded-xl p-4">
+                <details id="privacidade">
                     <summary class="font-extrabold text-slate-800 cursor-pointer">Política de Privacidade</summary>
                     <p class="mt-2">Dados de empresas cadastradas (nome, foto, endereço, horário, telefone/WhatsApp e descrição) são publicados no guia para clientes encontrarem a empresa. Quem cadastra é responsável por manter as informações verdadeiras.</p>
                     <p class="mt-2">Ao avaliar uma empresa ou preencher um formulário, as informações enviadas são usadas apenas para publicar a avaliação após conferência ou responder ao contato. Não vendemos dados pessoais.</p>
                     <p class="mt-2">O guia pode usar cookies para medir visitas e, quando aprovado, exibir anúncios do Google AdSense. O Google e seus parceiros podem usar cookies para exibir anúncios com base nas visitas a este e a outros sites. Você pode desativar a publicidade personalizada nas Configurações de anúncios do Google. Usamos ferramentas de análise, como o Google Analytics, de forma agregada.</p>
                     <p class="mt-2">Você pode pedir correção ou remoção dos seus dados pelo e-mail contato@guiaconectalocal.com.br. Última atualização: 17 de dezembro de 2026.</p>
                 </details>
-                <details id="termos" class="bg-slate-50 rounded-xl p-4">
+                <details id="termos">
                     <summary class="font-extrabold text-slate-800 cursor-pointer">Termos de Uso</summary>
                     <p class="mt-2">O ConectaLocal é um guia de divulgação. A compra, o serviço e o atendimento são feitos diretamente entre o cliente e a empresa anunciada; o guia não vende produtos nem recebe pagamento pelas empresas.</p>
                     <p class="mt-2">Preços, horários, promoções e vagas são de responsabilidade de cada empresa e podem mudar sem aviso. Confirme pelo WhatsApp da empresa antes de ir até o local.</p>
@@ -2075,17 +2101,9 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                     <p class="mt-2">É proibido cadastrar empresa falsa ou usar foto/marca de terceiros sem autorização. Contato: contato@guiaconectalocal.com.br. Última atualização: 17 de dezembro de 2026.</p>
                 </details>
             </div>
-
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-bold text-slate-800">ConectaLocal</span>
-                    <span>© 2026 • guiaconectalocal.com.br</span>
-                    <span class="sep-dot">•</span>
-                    <span>Fernandópolis — SP</span>
-                </div>
-                <div class="text-[11px] text-slate-400">
-                    Todos os direitos reservados
-                </div>
+            <div class="ft-bottom">
+                <div><strong>ConectaLocal</strong> &nbsp;© 2026 • guiaconectalocal.com.br • Fernandópolis — SP</div>
+                <div>Todos os direitos reservados</div>
             </div>
         </div>
     </footer>
