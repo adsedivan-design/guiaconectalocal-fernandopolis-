@@ -256,6 +256,31 @@
             .nav-menu-desktop { display: flex !important; }
             .nav-menu-mobile { display: none !important; }
         }
+        /* fix-divulgar-20261231: botão Divulgar nunca cortado.
+           Logo e Divulgar não encolhem; o menu do meio absorve o aperto. */
+        body > nav .max-w-7xl > div:first-child { flex-wrap: nowrap; }
+        body > nav .max-w-7xl > div:first-child > button { flex: 0 1 auto; min-width: 0; }
+        body > nav .max-w-7xl > div:first-child > div:last-child { flex: 0 0 auto; }
+        body > nav button[onclick="navigateTo('planos')"].bg-indigo-600 { flex-shrink: 0; }
+        .nav-menu-desktop { min-width: 0; }
+        /* Faixa apertada do PC (zoom do navegador entra aqui): menu compacto
+           com folga de verdade dos dois lados, sem encostar na borda. */
+        @media (min-width: 1240px) and (max-width: 1540px) {
+            body > nav .max-w-7xl { padding-left: 16px !important; padding-right: 16px !important; }
+            body > nav .max-w-7xl > div:first-child { gap: 10px; }
+            .nav-menu-desktop { padding: 4px; }
+            .nav-btn { padding: 8px 9px !important; font-size: 12.5px !important; gap: 5px; }
+            .nav-btn i { font-size: 12px; }
+            body > nav button[onclick="navigateTo('planos')"].bg-indigo-600 { padding: 10px 15px !important; }
+        }
+        /* Celular pequeno: logo e Divulgar cabem lado a lado com margem. */
+        @media (max-width: 400px) {
+            body > nav .max-w-7xl { padding-left: 12px !important; padding-right: 12px !important; }
+            body > nav .max-w-7xl > div:first-child { gap: 8px; }
+            body > nav .brand-gradient-pill { width: 36px !important; height: 36px !important; }
+            body > nav .max-w-7xl > div:first-child > button .text-xl { font-size: 17px !important; }
+            body > nav button[onclick="navigateTo('planos')"].bg-indigo-600 { padding: 9px 13px !important; font-size: 13px !important; }
+        }
 
         /* ---- Destaques, patrocinador e hero ---- */
         #companies-logo-marquee button {
