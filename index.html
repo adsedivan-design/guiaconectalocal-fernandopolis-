@@ -52,19 +52,19 @@
             --brand-primary-dark: #4338ca;
             --brand-secondary: #7c3aed;
             --brand-accent: #10b981;
-            --brand-hero-bg: #0f172a;body {
-    font-family: 'Inter', sans-serif;
-    background-color: #f8fafc;
-    color: #0f172a;
-}
+            --brand-hero-bg: #0f172a;
         }
         body {
             font-family: 'Inter', sans-serif;
             background-color: #f8fafc;
-            color: #0f172a;Esse:
-
-`overflow-x: hidden;`
+            color: #0f172a;
+            overflow-x: hidden;
         }
+        /* fix-home-footer-20261231: views escondidas e rodapé único,
+           mesmo se o Tailwind CDN atrasar ou falhar */
+        .hidden { display: none !important; }
+        #site-footer { position: relative; clear: both; }
+        #site-footer details { position: static; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .fade-in { animation: fadeIn 0.25s ease-in-out; }
@@ -126,7 +126,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
     <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-2xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
-                <button type="button" onclick="handleLogoClick()" ondblclick="navigateTo('admin')" class="flex items-center gap-2.5 text-left focus:outline-none group" title="Duplo clique (ou 5 toques no celular) para abrir o Painel Admin">
+                <button type="button" onclick="handleLogoClick()" class="flex items-center gap-2.5 text-left focus:outline-none group" aria-label="Voltar para a página inicial do ConectaLocal" title="Página inicial do ConectaLocal">
                     <div class="brand-gradient-pill w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
                         <i class="fa-solid fa-store text-lg"></i>
                     </div>
@@ -1984,16 +1984,16 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
     </div>
 
     <!-- ==================== RODAPÉ ==================== -->
-    <footer id="site-footer" style="display: block !important; visibility: visible !important; opacity: 1 !important;" class="w-full bg-white border-t border-slate-200 py-10 px-4 mt-14 relative z-20">
+    <footer id="site-footer" class="w-full bg-white border-t border-slate-200 py-10 px-4 mt-14 relative z-20">
         <div class="max-w-7xl mx-auto space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-slate-100 text-xs text-slate-600">
                 <div class="space-y-2">
-                    <div class="flex items-center gap-2">
+                    <button type="button" onclick="navigateTo('vitrine')" class="flex items-center gap-2 text-left" aria-label="Voltar para a página inicial do ConectaLocal" title="Página inicial do ConectaLocal">
                         <span class="brand-gradient-pill w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white text-sm shadow-2xs">
                             <i class="fa-solid fa-store"></i>
                         </span>
                         <span class="font-extrabold text-base text-slate-900">Conecta<span class="text-indigo-600">Local</span></span>
-                    </div>
+                    </button>
                     <p class="leading-relaxed text-slate-500">
                         Guia comercial e serviços locais em <strong>Fernandópolis e região</strong>. Conectando clientes, avaliações reais e empresas direto no WhatsApp.
                     </p>
@@ -3529,34 +3529,39 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
             const targetView = document.getElementById(`view-${viewName}`);
             if (targetView) targetView.classList.remove('hidden');
 
-            if (viewName === 'vitrine') {
-                currentViewingCompanyId = null;
-                renderLogoMarquee();
-                renderHomeSponsor();
-                renderHomeSlide();
-                renderVitrine();
-                renderAffiliateOffers();
-                renderAdSenseSlots();
-                updateDefaultCatalogSEO();
-            } else if (viewName === 'cupons') {
-                renderCoupons();
-            } else if (viewName === 'vagas') {
-                renderJobs();
-            } else if (viewName === 'telefones') {
-                renderUsefulPhones();
-            } else if (viewName === 'empresa' && companyId) {
-                openCompanyProfile(companyId, false);
-            } else if (viewName === 'cadastro') {
-                syncCadastroViewState();
-            } else if (viewName === 'admin') {
-                updateAdminLoginHint();
-                renderAdminView();
-            }
+            // fix-home-footer-20261231: erro num render não pode prender o
+            // visitante na página da empresa; hash e topo sempre executam.
+            try {
+                if (viewName === 'vitrine') {
+                    currentViewingCompanyId = null;
+                    renderLogoMarquee();
+                    renderHomeSponsor();
+                    renderHomeSlide();
+                    renderVitrine();
+                    renderAffiliateOffers();
+                    if (typeof renderVisitorWallComments === 'function') renderVisitorWallComments();
+                    renderAdSenseSlots();
+                    updateDefaultCatalogSEO();
+                } else if (viewName === 'cupons') {
+                    renderCoupons();
+                } else if (viewName === 'vagas') {
+                    renderJobs();
+                } else if (viewName === 'telefones') {
+                    renderUsefulPhones();
+                } else if (viewName === 'empresa' && companyId) {
+                    openCompanyProfile(companyId, false);
+                } else if (viewName === 'cadastro') {
+                    syncCadastroViewState();
+                } else if (viewName === 'admin') {
+                    updateAdminLoginHint();
+                    renderAdminView();
+                }
+            } catch (e) { /* view já trocada acima; segue pra limpar hash/topo */ }
 
             if (viewName !== 'empresa' && window.location.hash) {
                 try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
             }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'auto' });
         }
 
         // "Cadastrar Página/Anúncio": quem já pagou vai pro cadastro liberado;
@@ -3614,6 +3619,17 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
 
         function handleUrlHashRouting() {
             const hash = (window.location.hash || '').split('?')[0];
+            // fix-home-footer-20261231: voltar/limpar o hash (botão voltar,
+            // logo, link sem hash) tem que sair da página da empresa e
+            // voltar pra página inicial, não ficar preso na assistência.
+            if (!hash || hash === '#' || hash === '#vitrine' || hash === '#inicio' || hash === '#home') {
+                const vitrine = document.getElementById('view-vitrine');
+                if (vitrine && vitrine.classList.contains('hidden')) {
+                    navigateTo('vitrine');
+                    return true;
+                }
+                return false;
+            }
             if (hash === '#admin') {
                 navigateTo('admin');
                 return true;
@@ -7233,6 +7249,8 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
         window.__conectaTabId = 'tab-' + Math.random().toString(36).slice(2, 10);
 
         document.addEventListener('DOMContentLoaded', async () => {
+            // fix-home-footer-20261231: nunca dois rodapés sobrepostos
+            document.querySelectorAll('#site-footer').forEach((el, i) => { if (i > 0) el.remove(); });
             await loadAllData();
             updateUnlockedBadge();
             updateAdminLoginHint();
