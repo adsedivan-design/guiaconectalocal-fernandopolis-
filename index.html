@@ -602,6 +602,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
             </div>
             <h3 class="font-extrabold text-slate-900 text-lg mb-4">Fernandópolis e região</h3>
             <div id="useful-phones-local" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            <p class="text-center mt-6"><a href="/telefones-uteis-fernandopolis.html" class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-sm transition-colors"><i class="fa-solid fa-phone"></i> Ver todos os telefones úteis de Fernandópolis</a></p><!-- fix-telefones-uteis-20261231 -->
             <div class="mt-10 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-3xl p-6 sm:p-8 text-white text-center shadow-lg">
                 <h3 class="text-xl font-extrabold mb-2">Sua farmácia está de plantão ou seu serviço é essencial?</h3>
                 <p class="text-slate-300 text-sm mb-5">Avise a gente pelo WhatsApp para aparecer nesta página de utilidade pública.</p>
@@ -4336,14 +4337,18 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
             const grid = document.getElementById('useful-phones-local');
             if (!grid) return;
             const defaultLocalPhones = [
-                { name: 'Prefeitura de Fernandópolis', phone: '(17) 3465-0150', note: 'Paço Municipal' },
-                { name: 'Santa Casa de Fernandópolis', phone: '(17) 3465-6122', note: 'Hospital' },
-                { name: 'Câmara Municipal', phone: '(17) 3465-5510', note: 'Poder Legislativo' },
-                { name: 'Conselho Tutelar', phone: '(17) 3442-5125', note: 'Plantão (17) 99783-0788' },
+                { name: 'Poupatempo Fernandópolis', phone: '0800 772 3633', note: 'Disque Poupatempo · Av. Líbero de Almeida Silvares, 2705, Coester · seg a sex 9h–17h, sáb 9h–13h' },
+                { name: 'Prefeitura de Fernandópolis', phone: '(17) 3465-0150', note: 'Paço Municipal · Rua Porto Alegre, 350' },
+                { name: 'Ouvidoria Municipal', phone: '0800 772 4550', note: 'WhatsApp (17) 99729-4550' },
+                { name: 'Santa Casa de Fernandópolis', phone: '(17) 3465-6122', note: 'Hospital · Av. Afonso Cáfaro, 2630' },
+                { name: 'UPA 24h Dra. Marize Reis Stefanini', phone: '(17) 3462-1164', note: 'Av. dos Arnaldos, 2766 · 24 horas' },
+                { name: 'Câmara Municipal', phone: '(17) 3465-5510', note: 'Rua Espírito Santo, 320' },
+                { name: 'Conselho Tutelar', phone: '(17) 3442-5125', note: '' },
                 { name: 'PAT — Posto de Atendimento ao Trabalhador', phone: '(17) 3462-6036', note: 'Rua São Paulo, 2570, Coester' },
                 { name: 'Corpo de Bombeiros (local)', phone: '(17) 3462-1162', note: 'Emergência: 193' },
-                { name: 'PROCON Fernandópolis', phone: '(17) 3463-4343', note: 'Defesa do consumidor' },
-                { name: 'Terminal Rodoviário', phone: '(17) 3442-3434', note: 'Rodoviária' }
+                { name: 'PROCON Fernandópolis', phone: '(17) 3463-4343', note: 'Rua Brasil, 1220 · seg a sex 8h–13h' },
+                { name: 'Terminal Rodoviário', phone: '(17) 3442-3434', note: 'Rodoviária' },
+                { name: 'Sabesp', phone: '195', note: 'Água e esgoto · local (17) 3465-8900' }
             ];
             const syncedPhones = (Array.isArray(usefulPhones) ? usefulPhones : []).filter(p => p && p.name && p.phone);
             const list = syncedPhones.length ? syncedPhones : defaultLocalPhones;
