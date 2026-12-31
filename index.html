@@ -4045,7 +4045,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
             const filtered = approved.filter(comp => {
                 const matchCategory = selectedCategory === 'Todas' || comp.category === selectedCategory;
                 const matchNeighborhood = selectedNeighborhood === 'Todos' || extractCompanyNeighborhood(comp) === selectedNeighborhood;
-                const openStatus = filterOpenNowOnly ? getOpenNowStatus(comp.hours) : null;
+                const openStatus = filterOpenNowOnly ? getOpenNowStatus(comp) : null;
                 const matchOpenNow = !filterOpenNowOnly || Boolean(openStatus && openStatus.isOpen);
                 const matchQuery = !query ||
                     comp.name.toLowerCase().includes(query) ||
@@ -4833,48 +4833,92 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
         // Hora atual no fuso America/Sao_Paulo: { dayKey: 'seg'.., minutes: 0..1439 }.
         function getNowInSaoPaulo() {
             try {
-                const parts = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+                const parts = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
                 const get = (type) => { const p = parts.find(x => x.type === type); return p ? p.value : ''; };
                 let hour = parseInt(get('hour'), 10);
                 if (hour === 24) hour = 0;
                 const minute = parseInt(get('minute'), 10);
                 const wd = get('weekday').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace('.', '').toLowerCase();
                 const dayKey = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'].includes(wd) ? wd : null;
-                return { dayKey, minutes: hour * 60 + minute };
+                const year = parseInt(get('year'), 10), month = parseInt(get('month'), 10), day = parseInt(get('day'), 10);
+                return { dayKey, minutes: hour * 60 + minute, year, month, day, monthDay: String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0') };
             } catch (e) {
                 const d = new Date();
-                return { dayKey: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'][d.getDay()], minutes: d.getHours() * 60 + d.getMinutes() };
+                return { dayKey: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'][d.getDay()], minutes: d.getHours() * 60 + d.getMinutes(), year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), monthDay: String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') };
             }
         }
 
+        // fix-feriado-20261231: datas especiais de Ano Novo (todo ano), so para
+        // EDY CELL e Casa Portuguesa (confirmado pelo Edy em 31/12/2026):
+        // 31/12 fecha ao meio-dia e 01/01 fechado. Horario normal nao muda.
+        const SPECIAL_DATE_HOURS = {
+            '12-31': { close: '12:00', note: 'Véspera de Ano Novo: fecha às 12:00' },
+            '01-01': { closed: true, note: 'Ano Novo: fechado' }
+        };
+
+        function companyUsesSpecialDateHours(company) {
+            if (!company || typeof company !== 'object') return false;
+            const name = String(company.name || '');
+            return company.id === 'comp-edycellbr-01' || /edy\s*cell/i.test(name) || /casa\s*portuguesa/i.test(name);
+        }
+
+        function getSpecialDateRule(company, monthDay) {
+            if (!companyUsesSpecialDateHours(company)) return null;
+            return SPECIAL_DATE_HOURS[monthDay] || null;
+        }
+
+        // Ajusta o horario de um dia pela regra da data (null = fechado no dia).
+        function applySpecialDateRule(slot, rule) {
+            if (!slot) return null;
+            if (!rule) return slot;
+            if (rule.closed) return null;
+            const closeMin = parseTimeToMinutes(rule.close);
+            if (closeMin === null || closeMin >= slot.closeMin) return slot;
+            if (slot.openMin >= closeMin) return null;
+            return { open: slot.open, close: rule.close, openMin: slot.openMin, closeMin };
+        }
+
         // Funcao pura (testavel): estado de aberto/fechado para um dia/hora.
-        function computeOpenStatus(hours, dayKey, minutes) {
+        // nowDate = { year, month, day } em America/Sao_Paulo (para datas especiais).
+        function computeOpenStatus(hours, dayKey, minutes, company, nowDate) {
             const h = normalizeCompanyHours(hours);
             if (!h || !dayKey) return null;
             const todayIdx = WEEK_DAYS.findIndex(w => w.key === dayKey);
             if (todayIdx === -1) return null;
-            const today = h[dayKey];
+            const hasDate = nowDate && nowDate.year && nowDate.month && nowDate.day;
+            const slotForOffset = (i) => {
+                const d = WEEK_DAYS[(todayIdx + i) % 7];
+                let slot = h[d.key];
+                if (hasDate && companyUsesSpecialDateHours(company)) {
+                    const dt = new Date(Date.UTC(nowDate.year, nowDate.month - 1, nowDate.day + i));
+                    const monthDay = String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0');
+                    slot = applySpecialDateRule(slot, getSpecialDateRule(company, monthDay));
+                }
+                return { day: d, slot };
+            };
+            const today = slotForOffset(0).slot;
             if (today && minutes >= today.openMin && minutes < today.closeMin) {
                 return { isOpen: true, detail: 'fecha às ' + today.close };
             }
-            for (let i = 0; i < 7; i++) {
-                const d = WEEK_DAYS[(todayIdx + i) % 7];
-                const slot = h[d.key];
+            for (let i = 0; i < 9; i++) {
+                const { day: d, slot } = slotForOffset(i);
                 if (!slot) continue;
                 if (i === 0 && minutes >= slot.closeMin) continue;
                 if (i === 0) return { isOpen: false, detail: 'abre hoje às ' + slot.open };
+                if (i === 1) return { isOpen: false, detail: 'abre amanhã às ' + slot.open };
                 return { isOpen: false, detail: 'abre ' + d.label.toLowerCase() + ' às ' + slot.open };
             }
             return { isOpen: false, detail: '' };
         }
 
-        function getOpenNowStatus(hours) {
+        function getOpenNowStatus(company) {
             const now = getNowInSaoPaulo();
-            return computeOpenStatus(hours, now.dayKey, now.minutes);
+            const hours = company && typeof company === 'object' ? company.hours : null;
+            return computeOpenStatus(hours, now.dayKey, now.minutes, company, now);
         }
 
         function renderOpenNowBadgeHtml(company) {
-            const status = getOpenNowStatus(company ? company.hours : null);
+            const status = getOpenNowStatus(company);
             if (!status) return '';
             const detail = status.detail ? ' • ' + escapeHtml(status.detail) : '';
             if (status.isOpen) {
@@ -4887,16 +4931,20 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
             const h = normalizeCompanyHours(company ? company.hours : null);
             if (!h) return '';
             const now = getNowInSaoPaulo();
+            const todayRule = getSpecialDateRule(company, now.monthDay);
             const rows = WEEK_DAYS.map(d => {
-                const slot = h[d.key];
                 const isToday = now.dayKey === d.key;
+                const slot = isToday ? applySpecialDateRule(h[d.key], todayRule) : h[d.key];
                 return `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl ${isToday ? 'bg-indigo-50' : ''}">
                     <span class="text-xs ${isToday ? 'font-extrabold text-indigo-800' : 'text-slate-700'}">${d.label}${isToday ? ' • hoje' : ''}</span>
                     <span class="text-xs ${isToday ? 'font-extrabold text-indigo-800' : 'text-slate-600'}">${slot ? slot.open + ' – ' + slot.close : 'Fechado'}</span>
                 </div>`;
             }).join('');
+            const specialNote = (companyUsesSpecialDateHours(company) && (now.monthDay === '12-31' || now.monthDay === '01-01'))
+                ? `<p class="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mb-2"><i class="fa-solid fa-calendar-day mr-1"></i> Ano Novo: 31/12 fecha às 12:00 e 01/01 fechado.</p>` : '';
             return `<div>
                 <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 mb-2"><i class="fa-solid fa-clock text-indigo-600 mr-1"></i> Horário de atendimento</h2>
+                ${specialNote}
                 <div class="bg-white border border-slate-200 rounded-2xl p-2 space-y-0.5 shadow-2xs">${rows}</div>
             </div>`;
         }
