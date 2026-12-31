@@ -2147,24 +2147,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
             }
         ];
 
-        const DEFAULT_AFFILIATES = [
-            {
-                id: 'aff-1',
-                platform: 'Shopee',
-                price: 'R$ 69,90',
-                title: 'Fone de Ouvido Sem Fio Bluetooth TWS',
-                image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80',
-                url: 'https://shopee.com.br'
-            },
-            {
-                id: 'aff-2',
-                platform: 'Mercado Livre',
-                price: 'R$ 139,00',
-                title: 'Smartwatch Relógio Inteligente IP68',
-                image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80',
-                url: 'https://mercadolivre.com.br'
-            }
-        ];
+        const DEFAULT_AFFILIATES = []; // Sem oferta demo: so oferta real conferida entra no guia.
 
         const THEME_PRESETS = {
             indigo: { primary: '#4f46e5', secondary: '#7c3aed', accent: '#10b981', hero: '#0f172a' },
@@ -2540,7 +2523,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
         // ==================== AVALIAÇÕES ====================
         function getCompanyRatingStats(company) {
             const list = Array.isArray(company?.reviews) ? company.reviews : [];
-            if (list.length === 0) return { average: 5.0, count: 0 };
+            if (list.length === 0) return { average: 0, count: 0 };
             const sum = list.reduce((acc, r) => acc + Math.max(1, Math.min(5, Number(r.rating) || 5)), 0);
             return { average: sum / list.length, count: list.length };
         }
@@ -3782,8 +3765,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                                 ` : ''}
                                 <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-xs text-slate-900 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-2xs flex items-center gap-1">
                                     <i class="fa-solid fa-star text-amber-400"></i>
-                                    <span>${ratingStats.average.toFixed(1).replace('.', ',')}</span>
-                                    <span class="text-slate-400 font-semibold">(${ratingStats.count})</span>
+                                    ${ratingStats.count ? `<span>${ratingStats.average.toFixed(1).replace('.', ',')}</span><span class="text-slate-400 font-semibold">(${ratingStats.count})</span>` : '<span>Sem avaliações ainda</span>'}
                                 </span>
                                 <span class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-xs text-white text-[11px] font-semibold px-3 py-1 rounded-lg">
                                     ${safeCategory}
@@ -4721,8 +4703,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                             ${(company.verified || company.featured) ? `<span class="px-3 py-1 rounded-full bg-amber-400 text-amber-950 text-xs font-extrabold"><i class="fa-solid fa-circle-check mr-1"></i> Verificado${company.verifiedAt ? ' • ' + escapeHtml(String(company.verifiedAt)) : ''}</span>` : ''}
                             <span class="px-3 py-1 rounded-full bg-slate-900/80 border border-white/15 text-white text-xs font-extrabold flex items-center gap-1.5">
                                 <i class="fa-solid fa-star text-amber-400"></i>
-                                <span>${ratingStats.average.toFixed(1).replace('.', ',')}</span>
-                                <span class="text-slate-300 font-medium">(${ratingStats.count})</span>
+                                ${ratingStats.count ? `<span>${ratingStats.average.toFixed(1).replace('.', ',')}</span><span class="text-slate-300 font-medium">(${ratingStats.count})</span>` : '<span>Sem avaliações ainda</span>'}
                             </span>
                             ${renderOpenNowBadgeHtml(company)}
                         </div>
@@ -5166,12 +5147,13 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
         function renderAffiliateOffers() {
             const grid = document.getElementById('affiliate-offers-grid');
             if (!grid) return;
+            const realOffers = (Array.isArray(affiliateOffers) ? affiliateOffers : []).filter(o => o && !['aff-1','aff-2'].includes(o.id));
             const list = selectedAffiliateFilter === 'Todas'
-                ? affiliateOffers
-                : affiliateOffers.filter(o => o.platform === selectedAffiliateFilter);
+                ? realOffers
+                : realOffers.filter(o => o.platform === selectedAffiliateFilter);
 
             if (list.length === 0) {
-                grid.innerHTML = '<p class="text-xs text-slate-300 col-span-full text-center py-6">Nenhuma oferta cadastrada nesta categoria.</p>';
+                grid.innerHTML = '<p class="text-xs text-slate-300 col-span-full text-center py-6">Nenhuma oferta real cadastrada ainda. Volte em breve!</p>';
                 return;
             }
 
