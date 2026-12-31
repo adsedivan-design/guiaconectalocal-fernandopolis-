@@ -63,6 +63,19 @@
         /* fix-home-footer-20261231: views escondidas e rodapé único,
            mesmo se o Tailwind CDN atrasar ou falhar */
         .hidden { display: none !important; }
+        /* fix-menu-topo-20261231: menu do topo com CSS próprio.
+           O .hidden !important acima escondia o menu desktop
+           (hidden md:flex) em qualquer largura. */
+        .nav-menu-desktop { display: none !important; }
+        .nav-menu-mobile { display: flex !important; }
+        .sep-dot { display: none !important; }
+        @media (min-width: 640px) {
+            .sep-dot { display: inline !important; }
+        }
+        @media (min-width: 768px) {
+            .nav-menu-desktop { display: flex !important; }
+            .nav-menu-mobile { display: none !important; }
+        }
         #site-footer { position: relative; clear: both; }
         #site-footer details { position: static; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -136,7 +149,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                     </div>
                 </button>
 
-                <div class="hidden md:flex items-center gap-2">
+                <div class="nav-menu-desktop items-center gap-2">
                     <button type="button" onclick="navigateTo('vitrine')" id="nav-vitrine" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors bg-indigo-50 text-indigo-700">
                         <i class="fa-solid fa-compass mr-1.5"></i> Explorar Empresas
                     </button>
@@ -169,7 +182,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                 </div>
             </div>
 
-            <div class="flex md:hidden flex-wrap items-center gap-1.5 pb-2.5">
+            <div class="nav-menu-mobile flex-wrap items-center gap-1.5 pb-2.5">
                 <button type="button" onclick="navigateTo('vitrine')" id="mob-vitrine" class="mob-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700">
                     Explorar
                 </button>
@@ -2058,7 +2071,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="font-bold text-slate-800">ConectaLocal</span>
                     <span>© 2026 • guiaconectalocal.com.br</span>
-                    <span class="hidden sm:inline">•</span>
+                    <span class="sep-dot">•</span>
                     <span>Fernandópolis — SP</span>
                 </div>
                 <div class="text-[11px] text-slate-400">
