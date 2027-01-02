@@ -7693,40 +7693,7 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
         }
     </script>
 
-<!-- Mascote de boas-vindas ConectaLocal --><!-- fix-balao-boas-vindas-20270102 -->
-<style>
-#mascote-boas-vindas{position:fixed;left:10px;bottom:0;z-index:55;display:flex;align-items:flex-end;gap:2px;pointer-events:none;background:transparent;animation:mbv-entrar .7s ease-out both}
-#mascote-boas-vindas img{width:92px;height:auto;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));animation:mbv-acenar 1.6s ease-in-out 3;transform-origin:50% 100%}
-#mbv-balao{pointer-events:auto;position:relative;max-width:230px;margin-bottom:96px;background:#fff;color:#0f172a;border:2px solid #7c3aed;border-radius:18px;padding:12px 52px 12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.35);font:600 15px/1.35 system-ui,sans-serif}
-#mbv-balao b{color:#4f46e5}
-#mbv-balao small{display:block;margin-top:4px;font-weight:500;color:#475569}
-#mbv-fechar{position:absolute;top:2px;right:2px;width:44px;height:44px;min-width:44px;min-height:44px;border:0;background:transparent;color:#334155;font-size:26px;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:2}
-@keyframes mbv-entrar{from{transform:translateY(110%);opacity:0}to{transform:translateY(0);opacity:1}}
-@keyframes mbv-acenar{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg) translateY(-3px)}75%{transform:rotate(2.5deg) translateY(-3px)}}
-@media(max-width:640px){#mascote-boas-vindas img{width:72px}#mbv-balao{max-width:205px;margin-bottom:76px;font-size:14px}}
-</style>
-<div id="mascote-boas-vindas" aria-label="Mascote do ConectaLocal dando boas-vindas">
-  <img src="mascote-boas-vindas.webp" alt="Mascote do ConectaLocal acenando">
-  <div id="mbv-balao" role="status">
-    <button id="mbv-fechar" type="button" aria-label="Fechar boas-vindas">×</button>
-    <b>Bem-vindo ao ConectaLocal!</b>
-    <small>Encontre empresas, vagas e telefones úteis de Fernandópolis e região.</small><small>🔊 Toque no mascote pra ouvir</small>
-  </div>
-</div>
-<script>
-(function(){
-  var box=document.getElementById('mascote-boas-vindas');
-  var balao=document.getElementById('mbv-balao');
-  var fechar=document.getElementById('mbv-fechar');
-  var audio=new Audio('mascote-voz-clara.mp3');
-  function fecharTudo(e){if(e){e.preventDefault();e.stopPropagation();}try{audio.pause();}catch(_){}if(box)box.remove();}
-  ['pointerdown','touchstart','click'].forEach(function(ev){fechar.addEventListener(ev,fecharTudo,{passive:false});});
-  var img=box.querySelector('img');
-  if(img){img.addEventListener('click',function(){audio.currentTime=0;var p=audio.play();if(p&&p.catch)p.catch(function(){});});}
-  setTimeout(function(){if(balao)balao.style.display='none';},12000);
-  setTimeout(function(){if(box)box.remove();},20000);
-})();
-</script>
+<!-- sem-balao-boas-vindas-20270102 -->
     <!-- pesquisa-guias-20261231 -->
     <button type="button" id="back-to-top" aria-label="Voltar ao topo" title="Voltar ao topo" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-arrow-up"></i></button>
     <script>
