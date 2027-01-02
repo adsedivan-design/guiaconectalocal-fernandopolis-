@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banco de Fotos de Fernandópolis — Envie sua foto | ConectaLocal</title>
+<meta name="description" content="Envie sua foto de Fernandópolis para o Banco de Fotos do ConectaLocal. Foto aprovada aparece no guia com seu nome no crédito. Envie pelo WhatsApp (17) 99747-2315.">
+<link rel="canonical" href="https://guiaconectalocal.com.br/enviar-foto.html">
+<meta property="og:title" content="Banco de Fotos de Fernandópolis — Envie sua foto | ConectaLocal">
+<meta property="og:description" content="Você tem foto bonita da nossa cidade? Manda pra gente. Foto aprovada aparece no guia com seu nome no crédito.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://guiaconectalocal.com.br/enviar-foto.html">
+<meta name="theme-color" content="#0f172a">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.55}
+.topo{height:8px;background:linear-gradient(90deg,#4f46e5,#7c3aed,#10b981)}
+header{max-width:720px;margin:0 auto;padding:28px 20px 8px}
+.logo{font-size:28px;font-weight:800;color:#cbd5e1;text-decoration:none}
+.logo b{color:#818cf8}
+main{max-width:720px;margin:0 auto;padding:16px 20px 48px}
+h1{font-size:34px;line-height:1.15;color:#fff;margin:14px 0 10px}
+h1 span{color:#a5b4fc}
+.sub{font-size:18px;color:#cbd5e1;margin-bottom:22px}
+.cartao{background:#1e293b;border:1px solid #334155;border-radius:18px;padding:22px;margin-bottom:20px}
+.cartao h2{font-size:20px;color:#fff;margin-bottom:12px}
+ol{padding-left:22px}
+li{margin-bottom:8px}
+label{display:block;font-weight:700;color:#fff;margin:18px 0 6px}
+input[type=text]{width:100%;padding:14px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:17px}
+input[type=text]:focus{outline:3px solid #4f46e5;border-color:#818cf8}
+input[type=file]{width:100%;padding:12px;border-radius:12px;border:1px dashed #475569;background:#0f172a;color:#cbd5e1;font-size:16px}
+.dica{font-size:14px;color:#94a3b8;margin-top:6px}
+#previa{display:none;max-width:100%;border-radius:14px;margin-top:12px;border:3px solid #4f46e5}
+.permissao{display:flex;gap:12px;align-items:flex-start;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px;margin-top:20px}
+.permissao input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:#10b981}
+.permissao label{margin:0;font-weight:600}
+button{width:100%;margin-top:22px;padding:18px;border:0;border-radius:999px;background:linear-gradient(90deg,#4f46e5,#7c3aed);color:#fff;font-size:20px;font-weight:800;cursor:pointer}
+button:active{transform:scale(.99)}
+.aviso{display:none;margin-top:14px;padding:14px;border-radius:12px;background:#450a0a;color:#fecaca;font-weight:600}
+.regras li::marker{color:#10b981}
+.voltar{display:inline-block;margin-top:8px;color:#a5b4fc;font-weight:700;text-decoration:none}
+footer{max-width:720px;margin:0 auto;padding:0 20px 36px;color:#94a3b8;font-size:15px}
+footer a{color:#a5b4fc}
+</style>
+</head>
+<body>
+<div class="topo"></div>
+<header><a class="logo" href="/">Conecta<b>Local</b></a></header>
+<main>
+<h1>Banco de Fotos<br><span>da nossa cidade 📸</span></h1>
+<p class="sub">Você tem foto bonita de Fernandópolis? Manda pra gente! A foto aprovada aparece no guia <b>com seu nome no crédito</b>.</p>
+
+<section class="cartao">
+<h2>Como funciona</h2>
+<ol>
+<li>Preencha seu nome e o lugar da foto aqui embaixo.</li>
+<li>Aperte o botão verde e a conversa do nosso WhatsApp abre com os dados prontos.</li>
+<li><b>Anexe a foto na conversa</b> e envie. Pronto!</li>
+<li>A gente confere e, se aprovar, sua foto entra no Banco de Fotos com seu nome no crédito.</li>
+</ol>
+</section>
+
+<section class="cartao">
+<h2>Enviar minha foto</h2>
+<form id="form-foto">
+<label for="nome">Seu nome (vai no crédito da foto)</label>
+<input type="text" id="nome" name="nome" placeholder="Ex.: Maria Silva" autocomplete="name" required>
+
+<label for="lugar">Onde foi tirada a foto?</label>
+<input type="text" id="lugar" name="lugar" placeholder="Ex.: Praça da fonte, Av. dos Arnaldos" required>
+
+<label for="foto">Escolha a foto pra conferir (opcional)</label>
+<input type="file" id="foto" accept="image/*">
+<p class="dica">Aqui é só pra você ver a foto escolhida. O envio de verdade é anexando a foto na conversa do WhatsApp, no passo seguinte.</p>
+<img id="previa" alt="Prévia da foto escolhida">
+
+<div class="permissao">
+<input type="checkbox" id="permissao" required>
+<label for="permissao">A foto é minha, eu tirei. Autorizo o ConectaLocal a usar no guia, nas redes sociais e nos vídeos, sempre com meu nome no crédito.</label>
+</div>
+
+<button type="submit">Enviar pelo WhatsApp 💬</button>
+<p class="aviso" id="aviso"></p>
+<p class="dica" style="margin-top:12px">Ao apertar o botão, abre o WhatsApp <b>(17) 99747-2315</b> com a mensagem pronta. É só <b>anexar a foto</b> e enviar.</p>
+</form>
+</section>
+
+<section class="cartao">
+<h2>Regrinhas simples</h2>
+<ul class="regras" style="padding-left:22px">
+<li>Só foto tirada por você. Foto de outra pessoa ou da internet não entra.</li>
+<li>Nada é publicado sozinho: a gente confere e aprova antes.</li>
+<li>Sua foto sempre sai com seu nome no crédito.</li>
+<li>Quer tirar sua foto do banco depois? É só chamar no WhatsApp.</li>
+</ul>
+</section>
+
+<a class="voltar" href="/">← Voltar para a página inicial do guia</a>
+</main>
+<footer>
+ConectaLocal — guia comercial de Fernandópolis e região · <a href="https://guiaconectalocal.com.br">guiaconectalocal.com.br</a> · WhatsApp (17) 99747-2315
+</footer>
+<script>
+// banco-de-fotos-20270102
+(function(){
+  var form=document.getElementById('form-foto');
+  var foto=document.getElementById('foto');
+  var previa=document.getElementById('previa');
+  var aviso=document.getElementById('aviso');
+  foto.addEventListener('change',function(){
+    if(foto.files && foto.files[0]){
+      previa.src=URL.createObjectURL(foto.files[0]);
+      previa.style.display='block';
+    } else {
+      previa.style.display='none';
+    }
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nome=document.getElementById('nome').value.trim();
+    var lugar=document.getElementById('lugar').value.trim();
+    var permissao=document.getElementById('permissao').checked;
+    if(!nome || !lugar){
+      aviso.textContent='Preencha seu nome e o lugar da foto pra continuar.';
+      aviso.style.display='block'; return;
+    }
+    if(!permissao){
+      aviso.textContent='Marque a caixinha de permissão pra gente poder usar sua foto com seu nome no crédito.';
+      aviso.style.display='block'; return;
+    }
+    aviso.style.display='none';
+    var msg='Olá! Quero enviar uma foto pro Banco de Fotos do ConectaLocal 📸\n'
+      +'Nome: '+nome+'\n'
+      +'Lugar da foto: '+lugar+'\n'
+      +'A foto é minha, eu tirei, e autorizo o ConectaLocal a usar no guia, nas redes sociais e nos vídeos, sempre com meu nome no crédito.\n'
+      +'(Vou anexar a foto aqui na conversa)';
+    window.open('https://wa.me/5517997472315?text='+encodeURIComponent(msg),'_blank');
+  });
+})();
+</script>
+</body>
+</html>
