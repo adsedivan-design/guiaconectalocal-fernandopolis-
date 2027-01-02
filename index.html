@@ -7720,5 +7720,23 @@ src="https://www.facebook.com/tr?id=2694204934357076&ev=PageView&noscript=1"
         },{passive:true});
       })();
     </script>
+<!-- fix-funciona-20270102 -->
+<style>
+.hidden{pointer-events:none !important}
+.nav-btn,.mob-btn,button{touch-action:manipulation}
+</style>
+<script>
+(function(){
+  function limpar(){
+    var b=document.getElementById('mascote-boas-vindas');
+    if(b)b.remove();
+    ['guide-video-modal','quick-code-export-modal','admin-company-modal','checkout-modal','nfc-qrcode-modal','promo-video-modal'].forEach(function(id){
+      var m=document.getElementById(id);
+      if(m&&m.classList.contains('hidden')){m.style.pointerEvents='none';}
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',limpar);else limpar();
+})();
+</script>
 </body>
 </html>
